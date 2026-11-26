@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0
+
+- Shortened the development-loop skills and moved the evidence gate into ship. Verify points to the same gate.
+- Moved UI and prose into the optional fox-dev-extras plugin.
+- Made swarm plan-driven or explicitly invoked, with code packets in worker briefs. Codex disables implicit invocation for swarm, handoff and retro.
+
 ## 0.1.1 (2026-11-22)
 
 - New user-invoked `retro` skill: reads a session's transcript and results and proposes ranked changes to the agent's environment (checks, standards, steering files, tooling). It has no description in the skill listing, so it costs no context until you call it.

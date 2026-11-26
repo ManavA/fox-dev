@@ -1,6 +1,6 @@
 ---
 name: design
-description: Deep-module design vocabulary and checks. Use when deciding an interface, where a seam goes, how to make code testable, or when recording an ADR or glossary term, even when the structure question comes up mid-task.
+description: Design module interfaces, seams and testability. Record ADRs or glossary terms.
 ---
 
 # Design

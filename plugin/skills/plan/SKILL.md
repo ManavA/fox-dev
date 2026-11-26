@@ -1,6 +1,6 @@
 ---
 name: plan
-description: Breaks an agreed spec into vertical, test-first tasks with dependencies. Use BEFORE exploring code when work spans more than one commit or file, or on "plan", "break this down", "tickets", or planning a migration, deprecation or removal, even when the steps seem obvious.
+description: Before exploring code, break an agreed spec into test-first tasks, including migrations and removals.
 ---
 
 # Plan

@@ -1,8 +1,8 @@
 # fox-dev
 
-One small skill pack for the whole development loop in Claude Code: shape an idea into a spec, design the seams, plan it as vertical tasks, build it test-first, review it with fresh eyes, verify it and ship it. Two on-demand skills cover frontend work and plain writing.
+One small skill pack for the whole development loop in Claude Code: shape an idea into a spec, design the seams, plan it as vertical tasks, build it test-first, review it with fresh eyes, verify it and ship it. The optional fox-dev-extras plugin covers frontend work and plain writing.
 
-fox-dev replaces three overlapping plugins (superpowers [1], mattpocock-skills [2] and agent-skills [3]) with fifteen skills and two agents. It merges and condenses their best parts, credited in [NOTICE.md](NOTICE.md), and works well with [fox-db](https://github.com/ManavA/fox-db).
+fox-dev replaces three overlapping plugins (superpowers [1], mattpocock-skills [2] and agent-skills [3]) with thirteen core skills, two optional skills and two agents. It merges and condenses their best parts, credited in [NOTICE.md](NOTICE.md), and works well with [fox-db](https://github.com/ManavA/fox-db).
 
 ## Who it is for
 
@@ -10,7 +10,7 @@ Developers who use Claude Code (or Codex) and want one consistent process instea
 
 ## What we measured
 
-In a firing eval (48 prompts that should trigger a skill, 16 control prompts that should not, Sonnet, two samples each; details in [evals/RESULTS.md](evals/RESULTS.md)):
+Before 0.2.0, in a firing eval (48 prompts that should trigger a skill, 16 control prompts that should not, Sonnet, two samples each; details in [evals/RESULTS.md](evals/RESULTS.md)):
 
 - fox-dev fired the right skill on 36 to 40 of 48 prompts across three runs, against 31 of 48 for superpowers plus mattpocock-skills. In the 0.1.1 re-run, with cases added for the new content, it fired the right skill on 64 of 72; the only misses were `build`, which never fires first because the model reads files before editing, and the user-invoked `handoff`.
 - No false fires: no skill fired on any control prompt. `ui` and `prose` fired on all their own prompts and on none of the negatives written to tempt them.
@@ -38,11 +38,18 @@ codex plugin marketplace add ManavA/fox-dev
 codex plugin add fox-dev@fox-dev
 ```
 
-Codex gets the fifteen skills. The two agents are Claude Code only.
+Both hosts get thirteen core skills. The two agents are Claude Code only.
+
+Install the optional skills from the same marketplace:
+
+```sh
+claude plugin install fox-dev-extras@fox-dev
+codex plugin add fox-dev-extras@fox-dev
+```
 
 ## Skills
 
-Skills load on their own when a request matches their description. You can also call any of them directly as `/fox-dev:<skill>`.
+Core skills can load when a request matches their description. Handoff and retro are invoked explicitly. Swarm runs from a plan or by explicit invocation.
 
 | Command | Use it for |
 |---|---|
@@ -59,8 +66,8 @@ Skills load on their own when a request matches their description. You can also 
 | `/fox-dev:retro` | Only when you call it: a retrospective on a session, proposing changes to checks, standards, CLAUDE.md and tooling. |
 | `/fox-dev:research` | Answering library and API questions from primary sources, with cited notes. |
 | `/fox-dev:write-for-agents` | Writing skills, CLAUDE.md or AGENTS.md files and subagent briefs. |
-| `/fox-dev:ui` | Frontend design: visual direction, layout, accessibility, and checking the result in a browser. Loads only for UI work. |
-| `/fox-dev:prose` | Plain, concise docs, READMEs, changelogs, commit and PR wording, and reports. Loads only for writing tasks. |
+| `/fox-dev-extras:ui` | Frontend design: visual direction, layout, accessibility, and checking the result in a browser. Loads only for UI work. |
+| `/fox-dev-extras:prose` | Plain, concise docs, READMEs, changelogs, commit and PR wording, and reports. Loads only for writing tasks. |
 
 Agents (Claude Code): `fox-dev:reviewer`, a zero-context reviewer that returns `path:line` findings, and `fox-dev:implementer`, which takes one task test-first in its own worktree.
 
@@ -73,7 +80,7 @@ No hooks and no session-start injection: nothing runs unless a skill is picked.
 - `debug` and `design` walk callers and impact through the call graph (`fox_graph`), and `debug` records ruled-out hypotheses in shared memory.
 - `plan` and `review` measure a change's blast radius (`fox_graph rel=impact`), and `review` hands reviewers the spec plus the code it cites (`fox pack`).
 - `shape` and `research` recall past decisions and failed approaches (`fox_memory`).
-- `swarm` dispatches workers with writer leases and a shared board (`fox dispatch`, `fox swarm`), and `handoff` writes a handoff packet any harness can pick up.
+- `swarm` dispatches workers with writer leases and task packets (`fox dispatch`, `fox swarm`), and `handoff` writes a handoff packet any harness can pick up.
 - `ship` and `prose` list docs that a change made stale (`fox drift`).
 
 Without fox-db every step falls back to grep, file reads and git. fox-db is a separate project under AGPL-3.0-or-later; fox-dev contains none of its code.

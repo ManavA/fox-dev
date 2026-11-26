@@ -1,6 +1,6 @@
 ---
 name: debug
-description: Root-cause debugging loop. Use when something is broken, throwing, failing, flaky or slow, or on "debug"/"diagnose", even when the stack trace is pasted and the cause looks obvious from reading it.
+description: Find the root cause of broken, flaky or slow behavior before fixing it.
 ---
 
 # Debug

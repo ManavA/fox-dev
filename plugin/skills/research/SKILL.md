@@ -1,6 +1,6 @@
 ---
 name: research
-description: Answers a library, API or prior-art question from primary sources and saves cited notes. Use when the answer depends on docs, versions or external behaviour, even when you remember the API.
+description: Investigate library, API and prior-art questions using primary sources. Save cited notes.
 ---
 
 # Research

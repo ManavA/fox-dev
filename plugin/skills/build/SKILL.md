@@ -1,6 +1,6 @@
 ---
 name: build
-description: "Test-first implementation: failing test, watch it fail, minimal code, commit per slice. Use when implementing a task or plan, fixing a bug, adding tests or changing behaviour, even when the code is pasted inline and the fix looks obvious."
+description: Test-first implementation for features, bug fixes and behavior changes. Invoke before editing.
 ---
 
 # Build

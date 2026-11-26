@@ -1,6 +1,6 @@
 ---
 name: review
-description: Reviews a diff against its spec and the repo's standards with fresh-context reviewers, and handles review feedback. Use on "review", a PR, a branch or a pasted diff, or when feedback arrives, even when the diff is short and the review looks quick to do by reading it.
+description: Review a diff, branch or PR against the spec and repo standards. Handle review feedback.
 ---
 
 # Review

@@ -1,6 +1,6 @@
 ---
 name: retro
-description: Run a retrospective on a coding session and propose changes to the agent's environment (checks, standards, CLAUDE.md, tooling).
+description: Review a coding session and propose changes to checks, standards or tooling.
 argument-hint: "Which session? (default: this one)"
 disable-model-invocation: true
 ---

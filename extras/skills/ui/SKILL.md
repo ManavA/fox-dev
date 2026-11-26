@@ -1,6 +1,6 @@
 ---
 name: ui
-description: Frontend and UI design work - choosing a visual direction, layout, typography, colour, responsive behaviour and accessibility, then checking the result in a real browser. Use when the task is to build, restyle, redesign or critique a page, screen, component, form or other visible interface, or when the user says the UI looks wrong. Not for backend, API, CLI, data or logic changes that render nothing.
+description: Design and check frontend layouts, visual details and accessibility.
 ---
 
 # UI

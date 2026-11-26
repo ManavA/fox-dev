@@ -1,6 +1,6 @@
 ---
 name: prose
-description: Plain, concise prose for people - docs, READMEs, guides, changelogs, release notes, commit message and PR description wording, status reports and summaries. Use when the main task is to write, edit or tighten text a person will read. Not for code or code changes, for finishing a branch (fox-dev:ship), or for prompts, skills and CLAUDE.md files written for agents (fox-dev:write-for-agents).
+description: Write or edit plain docs, release notes, PRs, commit messages and reports.
 ---
 
 # Prose

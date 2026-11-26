@@ -1,15 +1,25 @@
 ---
 name: ship
-description: "Finishes a branch or a release: green suite, atomic commits, merge or PR, PR body, version and tag. Use BEFORE exploring code on \"ship\", \"open a PR\", \"write the PR description\", \"commit this\" or \"cut a release\", even when one commit looks enough."
+description: Verify and finish a branch or release. Use for commits, PRs, merges and release cuts.
 ---
 
 # Ship
 
 Take a finished branch to merged, PR'd or parked, with nothing broken on the way.
 
-## 1. Green first
+## 1. Evidence gate
 
-Call the Skill tool with `fox-dev:verify`. If any gate fails, report it and stop.
+A claim of done, fixed or passing needs fresh output from a command that proves it, read in this turn.
+
+1. **Collect the project's gates** from CLAUDE.md, AGENTS.md, CONTRIBUTING or CI config, plus the test covering the change and the commands the spec's acceptance criteria name.
+2. **Run each one now.** Skip a re-run only when nothing it covers changed since its last green run, and say so.
+3. **Read the output**: exit code, pass and fail counts, the assertion. No output is not success.
+4. **Scan the diff** (`git diff <base>...HEAD`) for deleted or skipped tests, loosened assertions, new lint or type suppressions, stubs standing in for behaviour, and swallowed errors. Justify each or remove it.
+5. **Claim only what the output shows**, quoting the command and result line. If a gate fails, report it; partial success is not done.
+
+A subagent's "tests pass" is a claim: read its diff and run its command yourself.
+
+If any gate fails, stop before committing or shipping.
 
 ## 2. Commits
 
@@ -49,4 +59,4 @@ Done when the chosen option is complete and you have reported the branch, commit
 
 - `fox_graph rel=impact` with no target gives the blast radius line; `fox drift` lists docs the branch made stale.
 
-Derived from: superpowers finishing-a-development-branch; mattpocock-skills pr (Summary menu from Dex Horthy's show-me, humanlayer/skills); agent-skills git-workflow-and-versioning, shipping-and-launch (MIT, see NOTICE.md).
+Derived from: superpowers finishing-a-development-branch, verification-before-completion; mattpocock-skills pr (Summary menu from Dex Horthy's show-me, humanlayer/skills); agent-skills git-workflow-and-versioning, shipping-and-launch (MIT, see NOTICE.md).

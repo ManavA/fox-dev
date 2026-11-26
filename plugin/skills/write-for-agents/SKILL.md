@@ -1,6 +1,6 @@
 ---
 name: write-for-agents
-description: Writing skills, CLAUDE.md/AGENTS.md and agent briefs that agents follow. Use when creating or editing any of these, or a subagent prompt, even for a one-line change.
+description: Write or edit skills, AGENTS.md, CLAUDE.md and subagent briefs.
 ---
 
 # Write for agents
