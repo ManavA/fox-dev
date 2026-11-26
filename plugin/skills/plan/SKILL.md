@@ -62,7 +62,7 @@ When the work is larger than one session can hold **and** key decisions are stil
 ## Next
 
 - Default: call the Skill tool with `fox-dev:build` and work the frontier in this session.
-- If the frontier has **2 or more independent tasks** that touch disjoint files, call the Skill tool with `fox-dev:swarm` instead.
+- If the frontier has **2 or more independent tasks** that touch disjoint files, read [swarm](../swarm/SKILL.md) and follow it instead. It is not model-invoked, so the Skill tool cannot load it.
 
 ## Common rationalizations
 

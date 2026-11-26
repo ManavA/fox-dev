@@ -1,6 +1,8 @@
 # Worker brief template
 
-Fill every field with a pointer or a short fact. Leave out anything the worker can read from a path.
+Fill every field with a pointer or a short fact. Leave out anything the worker can read from a path, except the packet.
+
+`Packet:` paste the output of `fox packet "<task>"`. Without fox-db, or if it returns nothing, paste the `fox code --rel callers` and `--rel impact` rows for the symbols the task names; with no fox at all, the grep hits for those symbols (`path:line` and the line).
 
 ## Implementer
 
@@ -11,6 +13,7 @@ Files: <paths from the plan>.
 Interfaces: consumes <names/types>; produces <names/types>.
 Acceptance: see T<N> in the plan.
 Test command: <exact command>. Full suite: <command>.
+Packet: <fox packet output, or callers/impact rows for the named symbols>.
 Rules: test first and show the failing run; minimal code; commit per slice; follow <CLAUDE.md/AGENTS.md path>.
 Out of scope: anything outside the listed files unless the task cannot pass without it (say so).
 Return (under 200 words): status DONE | DONE_WITH_CONCERNS | NEEDS_CONTEXT | BLOCKED;
@@ -33,6 +36,7 @@ under 400 words. Say "no findings" if none. Do not fix anything.
 
 ```
 Failure: <test id or error, one line>. Reproduce with: <command>.
+Packet: <fox packet output for the failure, or callers rows for the failing symbol>.
 Scope: <one file or subsystem>. Do not change: <other areas>.
 Return: root cause in one sentence, the change, and the passing run.
 ```

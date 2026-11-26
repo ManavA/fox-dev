@@ -1,11 +1,12 @@
 ---
 name: swarm
-description: Runs independent tasks in parallel with one writer per change and fresh reviewers. Use when facing 2+ independent tasks or failures, e.g. "do these three unrelated chores in parallel" or "run separate agents on each failure", even when it looks quick to do directly or one by one.
+description: Runs a plan's independent tasks in parallel with one writer per change and fresh reviewers. Reached from fox-dev:plan or by /fox-dev:swarm.
+disable-model-invocation: true
 ---
 
 # Swarm
 
-Parallel execution with lean workers. The main session stays the **orchestrator**: it dispatches, merges and judges; workers implement or review one thing each.
+Parallel execution with lean workers. The main session stays the **orchestrator**: it dispatches, merges and judges; workers implement or review one thing each. One agent often beats several on the same work, so fan out only when the plan shows real independence.
 
 ## 0. Is it worth fanning out?
 
@@ -19,7 +20,7 @@ Fan out only when **2 or more tasks are independent**: no blocking edge between 
 
 ## 2. Brief with pointers
 
-Write each brief from [brief.md](brief.md). A brief is **pointers, not pasted context**: the spec and plan paths, the task id, the files, the interfaces it consumes and produces, the test command, and what to return. The worker reads the material itself.
+Write each brief from [brief.md](brief.md). A brief is **pointers plus a code packet**: the spec and plan paths, the task id, the files, the interfaces it consumes and produces, the test command, what to return, and the `Packet:` rows for the symbols it touches. The worker reads the rest itself.
 
 Use the plugin's agents:
 
@@ -58,12 +59,12 @@ Same as `build`: decide conflicts and record `Ruling:` lines. Stop only for dest
 |---|---|
 | "Two agents can share this checkout." | Concurrent writers corrupt each other's work. One writer per tree. |
 | "The worker said it's done." | Read the diff and run the command. |
-| "I'll paste the whole file into the brief." | Point at it. The worker can read. |
+| "I'll paste the whole file into the brief." | Point at it and paste the packet rows only. |
 | "Parallel is always faster." | Not for 1 task or coupled tasks; merge pain eats the gain. |
 
 ## With fox-db (when the `fox_*` tools are listed)
 
-- Board protocol: `fox_memory op=read since=me` before each dispatch; workers post fact/failed/question with handle evidence and return handles.
+- `fox packet "<task>"` gives the `Packet:` rows for each brief.
 - `fox dispatch --writer` holds one writer lease per repo, `--reviewer` for reviewers; `fox wait` blocks on them; `fox swarm run plan.toml` runs a whole plan with a review panel.
 
 Derived from: superpowers subagent-driven-development, dispatching-parallel-agents, using-git-worktrees; mattpocock-skills implement-spec; agent-skills references/orchestration-patterns (MIT, see NOTICE.md).

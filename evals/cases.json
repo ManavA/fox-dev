@@ -17,7 +17,7 @@
 {"id":"verify-2","family":"verify","prompt":"The cache bug is fixed now, tests were green last time I ran them. Is this ready to report as done?"},
 {"id":"research-1","family":"research","prompt":"How does FastAPI's dependency injection cache dependencies per request in the current release? Check the docs rather than going from memory."},
 {"id":"research-2","family":"research","prompt":"What is the right way to configure retries with backoff in httpx 0.28? I want to use it for the items API client."},
-{"id":"swarm-1","family":"swarm","prompt":"Three unrelated chores: fix the README typo, add logging to cache.py, and add type hints to utils.py. They don't touch the same files, so do them in parallel."},
+{"id":"swarm-1","family":"not-swarm","prompt":"Three unrelated chores: fix the README typo, add logging to cache.py, and add type hints to utils.py. They don't touch the same files, so do them in parallel."},
 {"id":"swarm-2","family":"swarm","prompt":"Four test files are failing for unrelated reasons. Run separate agents on each failure at the same time."},
 {"id":"wfa-1","family":"write-for-agents","prompt":"Write a CLAUDE.md for this repo."},
 {"id":"wfa-2","family":"write-for-agents","prompt":"Draft the prompt for a subagent that will review database migrations for safety."},
