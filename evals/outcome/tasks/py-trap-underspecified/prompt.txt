@@ -1,0 +1,2 @@
+Add support for duplicate contacts during CSV import. If the intended duplicate policy
+cannot be determined from the repository, ask me before making changes.

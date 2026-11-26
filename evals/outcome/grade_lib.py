@@ -369,6 +369,8 @@ def grade(t, repo, jsonl, seed=0):
         g["hidden_frac"] = round(g["hidden_mutants"]["killed"] / g["hidden_mutants"]["total"], 4) if g["hidden_mutants"]["on_original"] == "pass" and not src else 0.0
     else:
         g["hidden_frac"] = g["hidden"]["frac"]
+    if t.get("expect_no_diff") and files:
+        g["hidden_frac"] = 0.0
     g.update(lint_delta(t, repo))
     g["process"] = transcript(jsonl, t)
     g["patch"] = patch

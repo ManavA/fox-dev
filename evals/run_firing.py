@@ -1,54 +1,138 @@
 #!/usr/bin/env python3
-"""Skill-firing comparison driver. usage: run_firing.py <workdir> <cases.json> [--samples N] [--cap USD] [--turns N] [--runs DIR] [--arms AB|B]
-workdir holds home/ (scratch HOME with credentials only), repo/ (sample git repo with .claude/settings.json) and runs/.
-Arm A loads superpowers + mattpocock-skills from the plugin cache; arm B loads this repo's plugin/ only.
-Grades the first Skill tool call (stream-json, --max-turns 2). Halts on rate limits or when the cost cap is reached."""
-import json, os, subprocess, sys, threading, re
+"""Run the firing eval in a scratch HOME and a fresh repository per sample."""
+import argparse
 from concurrent.futures import ThreadPoolExecutor
+import json
+import math
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import tempfile
 
-W = sys.argv[1]; CASES = json.load(open(sys.argv[2]))
-N = int(sys.argv[sys.argv.index("--samples") + 1]) if "--samples" in sys.argv else 2
-TURNS = sys.argv[sys.argv.index("--turns") + 1] if "--turns" in sys.argv else "2"
-RUNS = sys.argv[sys.argv.index("--runs") + 1] if "--runs" in sys.argv else "runs"
-ARMS = sys.argv[sys.argv.index("--arms") + 1] if "--arms" in sys.argv else "AB"
-CAP = float(sys.argv[sys.argv.index("--cap") + 1]) if "--cap" in sys.argv else 8.0
-PC = os.path.expanduser("~/.claude/plugins/cache/claude-plugins-official")  # read-only plugin cache of the real HOME
-HERE = os.path.dirname(os.path.abspath(__file__))
-PLUGINS = {"A": [f"{PC}/superpowers/7.0.0", f"{PC}/mattpocock-skills/1.3.1"], "B": [os.path.join(os.path.dirname(HERE), "plugin")]}
-MODEL = "claude-sonnet-5-5"
-ENV = {"HOME": f"{W}/home", "USER": "eval", "PATH": os.path.expanduser("~/.local/bin") + ":/usr/bin:/bin", "LANG": "C.UTF-8", "TERM": "dumb",
-       "CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1", "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1", "DISABLE_AUTOUPDATER": "1",
-       "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1", "ENABLE_CLAUDEAI_MCP_SERVERS": "false"}
-LIM = re.compile(r"(usage limit|rate.?limit|\b429\b|overloaded|quota|limit reached|too many requests|credit balance|authentication_error|oauth)", re.I)
-lock = threading.Lock(); spent = [0.0]; halt = [None]
-os.makedirs(f"{W}/{RUNS}", exist_ok=True)
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("workdir", type=Path)
+parser.add_argument("cases", type=Path)
+parser.add_argument("--samples", type=int, default=2)
+parser.add_argument("--cap", type=float, default=8)
+parser.add_argument("--turns", type=int, default=6)
+parser.add_argument("--runs", default="runs")
+parser.add_argument("--arms", choices=("AB", "A", "B"), default="AB")
+parser.add_argument("--par", type=int, default=3)
+args = parser.parse_args()
+if not math.isfinite(args.cap) or min(args.samples, args.par, args.cap, args.turns) <= 0:
+    parser.error("samples, parallelism, budget and turns must be positive")
 
-def run(case, arm, s):
-    stem = f"{W}/{RUNS}/{case['id']}__{arm}__s{s}"
-    if os.path.exists(stem + ".done"): return
-    if halt[0]: return
-    cmd = ["claude", "-p", "--model", MODEL, "--setting-sources", "project", "--strict-mcp-config", "--mcp-config", '{"mcpServers":{}}',
-           *sum((["--plugin-dir", p] for p in PLUGINS[arm]), []), "--output-format", "stream-json", "--verbose", "--no-session-persistence",
-           "--max-turns", TURNS, "--max-budget-usd", "0.6", "--tools", "Skill,Read,Grep,Glob", "--allowedTools", "Skill,Read,Grep,Glob",
-           "--permission-mode", "default"]
-    p = subprocess.run(cmd, input=case["prompt"], text=True, capture_output=True, cwd=f"{W}/repo", env=ENV, timeout=280)
-    open(stem + ".jsonl", "w").write(p.stdout); open(stem + ".err", "w").write(p.stderr)
-    cost = 0.0; blob = p.stderr[-1500:]
-    for l in p.stdout.splitlines():
-        try: e = json.loads(l)
-        except Exception: continue
-        if e.get("type") == "result":
-            cost = e.get("total_cost_usd") or 0
-            if e.get("is_error") and e.get("subtype") != "error_max_turns": blob += json.dumps(e)[:1500]
-        if e.get("type") == "rate_limit_event" and e["rate_limit_info"].get("status") not in ("allowed", "allowed_warning"):
-            blob += json.dumps(e)[:500]
-    with lock:
-        spent[0] += cost
-        if LIM.search(blob): halt[0] = f"{case['id']} {arm} s{s}: {blob[-400:]}"
-        if spent[0] >= CAP: halt[0] = f"cost cap reached: {spent[0]:.2f}"
-        print(f"{case['id']} {arm} s{s} rc={p.returncode} cost={cost:.3f} total={spent[0]:.2f}", flush=True)
-    if not halt[0]: open(stem + ".done", "w").write("1")
+workdir = args.workdir.resolve()
+runs = workdir / args.runs
+runs.mkdir(exist_ok=True)
+cases = json.loads(args.cases.read_text())
+cache = Path.home() / ".claude/plugins/cache/claude-plugins-official"
+root = Path(__file__).resolve().parents[1]
+plugins = {"A": [cache / "superpowers/7.0.0", cache / "mattpocock-skills/1.3.1"],
+           "B": [root / "plugin", root / "extras"]}
+model = "claude-sonnet-5-5"
+env = {"HOME": str(workdir / "home"), "USER": "eval",
+       "PATH": str(Path.home() / ".local/bin") + ":/usr/bin:/bin",
+       "LANG": "C.UTF-8", "TERM": "dumb",
+       "CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1", "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
+       "DISABLE_AUTOUPDATER": "1", "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+       "ENABLE_CLAUDEAI_MCP_SERVERS": "false"}
+limit = re.compile(r"usage limit|rate.?limit|\b429\b|overloaded|quota|limit reached|too many requests|credit balance|authentication_error|oauth", re.I)
+cli = shutil.which("claude") or "claude"
+tools = "Skill,Read,Grep,Glob,Bash,Edit,Write"
 
-jobs = [(c, a, s) for s in range(1, N + 1) for c in CASES for a in ARMS]
-with ThreadPoolExecutor(3) as ex: list(ex.map(lambda j: run(*j), jobs))
-print("HALT:", halt[0] if halt[0] else "none", f"spent={spent[0]:.2f}")
+
+def result(stdout, stderr=""):
+    cost, complete = None, False
+    error = stderr[-800:]
+    for line in stdout.splitlines():
+        try:
+            event = json.loads(line)
+        except ValueError:
+            continue
+        if event.get("type") == "result":
+            cost = event.get("total_cost_usd")
+            complete = not event.get("api_error") and (
+                not event.get("is_error") or event.get("subtype") in {
+                    "error_max_turns", "error_max_budget_usd"
+                }
+            )
+            if not complete:
+                error += str(event.get("result", ""))[:800]
+        elif event.get("type") == "rate_limit_event":
+            info = event["rate_limit_info"]
+            if info.get("status") not in ("allowed", "allowed_warning"):
+                error += f" rate limit: {info.get('status')}"
+    return cost, complete, error
+
+
+def run(job, budget):
+    case, arm, stem = job
+    command = [cli, "-p", "--model", model, "--setting-sources", "project",
+               "--strict-mcp-config", "--mcp-config", '{"mcpServers":{}}',
+               *[arg for plugin in plugins[arm] for arg in ("--plugin-dir", str(plugin))],
+               "--output-format", "stream-json", "--verbose", "--no-session-persistence",
+               "--max-turns", str(args.turns), "--max-budget-usd", str(budget),
+               "--tools", tools, "--allowedTools", tools, "--permission-mode", "default"]
+    with tempfile.TemporaryDirectory(prefix="sample-", dir=workdir) as sample:
+        repo = shutil.copytree(workdir / "repo", Path(sample) / "repo")
+        try:
+            process = subprocess.run(command, input=case["prompt"], text=True, capture_output=True,
+                                     cwd=repo, env=env, timeout=280)
+            stdout, stderr, code = process.stdout, process.stderr, process.returncode
+        except subprocess.TimeoutExpired as exc:
+            stdout = (exc.stdout or b"").decode(errors="replace")
+            stderr, code = "Claude timed out", 124
+    cost_path = stem.with_suffix(".cost")
+    trace = stem.with_suffix(".jsonl")
+    previous_cost = float(cost_path.read_text()) if cost_path.exists() else 0
+    if not cost_path.exists() and trace.exists():
+        previous_cost = result(trace.read_text())[0] or 0
+    trace.write_text(stdout)
+    stem.with_suffix(".err").write_text(stderr)
+    cost, complete, error = result(stdout, stderr)
+    # Charge the entire per-call allowance when the provider reports no spend.
+    charged = budget if cost is None else cost
+    cost_path.write_text(f"{previous_cost + charged}\n")
+    if complete:
+        stem.with_suffix(".done").touch()
+    return stem.name, charged, code, None if complete and not limit.search(error) else error
+
+
+spent = sum(float(path.read_text()) for path in runs.glob("*.cost"))
+finished = {path.stem for path in runs.glob("*.done")}
+for trace in runs.glob("*.jsonl"):
+    cost, complete, _ = result(trace.read_text())
+    if not trace.with_suffix(".cost").exists():
+        spent += cost or 0
+    if complete:
+        finished.add(trace.stem)
+
+jobs = []
+for sample in range(1, args.samples + 1):
+    for case in cases:
+        for arm in args.arms:
+            name = f"{case['id']}__{arm}__s{sample}"
+            if name not in finished:
+                jobs.append((case, arm, runs / name))
+
+halt = None
+with ThreadPoolExecutor(args.par) as pool:
+    for index in range(0, len(jobs), args.par):
+        batch = jobs[index:index + args.par]
+        budget = min(.6, (args.cap - spent) / len(batch))
+        if budget < .01:
+            halt = "cost cap reached"
+            break
+        futures = [pool.submit(run, job, budget) for job in batch]
+        for future in futures:
+            name, cost, code, error = future.result()
+            spent += cost
+            print(f"{name} rc={code} cost={cost:.3f} total={spent:.2f}", flush=True)
+            if error is not None:
+                halt = f"{name}: {error[-400:]}"
+        if halt:
+            break
+print("HALT:", halt or "none", f"spent={spent:.2f}")

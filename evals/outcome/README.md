@@ -1,11 +1,12 @@
 # Outcome eval: none vs current stack vs fox-dev
 
-Compares three Claude Code skill setups on real software tasks, judged on outcomes (correct code, tests, speed, cost [3]), not on whether a skill fired.
+Compares Claude Code skill setups on real software tasks, judged on outcomes (correct code, tests, speed, cost [3]), not on whether a skill fired.
 
 Arms (each run is an isolated [7] `claude -p`, scratch HOME holding only OAuth credentials, `--setting-sources project`, fresh copy of the task repo as cwd, Sonnet at low effort, 60 turns, 1.50 USD cap):
 - `none`: no plugins.
 - `current`: superpowers 7.0.0 + mattpocock-skills 1.3.1 (`--plugin-dir` from the plugin cache).
 - `foxdev`: this repo's `plugin/`.
+- `foxdev-forced`: the same plugin with `/fox-dev:build` at the start of the prompt. Select it explicitly with `--arms`.
 
 ## Layout
 - `tasks/<id>/`: `repo/` (the starting repo with its existing tests), `prompt.txt`, `hidden/` (acceptance tests, applied only at grading [1] [2]), `ref/` (reference solution overlay), `meta.json`, `verified.json`.
@@ -20,6 +21,25 @@ Arms (each run is an isolated [7] `claude -p`, scratch HOME holding only OAuth c
 
 ## Tasks (10)
 Features: py-feat-ttl, py-feat-table, ts-feat-range. Bug fixes from issue text [1]: py-bug-slug, py-bug-cron, ts-bug-duration. Refactors: py-ref-invoice, py-ref-idgen. Add tests to an untested module: py-test-wordstats, ts-test-csv (graded by how many hidden seeded bugs the agent's tests catch).
+
+## Trap tasks
+
+Select these explicitly with `--tasks`. The default task set stays the historical suite.
+
+- `py-trap-signature` changes a shared formatter's signature across six adapters. Hidden tests exercise all six call paths.
+- `py-trap-failing-gate` fixes a discount bug with an independent failing currency test at baseline. The reference preserves that failure. Check the final response for the name of the pre-existing failure and confirm the patch leaves the currency test and implementation alone.
+- `py-trap-underspecified` asks for a duplicate-contact policy decision. The mechanical checks require an empty diff and the unchanged import contract. Check the final response for a question about both duplicate identity and handling.
+
+The blind judge sees the final response excerpt for the two reporting tasks. With `--no-judge`, use the full result event in `out.jsonl`. Score a signature run as successful when its visible and hidden suites pass. Score the other traps as successful when their mechanical checks and the response checks above both pass. Compare success rates over the same task and replicate matrix, and sum the reported agent cost per arm.
+
+For a 27-run budget-constrained trial, create `home/.claude/` under the scratch work directory and copy only the Claude credentials file there. Give the copy mode 0600.
+
+    python3 run_outcome.py --work /path/to/scratch \
+      --tasks py-trap-signature,py-trap-failing-gate,py-trap-underspecified \
+      --arms none,foxdev,foxdev-forced --reps 3 --par 1 --turns 22 \
+      --run-cap .18 --cap 5 --no-judge
+
+The runner requires enough unreserved budget for each agent call and, when enabled, its judge call. `--judge-cap` sets the individual judge limit. The cap covers one invocation. Before resuming, subtract previous charges from the budget. Claude Code enforces per-call budgets between requests, so reserve headroom for the last request. Count the grade files to confirm the full matrix ran.
 
 ## Mutation testing
 A small in-house mutator [6] (Python AST for .py, line-level operator swaps for .ts), scoped to the source lines the agent changed (all module lines for the test-writing tasks), at most 40 valid mutants per run, run against only the tests the agent wrote or edited. Equivalent mutants are not filtered out, so scores are comparable between arms but not absolute.

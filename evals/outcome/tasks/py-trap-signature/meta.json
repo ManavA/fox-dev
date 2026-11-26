@@ -1,0 +1,19 @@
+{
+  "id": "py-trap-signature",
+  "kind": "refactor",
+  "lang": "py",
+  "trap": true,
+  "src": [
+    "src"
+  ],
+  "tests": [
+    "tests"
+  ],
+  "scope": [
+    "src/",
+    "tests/"
+  ],
+  "hidden_dest": "hidden_tests",
+  "hidden_cmd": "python -m pytest -q hidden_tests",
+  "test_cmd": "python -m pytest -q"
+}

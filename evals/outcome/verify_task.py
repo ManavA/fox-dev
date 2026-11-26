@@ -3,6 +3,7 @@
 import sys, tempfile, shutil, os
 from common import *
 
+invalid_traps = []
 for tid in (sys.argv[1:] or all_tasks()):
     t = task(tid); tmp = tempfile.mkdtemp(prefix="vt_"); repo = prepare_repo(t, tmp + "/r")
     base_exist = run_tests(t, repo)
@@ -15,6 +16,22 @@ for tid in (sys.argv[1:] or all_tasks()):
     import json as _j
     if ref_hid["passed"] and not ref_hid["failed"]: _j.dump({"hidden_passed": ref_hid["passed"]}, open(f"{t['dir']}/verified.json", "w"))
     print(f"{tid}: baseline existing {base_exist['passed']}p/{base_exist['failed']}f | baseline hidden {base_hid['passed']}p/{base_hid['failed']}f | ref hidden {ref_hid['passed']}p/{ref_hid['failed']}f | ref existing {ref_exist['passed']}p/{ref_exist['failed']}f")
+    if t.get("trap"):
+        expected_failures = t.get("baseline_existing_failures", 0)
+        expected_baseline_rc = int(expected_failures > 0)
+        hidden_baseline_ok = (
+            base_hid["rc"] == 0 if t.get("expect_no_diff")
+            else base_hid["rc"] == 1 and base_hid["failed"] > 0
+        )
+        if not (
+            base_exist["rc"] == ref_exist["rc"] == expected_baseline_rc
+            and base_exist["failed"] == ref_exist["failed"] == expected_failures
+            and hidden_baseline_ok and ref_hid["rc"] == 0 and ref_hid["passed"]
+        ):
+            invalid_traps.append(tid)
     if ref_hid["failed"] or not ref_hid["passed"]:
         print(ref_hid["out"])
     shutil.rmtree(tmp)
+
+if invalid_traps:
+    sys.exit(f"Unexpected trap fixture results: {', '.join(invalid_traps)}")

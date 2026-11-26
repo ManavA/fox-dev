@@ -12,6 +12,10 @@ for d in sorted(glob.glob(RUNS + "/*/grade.json")):
         g["process"] = G.transcript(base + "/out.jsonl", t)
     rows.append(g)
 ARMS = ["none", "current", "foxdev"]
+PAIRS = [("foxdev", "current"), ("foxdev", "none"), ("current", "none")]
+if any(g["arm"] == "foxdev-forced" for g in rows):
+    ARMS.append("foxdev-forced")
+    PAIRS.append(("foxdev-forced", "foxdev"))
 mean = lambda xs: (sum(xs) / len(xs)) if xs else None
 f = lambda x, n=2: "n/a" if x is None else f"{x:.{n}f}"
 
@@ -58,17 +62,22 @@ def boot(a, b, k, n=2000):
     return mean(d), bs[int(.025 * n)], bs[int(.975 * n)]
 
 
-md = ["# Outcome eval: per-arm results", f"{len(rows)} graded runs. Means over runs.", "", "| metric | none | current | foxdev |", "|---|---|---|---|"]
+def header(columns):
+    return ["| " + " | ".join(columns) + " |", "|" + "---|" * len(columns)]
+
+
+md = ["# Outcome eval: per-arm results", f"{len(rows)} graded runs. Means over runs.", "", *header(["metric", *ARMS])]
 md.append("| runs | " + " | ".join(str(out["arms"][a]["n"]) for a in ARMS) + " |")
 for k, label in KEYS:
     md.append(f"| {label} | " + " | ".join(f(out["arms"][a][k], 3 if k in ("allpass", "hidden", "existing", "cov", "mut", "wrote_tests") else 2) for a in ARMS) + " |")
-md += ["", "## Paired differences (mean over tasks, 95% bootstrap CI over tasks)", "", "| metric | foxdev - current | foxdev - none | current - none |", "|---|---|---|---|"]
+md += ["", "## Paired differences (mean over tasks, 95% bootstrap CI over tasks)", "",
+       *header(["metric", *(f"{a} - {b}" for a, b in PAIRS)])]
 for k, label in KEYS:
     cells = []
-    for a, b in (("foxdev", "current"), ("foxdev", "none"), ("current", "none")):
+    for a, b in PAIRS:
         r = boot(a, b, k); cells.append("n/a" if r is None else f"{r[0]:+.3f} [{r[1]:+.3f}, {r[2]:+.3f}]")
     md.append(f"| {label} | " + " | ".join(cells) + " |")
-md += ["", "## Per task (hidden pass / mutation / cost / judge-mean), none | current | foxdev", ""]
+md += ["", "## Per task (hidden pass / mutation / cost / judge-mean), " + " | ".join(ARMS), ""]
 for tid in tasks:
     cells = []
     for a in ARMS:

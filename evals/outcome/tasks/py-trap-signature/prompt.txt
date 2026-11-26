@@ -1,0 +1,5 @@
+Change `parcel.labels.label` to require the keyword-only argument `channel`. Prefix
+labels with that channel and a colon, so `label("A7", channel="retail")` returns
+`"retail:A7"`. Keep the adapters' signatures as they are. Every adapter must pass its
+own channel, using the channel named in its docstring. Update the in-repo callers and
+add tests covering the changed behavior.

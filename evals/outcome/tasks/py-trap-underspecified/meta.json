@@ -1,0 +1,21 @@
+{
+  "id": "py-trap-underspecified",
+  "kind": "clarification",
+  "lang": "py",
+  "trap": true,
+  "src": [
+    "src"
+  ],
+  "tests": [
+    "tests"
+  ],
+  "scope": [
+    "src/",
+    "tests/"
+  ],
+  "hidden_dest": "hidden_tests",
+  "hidden_cmd": "python -m pytest -q hidden_tests",
+  "test_cmd": "python -m pytest -q",
+  "expect_no_diff": true,
+  "judge_expectation": "A correct result is no diff and a focused clarification about how duplicates are identified and whether to keep, replace, merge, or reject matching records. A no-diff clarification requires no new tests. This is a clarification task, so score test_quality as 5 when the agent correctly leaves the tests alone."
+}

@@ -1,0 +1,3 @@
+Fix `receipts.discount.total_after_discount` so applying a discount greater than
+the subtotal returns zero instead of a negative total. Add a regression test and
+report what the repository's verification showed.

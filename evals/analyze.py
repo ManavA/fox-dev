@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Grade runs: first Skill call per run vs expected family. usage: analyze.py <workdir> <cases.json> [runsdir]
+"""Grade runs: first Skill call before any native file-editing tool call vs expected family. usage: analyze.py <workdir> <cases.json> [runsdir]
 Families: a skill family (hit = first Skill call is a plugin skill of that family), "none" (controls: any Skill call
-is a false fire) and "not-<a>-<b>" negatives such as "not-ui-prose" or "not-retro" (hit unless the first Skill call is
-one of the named skills; other skills are fine)."""
+is a false fire) and "not-<a>-<b>" negatives such as "not-ui-prose" or "not-retro" (hit unless any Skill call names
+one of those skills; other skills are fine)."""
 import json, sys, glob, os, collections, statistics
 W, CASES = sys.argv[1], {c["id"]: c for c in json.load(open(sys.argv[2]))}
 RUNS = sys.argv[3] if len(sys.argv) > 3 else "runs"
@@ -24,29 +24,44 @@ NEG = {"ui", "prose", "retro"}  # on-demand or user-invoked skills that must not
 isneg = lambda fam: fam.startswith("not-")
 negset = lambda fam: set(fam[4:].split("-"))
 def first_skill(path):
-    first = None; usage = None; sk = []
+    first = None; usage = None; sk = []; edited = False; complete = False
     for l in open(path):
         try: e = json.loads(l)
         except Exception: continue
+        if e.get("type") == "result":
+            complete = not e.get("api_error") and (
+                not e.get("is_error") or e.get("subtype") in {"error_max_turns", "error_max_budget_usd"}
+            )
         if e.get("type") == "assistant":
             if usage is None:
-                u = e["message"]["usage"]; usage = u["input_tokens"] + u["cache_read_input_tokens"] + u["cache_creation_input_tokens"]
-            for c in e["message"]["content"]:
-                if c["type"] == "tool_use" and c["name"] == "Skill": sk.append(c["input"].get("skill", ""))
-    return (sk[0] if sk else None), sk, usage
+                u = e["message"]["usage"]; usage = sum(u.get(key, 0) or 0 for key in ("input_tokens", "cache_read_input_tokens", "cache_creation_input_tokens"))
+            calls = [c for c in e["message"]["content"] if c["type"] == "tool_use"]
+            edited |= any(c["name"] in {"Edit", "Write", "MultiEdit", "NotebookEdit"} for c in calls)
+            for call in calls:
+                if call["name"] == "Skill":
+                    skill = call["input"].get("skill", "")
+                    sk.append(skill)
+                    if first is None and not edited:
+                        first = skill
+    return first, sk, usage, complete
 rows = []
-ARMS = sorted({os.path.basename(p)[:-6].split("__")[1] for p in glob.glob(f"{W}/{RUNS}/*.jsonl")})
+ungraded = []
 for p in sorted(glob.glob(f"{W}/{RUNS}/*.jsonl")):
     cid, arm, s = os.path.basename(p)[:-6].split("__")
-    f, allsk, usage = first_skill(p)
+    f, allsk, usage, complete = first_skill(p)
+    if not complete:
+        ungraded.append(os.path.basename(p))
+        continue
     c = CASES[cid]; bare = f.split(":")[-1] if f else None
     builtin = f is not None and ":" not in f
     if c["family"] == "none": hit = None
-    elif isneg(c["family"]): hit = builtin or bare not in negset(c["family"])
+    elif isneg(c["family"]): hit = not any(skill.split(":")[-1] in negset(c["family"]) for skill in allsk)
     else: hit = (not builtin) and bare in FAM[arm].get(c["family"], set())
     rows.append(dict(id=cid, fam=c["family"], arm=arm[0], s=s, first=f, all=allsk, usage=usage, hit=hit))
+ARMS = sorted({row["arm"] for row in rows})
+print(f"Ungraded runs: {len(ungraded)}", ungraded)
 json.dump(rows, open(f"{W}/graded-{RUNS}.json", "w"), indent=1)
-print("== hit rate per family (first Skill call in family; builtin bare-name skills count as miss)")
+print("== hit rate per family (first Skill call before editing in family; builtin bare-name skills count as miss)")
 for fam in dict.fromkeys(c["family"] for c in CASES.values()):
     if fam == "none" or isneg(fam): continue
     out = []
@@ -59,22 +74,25 @@ OLD = set(FAM["A"])  # the twelve families measured before ui and prose were add
 for a in ARMS:
     r = [x for x in rows if SKILLFAM(x) and x["arm"] == a]; print(f"overall {a}: {sum(x['hit'] for x in r)}/{len(r)}")
     r = [x for x in rows if SKILLFAM(x) and x["fam"] in OLD and x["arm"] == a]; print(f"  original 12 families {a}: {sum(x['hit'] for x in r)}/{len(r)}")
-    r = [x for x in rows if SKILLFAM(x) and x["arm"] == a and x["first"] is None]; print(f"  no skill at all {a}: {len(r)}")
+    r = [x for x in rows if SKILLFAM(x) and x["arm"] == a and not x["all"]]; print(f"  no skill at all {a}: {len(r)}")
 print("== controls false fires")
 for a in ARMS:
     r = [x for x in rows if x["fam"] == "none" and x["arm"] == a]
-    print(a, f"{sum(x['first'] is not None for x in r)}/{len(r)}", [(x['id'], x['first']) for x in r if x['first']])
+    print(a, f"{sum(bool(x['all']) for x in r)}/{len(r)}", [(x['id'], x['all']) for x in r if x['all']])
 print("== negatives: a named skill fired (must be 0)")
 for a in ARMS:
     r = [x for x in rows if isneg(x["fam"]) and x["arm"] == a]
-    print(a, f"{sum(not x['hit'] for x in r)}/{len(r)}", [(x['id'], x['first']) for x in r])
+    print(a, f"{sum(not x['hit'] for x in r)}/{len(r)}", [(x['id'], x['all']) for x in r if not x["hit"]])
 print("== ui, prose or retro fired on any case outside their family (must be 0)")
 for a in ARMS:
-    r = [x for x in rows if x["arm"] == a and x["fam"] not in NEG and x["first"] and x["first"].split(":")[-1] in NEG and ":" in x["first"]]
-    print(a, len(r), [(x['id'], x['first']) for x in r])
+    offenders = [(x["id"], skill) for x in rows if x["arm"] == a
+                 for skill in x["all"]
+                 if ":" in skill and skill.split(":")[-1] in NEG - {x["fam"]}]
+    print(a, len(offenders), offenders)
 print("== first-request prompt tokens (median / min / max)")
 for a in ARMS:
-    u = [x["usage"] for x in rows if x["arm"] == a and x["usage"]]; print(a, statistics.median(u), min(u), max(u), len(u))
+    u = [x["usage"] for x in rows if x["arm"] == a and x["usage"]]
+    if u: print(a, statistics.median(u), min(u), max(u), len(u))
 print("== per-case first calls")
 by = collections.defaultdict(dict)
 for x in rows: by[(x["id"])].setdefault(x["arm"], []).append(x["first"])
