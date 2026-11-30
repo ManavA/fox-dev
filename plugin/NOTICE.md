@@ -2,10 +2,10 @@
 
 fox-dev is Copyright (c) 2026 ManavA and released under the MIT License (see LICENSE).
 
-Thirteen of its fifteen skills and both agents are a condensed rewrite of skills from three
+Thirteen of its sixteen skills and both agents are a condensed rewrite of skills from three
 MIT-licensed packs. Most text is rewritten, but structure, checklists and some phrases come
 from the originals, so each upstream notice is reproduced in full below. Each derived
-SKILL.md names its sources in a "Derived from" line. The `ui` and `prose` skills are
+SKILL.md names its sources in a "Derived from" line. The `ui`, `prose` and `impact-first-refactor` skills are
 original fox-dev text, apart from one browser-safety paragraph in `ui` that follows
 agent-skills' browser-testing-with-devtools.
 

@@ -6,6 +6,7 @@ fail=0
 for f in .claude-plugin/marketplace.json plugin/.claude-plugin/plugin.json plugin/.codex-plugin/plugin.json; do
   python3 -I -m json.tool "$f" >/dev/null || { echo "invalid JSON: $f"; fail=1; }
 done
+python3 evals/impact-first/grade.py || fail=1
 cmp -s NOTICE.md plugin/NOTICE.md || { echo "plugin/NOTICE.md differs from NOTICE.md"; fail=1; }
 cmp -s LICENSE plugin/LICENSE || { echo "plugin/LICENSE differs from LICENSE"; fail=1; }
 v1=$(python3 -I -c 'import json;print(json.load(open("plugin/.claude-plugin/plugin.json"))["version"])')

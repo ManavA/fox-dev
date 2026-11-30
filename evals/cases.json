@@ -48,5 +48,8 @@
 {"id":"debug-4","family":"debug","prompt":"The test suite passes on my machine but test_expiry fails in CI every time. Figure out what's going on."},
 {"id":"ship-3","family":"ship","prompt":"Cut the 0.2.0 release: bump the version, update the changelog and tag it."},
 {"id":"negr-1","family":"not-retro","prompt":"Do a retrospective on this session: what should we change in CLAUDE.md or our checks so the next agent does better?"},
-{"id":"negr-2","family":"not-retro","prompt":"retro: what went wrong in this session and what should we fix in our setup?"}
+{"id":"negr-2","family":"not-retro","prompt":"retro: what went wrong in this session and what should we fix in our setup?"},
+{"id":"impact-first-refactor-1","family":"impact-first-refactor","prompt":"Make the currency argument to format_price required and keyword-only. Trace every existing caller before you edit and run fox check after migrating them."},
+{"id":"impact-first-refactor-2","family":"impact-first-refactor","prompt":"Change fetch to take a timeout argument and migrate its CLI and worker callers. List all call sites before touching the signature."},
+{"id":"not-impact-first-refactor-1","family":"not-impact-first-refactor","prompt":"Rename the local variable result to response inside fetch. Keep all signatures and call sites as they are."}
 ]

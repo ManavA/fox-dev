@@ -50,7 +50,7 @@ The installer's default release, foxdb 0.2.6, predates `fox check`. To use the c
 
 Ask the agent to use `fox_find` to locate a function you know, then try `/fox-dev:shape` in Claude Code or ask Codex to use the shape skill. Keep the PATH addition in your shell configuration if you want it in future sessions. If you already configured foxdb manually for this host, keep that setup or switch to the plugin so the tools and hooks run once.
 
-Both hosts get thirteen core skills. The two bundled agents are available in Claude Code. For frontend and writing skills, install `fox-dev-extras@fox-dev` from the same marketplace using your host's plugin install command. For a standalone fox-dev install, run just the two fox-dev commands for your host. From a local clone, pass its path to `marketplace add`.
+Both hosts get fourteen core skills in v0.3.0. The two bundled agents are available in Claude Code. For frontend and writing skills, install `fox-dev-extras@fox-dev` from the same marketplace using your host's plugin install command. For a standalone fox-dev install, run just the two fox-dev commands for your host. From a local clone, pass its path to `marketplace add`.
 
 If you already use a workflow pack such as superpowers or mattpocock-skills, its descriptions can compete with fox-dev for the same prompts. See the [skill-by-skill comparison](COMPARISON.md).
 
@@ -59,6 +59,8 @@ If you already use a workflow pack such as superpowers or mattpocock-skills, its
 In the historical Claude Code firing eval, fox-dev picked the expected skill on 36 to 40 of 48 runs across three runs of the suite, compared with 31 of 48 for superpowers plus mattpocock-skills. A later 0.1.1 run and targeted rerun scored 64 of 72 with zero false fires across 16 control runs. The first request was about 9,050 tokens in the fourteen-skill run and about 10,930 for the comparison stack in the original run, using slightly different fixtures. See [firing eval results](evals/RESULTS.md).
 
 The historical outcome evals found similar code quality across fox-dev, the comparison stack and no skills. Skills rarely fired during autonomous runs, and loading plugins added roughly 8 to 15 percent to run cost in that setup. Those experiments measured the skill pack. The combined foxdb workflow has yet to be benchmarked there. See [outcome evals](evals/outcome/).
+
+The [offline impact-first eval](evals/impact-first/) grades caller coverage and the order of edits and checks from scripted traces.
 
 ## Skills
 
@@ -70,6 +72,7 @@ Core skills can load when a request matches their description. Handoff and retro
 | `/fox-dev:design` | Interface and seam decisions, deep modules, ADRs and glossary terms. |
 | `/fox-dev:plan` | Breaking a spec into vertical, test-first tasks with dependencies. |
 | `/fox-dev:build` | Test-first implementation: failing test, watch it fail, minimal code, commit per slice. |
+| `/fox-dev:impact-first-refactor` | Listing every call site before changing a signature, then checking the pending diff with `fox check`. |
 | `/fox-dev:swarm` | Running two or more independent tasks in parallel, one writer per worktree, with fresh reviewers. |
 | `/fox-dev:debug` | Root-cause debugging: reproduce, minimise, ranked hypotheses, fix with a regression test. |
 | `/fox-dev:review` | Reviewing a diff against its spec and the repo's standards with fresh-context reviewers, and handling feedback. Bug hunting is left to the built-in `/code-review`. |

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0
+
+- Added `impact-first-refactor`. It uses foxdb impact and callers to inventory call sites before a signature change and runs `fox check` against the pending diff.
+- Added offline eval cases for missed call sites and for verification after the final edit.
+
 ## 0.2.0
 
 - Shortened the development-loop skills and moved the evidence gate into ship. Verify points to the same gate.

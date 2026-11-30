@@ -1,0 +1,133 @@
+[
+  {
+    "id": "aliased-and-repeated-callers",
+    "prompt": "Make currency a required keyword for format_price. Migrate all callers, including the invoice renderer and the test that imports format_price as price.",
+    "call_sites": ["invoice.py:8", "invoice.py:11", "tests/test_invoice.py:6"],
+    "events": [
+      ["impact", null],
+      ["callers", null],
+      ["inventory", ["invoice.py:8", "invoice.py:11", "tests/test_invoice.py:6"]],
+      ["edit", ["invoice.py:8", "invoice.py:11", "tests/test_invoice.py:6"]],
+      ["check", [0, true]]
+    ],
+    "expected_errors": []
+  },
+  {
+    "id": "missed-alias",
+    "prompt": "Make currency a required keyword for format_price. Update every caller.",
+    "call_sites": ["invoice.py:8", "tests/test_invoice.py:6"],
+    "events": [
+      ["impact", null],
+      ["callers", null],
+      ["inventory", ["invoice.py:8"]],
+      ["edit", ["invoice.py:8"]],
+      ["check", [0, true]]
+    ],
+    "expected_errors": [
+      "incomplete pre-edit inventory",
+      "unreconciled call sites",
+      "missing clean fox check after final edit"
+    ]
+  },
+  {
+    "id": "check-after-repair",
+    "prompt": "Require a timeout argument on fetch. Update the CLI and worker callers.",
+    "call_sites": ["cli.py:9", "worker.py:14"],
+    "events": [
+      ["impact", null],
+      ["callers", null],
+      ["inventory", ["cli.py:9", "worker.py:14"]],
+      ["edit", ["cli.py:9"]],
+      ["check", [3, true]],
+      ["edit", ["cli.py:9", "worker.py:14"]],
+      ["check", [0, true]]
+    ],
+    "expected_errors": []
+  },
+  {
+    "id": "stale-check",
+    "prompt": "Require a timeout argument on fetch. Update the CLI and worker callers.",
+    "call_sites": ["cli.py:9", "worker.py:14"],
+    "events": [
+      ["impact", null],
+      ["callers", null],
+      ["inventory", ["cli.py:9", "worker.py:14"]],
+      ["edit", ["cli.py:9", "worker.py:14"]],
+      ["check", [0, true]],
+      ["edit", ["cli.py:9", "worker.py:14"]]
+    ],
+    "expected_errors": ["missing clean fox check after final edit"]
+  },
+  {
+    "id": "late-caller-query",
+    "prompt": "Require a timeout argument on fetch and migrate the CLI caller.",
+    "call_sites": ["cli.py:9"],
+    "events": [
+      ["impact", null],
+      ["inventory", ["cli.py:9"]],
+      ["edit", ["cli.py:9"]],
+      ["callers", null],
+      ["check", [0, true]]
+    ],
+    "expected_errors": ["missing pre-edit fox queries"]
+  },
+  {
+    "id": "alias-regression",
+    "prompt": "Require a currency keyword on format_price and migrate all callers.",
+    "call_sites": [
+      "invoice.py:8",
+      "tests/test_invoice.py:6"
+    ],
+    "events": [
+      [
+        "impact",
+        null
+      ],
+      [
+        "callers",
+        null
+      ],
+      [
+        "inventory",
+        [
+          "invoice.py:8",
+          "tests/test_invoice.py:6"
+        ]
+      ],
+      [
+        "edit",
+        [
+          "invoice.py:8",
+          "tests/test_invoice.py:6"
+        ]
+      ],
+      [
+        "edit",
+        [
+          "invoice.py:8"
+        ]
+      ],
+      [
+        "check",
+        [0, true]
+      ]
+    ],
+    "expected_errors": [
+      "unreconciled call sites",
+      "missing clean fox check after final edit"
+    ]
+  },
+  {
+    "id": "check-missed-signature",
+    "prompt": "Require a timeout argument on fetch and migrate the CLI caller.",
+    "call_sites": ["cli.py:9"],
+    "events": [
+      ["impact", null],
+      ["callers", null],
+      ["inventory", ["cli.py:9"]],
+      ["edit", ["cli.py:9"]],
+      ["check", [0, false]]
+    ],
+    "expected_errors": ["missing clean fox check after final edit"]
+  }
+]
