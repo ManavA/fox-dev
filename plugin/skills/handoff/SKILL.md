@@ -9,7 +9,9 @@ disable-model-invocation: true
 
 Write a document that lets a fresh agent, with none of this session's context, continue the work.
 
-Save it outside the repo: `$TMPDIR` (else `/tmp`; `%TEMP%` on Windows), named `handoff-<slug>-<date>.md`, and print its path.
+Before drafting, use `fox_memory op=recall q=<goal or next focus>` to recover relevant rulings and failed approaches. Confirm them against the current session and branch. Use the conversation and linked artifacts when memory is unavailable or gives no relevant hits.
+
+For a file handoff, save it outside the repo: `$TMPDIR` (else `/tmp`; `%TEMP%` on Windows), named `handoff-<slug>-<date>.md`, and print its path.
 
 ## Contents
 
@@ -26,8 +28,8 @@ Redact secrets, tokens and personal data. If the user passed an argument, tailor
 
 Done when a reader could run step 1 of Next steps without asking anything.
 
-## With fox-db (when the `fox_*` tools are listed)
+## With the fox CLI
 
-- `fox handoff create --goal ... --state ... --next ... --question ...`, then `fox handoff render h:<N> --for claude|codex`, instead of the markdown file.
+- `fox handoff create --goal ... --state ... --next ... --question ...`, then `fox handoff render h:<N> --for claude|codex`, to share the redacted handoff. Include the full handoff in the packet and give the user its handle. Use the Markdown file if the CLI or packet creation is unavailable.
 
 Derived from: mattpocock-skills handoff; agent-skills context-engineering; superpowers executing-plans (ledger) (MIT, see NOTICE.md).

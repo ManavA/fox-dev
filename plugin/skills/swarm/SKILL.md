@@ -62,9 +62,10 @@ Same as `build`: decide conflicts and record `Ruling:` lines. Stop only for dest
 | "I'll paste the whole file into the brief." | Point at it and paste the packet rows only. |
 | "Parallel is always faster." | Not for 1 task or coupled tasks; merge pain eats the gain. |
 
-## With fox-db (when the `fox_*` tools are listed)
+## With the fox CLI
 
 - `fox packet "<task>"` gives the `Packet:` rows for each brief.
 - `fox dispatch --writer` holds one writer lease per repo, `--reviewer` for reviewers; `fox wait` blocks on them; `fox swarm run plan.toml` runs a whole plan with a review panel.
+- If the CLI is unavailable or a packet cannot be built, keep the worktree and native-worker flow above and write the brief from the plan and code.
 
 Derived from: superpowers subagent-driven-development, dispatching-parallel-agents, using-git-worktrees; mattpocock-skills implement-spec; agent-skills references/orchestration-patterns (MIT, see NOTICE.md).

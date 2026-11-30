@@ -14,6 +14,7 @@ Reach a shared understanding with the user, then write a one-page spec. `plan` s
 - Otherwise continue. On "skip questions", list your significant assumptions and proceed.
 
 ## 1. Look facts up yourself
+Before the first round, use `fox_memory op=recall q=<topic>` for past decisions and failed approaches and `fox_find q=<topic> kind=doc` for prior specs or ADRs. Use repo docs and the conversation when the tools or relevant hits are missing.
 
 Facts are your job; decisions are the user's. Read the code, docs, ADRs, git history and prior specs before asking anything.
 
@@ -48,10 +49,5 @@ Save where the repo keeps docs, else `docs/specs/YYYY-MM-DD-<slug>.md`:
 For a change to something already specced, write a delta spec beside the original. If a question is about feel (a state model, a layout), build a throwaway prototype ([LOGIC.md](LOGIC.md), [UI.md](UI.md)) and fold the verdict back in.
 
 Done when the user approves the written spec. Then call the Skill tool with `fox-dev:plan` (multi-step work) or `fox-dev:build` (one slice).
-
-## With fox-db (when the `fox_*` tools are listed)
-
-- `fox_memory op=recall q=<topic>` for past decisions and failed approaches before the first round.
-- `fox_find q=<topic> kind=doc` for existing specs and ADRs.
 
 Derived from: mattpocock-skills grilling, to-spec, prototype, to-questionnaire; superpowers brainstorming; agent-skills interview-me, idea-refine, spec-driven-development (MIT, see NOTICE.md).

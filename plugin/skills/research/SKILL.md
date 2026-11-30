@@ -26,8 +26,9 @@ Done when every claim in the notes has a primary-source citation and the origina
 | "A blog post shows how." | Use it to find the official doc, then cite that. |
 | "The docs are vague, I'll guess." | Read the source. |
 
-## With fox-db (when the `fox_*` tools are listed)
+## With foxdb
 
 - `fox_memory op=recall q=<topic>` and `fox_find kind=doc q=<topic>` for notes already written on this question.
+- Use repo docs and primary sources where the index is unavailable or incomplete.
 
 Derived from: mattpocock-skills research; agent-skills source-driven-development (MIT, see NOTICE.md).

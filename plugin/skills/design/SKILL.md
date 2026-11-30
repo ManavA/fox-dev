@@ -67,9 +67,10 @@ When the conversation is about what the domain's words mean, work the model acti
 | "Many small functions are cleaner." | Small and shallow moves complexity into every caller. Run the deletion test. |
 | "I'll test the private helper directly." | Test through the interface, or the interface is wrong. |
 
-## With fox-db (when the `fox_*` tools are listed)
+## With foxdb
 
 - `fox_graph target=<symbol> rel=callers` and `rel=impact` measure a module's leverage and which callers a seam change touches.
 - `fox_read target=<path>` gives declaration outlines; `fox_find kind=doc q=adr` finds recorded decisions.
+- Use repo search, callers and ADRs where the index is unavailable or incomplete.
 
 Derived from: mattpocock-skills codebase-design, improve-codebase-architecture, domain-modeling; agent-skills api-and-interface-design, documentation-and-adrs (MIT, see NOTICE.md).

@@ -12,10 +12,11 @@ Take a finished branch to merged, PR'd or parked, with nothing broken on the way
 A claim of done, fixed or passing needs fresh output from a command that proves it, read in this turn.
 
 1. **Collect the project's gates** from CLAUDE.md, AGENTS.md, CONTRIBUTING or CI config, plus the test covering the change and the commands the spec's acceptance criteria name.
-2. **Run each one now.** Skip a re-run only when nothing it covers changed since its last green run, and say so.
-3. **Read the output**: exit code, pass and fail counts, the assertion. No output is not success.
-4. **Scan the diff** (`git diff <base>...HEAD`) for deleted or skipped tests, loosened assertions, new lint or type suppressions, stubs standing in for behaviour, and swallowed errors. Justify each or remove it.
-5. **Claim only what the output shows**, quoting the command and result line. If a gate fails, report it; partial success is not done.
+2. **Check callers.** If the CLI and index are available, run `fox check` from the project root for pending changes against HEAD. Inspect exit-3 findings and relevant guessed callers. Fix confirmed misses, rerun after fixes, and record why compatible callers need no edit. Inspect committed signature changes in `git diff <base>...HEAD` and trace their callers with the index or repo search. If `fox check` cannot run, report that and inspect pending changes the same way. Resolve confirmed misses before shipping.
+3. **Run the project gates now.** Skip a re-run only when nothing it covers changed since its last green run, and say so.
+4. **Read the output**: exit code, pass and fail counts, the assertion. No output is not success.
+5. **Scan the diff** (`git diff <base>...HEAD`) for deleted or skipped tests, loosened assertions, new lint or type suppressions, stubs standing in for behaviour, and swallowed errors. Justify each or remove it.
+6. **Claim only what the output shows**, quoting the command and result line. If a gate fails, report it; partial success is not done.
 
 A subagent's "tests pass" is a claim: read its diff and run its command yourself.
 
@@ -49,14 +50,12 @@ Discarding work needs the user to confirm by name.
 
 A one-way door (data migration, deleted API, published format) states its rollback plan.
 
+For the PR's blast radius, use `fox_graph target=<changed symbol> rel=impact` where available. Use `fox drift` to check cited docs if the CLI is available. Fall back to the diff, callers and docs.
+
 ## 5. Releases
 
 Follow the repo's release recipe. Otherwise use semver, write the changelog entry in the same change, and tag (`git tag -a vX.Y.Z`). Publishing and pushing tags need confirmation. Production launches go behind a flag or in stages with named rollback signals.
 
 Done when the chosen option is complete and you have reported the branch, commit range and PR link.
-
-## With fox-db (when the `fox_*` tools are listed)
-
-- `fox_graph rel=impact` with no target gives the blast radius line; `fox drift` lists docs the branch made stale.
 
 Derived from: superpowers finishing-a-development-branch, verification-before-completion; mattpocock-skills pr (Summary menu from Dex Horthy's show-me, humanlayer/skills); agent-skills git-workflow-and-versioning, shipping-and-launch (MIT, see NOTICE.md).

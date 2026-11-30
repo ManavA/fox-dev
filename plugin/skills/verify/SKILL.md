@@ -5,4 +5,4 @@ description: Check fresh evidence before reporting a change done, fixed or passi
 
 # Verify
 
-Read and run the [ship evidence gate](../ship/SKILL.md#1-evidence-gate). Report the commands and their results.
+Read and run the [ship evidence gate](../ship/SKILL.md#1-evidence-gate). The gate includes `fox check` when available and a manual caller check when foxdb cannot run it. Report the commands and their results.

@@ -1,51 +1,64 @@
-# fox-dev
+# Fox for agent development
 
-One small skill pack for the whole development loop in Claude Code: shape an idea into a spec, design the seams, plan it as vertical tasks, build it test-first, review it with fresh eyes, verify it and ship it. The optional fox-dev-extras plugin covers frontend work and plain writing.
+Fox pairs **fox-dev**, a workflow plugin for Claude Code and Codex, with **foxdb**, a local code index and shared memory. Use one workflow from spec to PR, with repository context at the steps where it matters.
 
-fox-dev replaces three overlapping plugins (superpowers [1], mattpocock-skills [2] and agent-skills [3]) with thirteen core skills, two optional skills and two agents. It merges and condenses their best parts, credited in [NOTICE.md](NOTICE.md), and works well with [fox-db](https://github.com/ManavA/fox-db).
+- Shape and plan with previous decisions, ADRs and failed approaches in view.
+- Find the code to change and trace its callers before implementing a fix or reviewing a diff.
+- Run the project's own checks and use `fox check` to flag indexed callers that pending signature changes may have missed.
+- Carry the goal, decisions and next steps into a fresh session with a handoff packet.
 
-## Who it is for
+fox-dev also works on its own. Its workflows use repository search, Git and project docs when foxdb is unavailable or the index has gaps.
 
-Developers who use Claude Code (or Codex) and want one consistent process instead of several skill packs that compete for the same prompts. If you run superpowers and mattpocock-skills side by side today, fox-dev is meant to replace both.
+## Install both
 
-## What we measured
+Run the installer from foxdb to put `fox` and `foxd` in `~/.foxdb/bin`. Then install both plugins for your host. See the [foxdb setup guide](https://github.com/ManavA/fox-db/blob/main/AGENTS-SETUP.md) for prerequisites and manual setup.
 
-Before 0.2.0, in a firing eval (48 prompts that should trigger a skill, 16 control prompts that should not, Sonnet, two samples each; details in [evals/RESULTS.md](evals/RESULTS.md)):
-
-- fox-dev fired the right skill on 36 to 40 of 48 prompts across three runs, against 31 of 48 for superpowers plus mattpocock-skills. In the 0.1.1 re-run, with cases added for the new content, it fired the right skill on 64 of 72; the only misses were `build`, which never fires first because the model reads files before editing, and the user-invoked `handoff`.
-- No false fires: no skill fired on any control prompt. `ui` and `prose` fired on all their own prompts and on none of the negatives written to tempt them.
-- The opening prompt is smaller: about 9,050 tokens on the first request, against about 10,930 for superpowers plus mattpocock-skills.
-
-What the skills do not do: in outcome evals, where Sonnet solved coding tasks on its own with hidden tests [5], checked to fail before and pass with a reference solution [7], and a blind judge [6] ([evals/outcome/](evals/outcome/)), code quality was the same with fox-dev, with the older plugins and with no skills at all. Skills rarely fired during those autonomous runs, and loading any plugin added roughly 8 to 15 percent to cost per run [8]. fox-dev gives you a cleaner, more predictable process when you ask for one; it does not make the model write better code.
-
-## Install
+```sh
+curl -fsSL https://raw.githubusercontent.com/ManavA/fox-db/main/scripts/install.sh | sh
+```
 
 ### Claude Code
 
 ```sh
+claude plugin marketplace add ManavA/fox-db
+claude plugin install foxdb@foxdb
 claude plugin marketplace add ManavA/fox-dev
 claude plugin install fox-dev@fox-dev
 ```
 
-From a local clone, pass the clone's path to `marketplace add` instead. Start a new session afterwards.
-
-Use fox-dev instead of superpowers and mattpocock-skills, not next to them: their overlapping descriptions (several TDD, debugging and review skills) split which one fires. Disable or uninstall them first.
-
 ### Codex
 
 ```sh
+codex plugin marketplace add ManavA/fox-db
+codex plugin add foxdb@foxdb
 codex plugin marketplace add ManavA/fox-dev
 codex plugin add fox-dev@fox-dev
 ```
 
-Both hosts get thirteen core skills. The two agents are Claude Code only.
+Codex asks you to review foxdb's hooks with `/hooks` before they run.
 
-Install the optional skills from the same marketplace:
+### Start in a project
+
+From the project root, put `fox` on the shell's PATH and index the project before starting a fresh session:
 
 ```sh
-claude plugin install fox-dev-extras@fox-dev
-codex plugin add fox-dev-extras@fox-dev
+export PATH="$HOME/.foxdb/bin:$PATH"
+fox index .
 ```
+
+The installer's default release, foxdb 0.2.6, predates `fox check`. To use the check with a foxdb checkout that includes it, run `sh scripts/install.sh --source` from that checkout with Cargo installed. The skills fall back to tracing callers with Git and repository search on older releases.
+
+Ask the agent to use `fox_find` to locate a function you know, then try `/fox-dev:shape` in Claude Code or ask Codex to use the shape skill. Keep the PATH addition in your shell configuration if you want it in future sessions. If you already configured foxdb manually for this host, keep that setup or switch to the plugin so the tools and hooks run once.
+
+Both hosts get thirteen core skills. The two bundled agents are available in Claude Code. For frontend and writing skills, install `fox-dev-extras@fox-dev` from the same marketplace using your host's plugin install command. For a standalone fox-dev install, run just the two fox-dev commands for your host. From a local clone, pass its path to `marketplace add`.
+
+If you already use a workflow pack such as superpowers or mattpocock-skills, its descriptions can compete with fox-dev for the same prompts. See the [skill-by-skill comparison](COMPARISON.md).
+
+## What we measured
+
+In the historical Claude Code firing eval, fox-dev picked the expected skill on 36 to 40 of 48 runs across three runs of the suite, compared with 31 of 48 for superpowers plus mattpocock-skills. A later 0.1.1 run and targeted rerun scored 64 of 72 with zero false fires across 16 control runs. The first request was about 9,050 tokens in the fourteen-skill run and about 10,930 for the comparison stack in the original run, using slightly different fixtures. See [firing eval results](evals/RESULTS.md).
+
+The historical outcome evals found similar code quality across fox-dev, the comparison stack and no skills. Skills rarely fired during autonomous runs, and loading plugins added roughly 8 to 15 percent to run cost in that setup. Those experiments measured the skill pack. The combined foxdb workflow has yet to be benchmarked there. See [outcome evals](evals/outcome/).
 
 ## Skills
 
@@ -71,19 +84,7 @@ Core skills can load when a request matches their description. Handoff and retro
 
 Agents (Claude Code): `fox-dev:reviewer`, a zero-context reviewer that returns `path:line` findings, and `fox-dev:implementer`, which takes one task test-first in its own worktree.
 
-No hooks and no session-start injection: nothing runs unless a skill is picked.
-
-## With fox-db
-
-[fox-db](https://github.com/ManavA/fox-db) is a local code index and shared agent context. When its `fox_*` tools are present, several skills use them in place of grep and re-reading files:
-
-- `debug` and `design` walk callers and impact through the call graph (`fox_graph`), and `debug` records ruled-out hypotheses in shared memory.
-- `plan` and `review` measure a change's blast radius (`fox_graph rel=impact`), and `review` hands reviewers the spec plus the code it cites (`fox pack`).
-- `shape` and `research` recall past decisions and failed approaches (`fox_memory`).
-- `swarm` dispatches workers with writer leases and task packets (`fox dispatch`, `fox swarm`), and `handoff` writes a handoff packet any harness can pick up.
-- `ship` and `prose` list docs that a change made stale (`fox drift`).
-
-Without fox-db every step falls back to grep, file reads and git. fox-db is a separate project under AGPL-3.0-or-later; fox-dev contains none of its code.
+fox-dev loads skill bodies on demand. The foxdb plugin supplies the index tools and its own hooks.
 
 ## Acknowledgements
 
@@ -108,7 +109,7 @@ Lecture 16, the SWE-bench guest lecture. Their method references are in
 
 ## License
 
-MIT. See [LICENSE](LICENSE). fox-dev is derived in part from MIT-licensed work by Matt Pocock, Jesse Vincent and Addy Osmani; their notices are in [NOTICE.md](NOTICE.md), which also ships inside the plugin.
+foxdb is a separate project licensed under AGPL-3.0-or-later. fox-dev is MIT. See [LICENSE](LICENSE). fox-dev is derived in part from MIT-licensed work by Matt Pocock, Jesse Vincent and Addy Osmani; their notices are in [NOTICE.md](NOTICE.md), which also ships inside the plugin.
 
 Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 

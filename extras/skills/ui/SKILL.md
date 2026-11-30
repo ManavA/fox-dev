@@ -8,6 +8,7 @@ description: Design and check frontend layouts, visual details and accessibility
 The bar: an interface with a deliberate look, readable at every width, usable by keyboard and screen reader, and **seen rendered**, not only compiled.
 
 ## 1. Read what exists
+When you need to locate a shared component or token, use `fox_find q=<component or token>` if available. Read the implementation and use repo search for anything the index misses.
 
 - Find the design system before inventing one: tokens, theme or Tailwind config, the component library, two or three existing pages. Match them. New UI that ignores the house style is a defect, even if it looks good alone.
 - Use the styling approach the project already uses (utility classes, CSS modules, styled components). Do not add a second one.

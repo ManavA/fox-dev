@@ -14,6 +14,7 @@ Implement in vertical slices, each proven by a test you watched fail and then pa
 - Working from a plan: keep a ledger beside it, one line per task done and one `Ruling: <decision> - <why>` per conflict you decided.
 
 ## 1. Each slice
+Before editing a slice with uncertain locations or callers, use `fox_find q=<symbol or behavior>` to find the seam and `fox_graph target=<symbol> rel=impact` to trace affected callers. If the index is unavailable or misses a symbol, use repo search and read the callers. Account for each affected caller in the change or its tests.
 
 1. Write one test at the agreed seam. Run it and check it fails for the expected reason, not an import error.
 2. Write the least code that passes. Run the test, then the nearby suite.
@@ -38,9 +39,5 @@ Work task after task without asking "should I continue?". Stop and ask only for:
 ## 4. Finish
 
 Done when every acceptance criterion holds with a test seen failing then passing, and the repo's gates are green. Then call the Skill tool with `fox-dev:review`, then `fox-dev:ship`.
-
-## With fox-db (when the `fox_*` tools are listed)
-
-- Before changing a signature, `fox_graph target=<symbol> rel=callers`; done means every caller row is updated, tested or ruled unaffected.
 
 Derived from: mattpocock-skills tdd, implement; superpowers test-driven-development, executing-plans; agent-skills test-driven-development, incremental-implementation (MIT, see NOTICE.md).

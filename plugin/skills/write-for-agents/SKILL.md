@@ -8,6 +8,7 @@ description: Write or edit skills, AGENTS.md, CLAUDE.md and subagent briefs.
 The same levers apply to a skill, a CLAUDE.md or AGENTS.md, and a subagent brief: the goal is that the agent takes the same **process** every run.
 
 ## Pointers and the two loads
+When an instruction refers to a symbol or doc section you need to locate, use `fox_find q=<name>` if available, then read the target to confirm the pointer. Use repo search for missing results.
 
 A **context pointer** is a line in context that names out-of-context material and the condition for reaching it. A skill description is one; a CLAUDE.md line naming a doc is another. The pointer's wording, not its target, decides when the agent reaches it.
 
