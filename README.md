@@ -9,6 +9,14 @@ Fox pairs **fox-dev**, a workflow plugin for Claude Code and Codex, with **foxdb
 
 fox-dev also works on its own. Its workflows use repository search, Git and project docs when foxdb is unavailable or the index has gaps.
 
+## The fox package
+
+| Part | What it does |
+| --- | --- |
+| [fox-db](https://github.com/ManavA/fox-db) | Local code graph, index and shared memory behind the `fox_*` MCP tools and the `fox` CLI. |
+| [fox-dev](https://github.com/ManavA/fox-dev) | This plugin: one workflow from spec to PR for Claude Code and Codex. |
+| Fox app | A desktop and web app for coding agents, derived from T3 Code, with fox-db and fox-dev built in. In private preview. |
+
 ## Install both
 
 Run the installer from foxdb to put `fox` and `foxd` in `~/.foxdb/bin`. Then install both plugins for your host. See the [foxdb setup guide](https://github.com/ManavA/fox-db/blob/main/AGENTS-SETUP.md) for prerequisites and manual setup.
