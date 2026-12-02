@@ -15,7 +15,7 @@ fox-dev also works on its own. Its workflows use repository search, Git and proj
 | --- | --- |
 | [fox-db](https://github.com/ManavA/fox-db) | Local code graph, index and shared memory behind the `fox_*` MCP tools and the `fox` CLI. |
 | [fox-dev](https://github.com/ManavA/fox-dev) | This plugin: one workflow from spec to PR for Claude Code and Codex. |
-| Fox app | A desktop and web app for coding agents, derived from T3 Code, with fox-db and fox-dev built in. In private preview. |
+| [Fox app](https://github.com/ManavA/fox-app) | A desktop and web app for coding agents, derived from T3 Code, with fox-db and fox-dev built in. |
 
 ## Install both
 
