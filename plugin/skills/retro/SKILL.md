@@ -32,7 +32,7 @@ List the candidates most severe first. For each: what happened (with the evidenc
 
 Done when every slow, wrong or stuck moment from step 1 has a candidate or a stated reason for none, and the user has the ranked list.
 
-## With foxdb
+## With fox-db
 
 - `fox_find kind=memory q=<topic>` (memory notes and past sessions) and `fox_memory op=recall kind=failed` find the session and the approaches that failed in it.
 - Use the session and linked artifacts when memory is unavailable or empty.

@@ -14,7 +14,7 @@ Get one command that goes red on this bug and will go green once it is fixed: a 
 Done when you have run it and it asserts the user's exact symptom, deterministically. If you cannot build one, stop, list what you tried, and ask for access, an artifact or permission to instrument.
 
 ## 2. Minimise and hypothesise
-Before forming hypotheses, use `fox_memory op=recall kind=failed q=<symptom>` for relevant prior attempts and `fox_find q=<error text or symbol>` to locate the error site. Walk callers with `fox_graph target=<symbol> rel=callers`. Use repo search and logs for gaps or when foxdb is unavailable.
+Before forming hypotheses, use `fox_memory op=recall kind=failed q=<symptom>` for relevant prior attempts and `fox_find q=<error text or symbol>` to locate the error site. Walk callers with `fox_graph target=<symbol> rel=callers`. Use repo search and logs for gaps or when fox-db is unavailable.
 
 Cut inputs and steps until every remaining one matters. Write 3 to 5 ranked, falsifiable hypotheses ("if X, changing Y makes it disappear") and show them to the user. Probe one variable at a time, tagging debug lines with a unique prefix (`[DEBUG-a4f2]`). Trace the bad value back to where it first goes wrong: [techniques.md](techniques.md).
 
