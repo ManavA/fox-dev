@@ -54,7 +54,7 @@ export PATH="$HOME/.foxdb/bin:$PATH"
 fox index .
 ```
 
-The installer's default release, fox-db 0.2.6, predates `fox check`. To use the check with a fox-db checkout that includes it, run `sh scripts/install.sh --source` from that checkout with Cargo installed. The skills fall back to tracing callers with Git and repository search on older releases.
+The installer's default release, fox-db 0.3.0, includes `fox check`. The skills fall back to tracing callers with Git and repository search on older releases.
 
 Ask the agent to use `fox_find` to locate a function you know, then try `/fox-dev:shape` in Claude Code or ask Codex to use the shape skill. Keep the PATH addition in your shell configuration if you want it in future sessions. If you already configured fox-db manually for this host, keep that setup or switch to the plugin so the tools and hooks run once.
 
