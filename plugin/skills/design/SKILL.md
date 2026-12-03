@@ -39,7 +39,7 @@ When the interface shape is genuinely open and the module has real leverage, pro
 
 ## Finding deepening opportunities
 
-Scope first. Look where the code changed recently (`git log --oneline`, hot files) or where the user points; a read-only subagent can walk it. Note friction: one concept spread across many small modules, shallow wrappers, tests that mock internals, the same change touching many files, code that is hard to test through its current interface.
+Scope first. Look where the code changed recently (`git log --oneline`, hot files) or where the user points; a read-only subagent with a fresh context window can walk it. Note friction: one concept spread across many small modules, shallow wrappers, tests that mock internals, the same change touching many files, code that is hard to test through its current interface.
 
 Present each candidate as: files, problem, proposed deepening (in plain words, no interface yet), benefits in terms of locality, leverage and tests, and a strength (strong, worth exploring, speculative). End with the one you would do first. Raise a candidate that contradicts an ADR only when the friction is real enough to reopen it, and say so. Let the user pick, then grill the chosen one with `fox-dev:shape`. If the user rejects a candidate for a reason a future review would need, offer an ADR so it is not suggested again.
 

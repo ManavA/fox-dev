@@ -38,6 +38,6 @@ Work task after task without asking "should I continue?". Stop and ask only for:
 
 ## 4. Finish
 
-Done when every acceptance criterion holds with a test seen failing then passing, and the repo's gates are green. Commit the work, then call the Skill tool with `fox-dev:review`; commit any fixes on top, then `fox-dev:ship`.
+Done when every acceptance criterion holds with a test seen failing then passing, and the repo's gates are green. Commit the work when the repo's rules allow, then call the Skill tool with `fox-dev:review`; commit fixes the same way, then `fox-dev:ship`.
 
 Derived from: mattpocock-skills tdd, implement; superpowers test-driven-development, executing-plans; agent-skills test-driven-development, incremental-implementation (MIT, see NOTICE.md).

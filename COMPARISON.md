@@ -2,7 +2,7 @@
 
 This note is for deciding whether fox-dev should replace the packs it was built from. It covers each of the 15 fox-dev skills: the 13 that absorb original skills, compared against them, then the two on-demand skills `ui` and `prose`, which are original text. Then come a full coverage audit of every mattpocock-skills and agent-skills item, the originals that were not carried over, and context cost.
 
-Sources: mattpocock-skills 1.3.1 (P), superpowers 7.0.0 (S), agent-skills 0.6.17 at commit 8c99fa3 (O). Sizes are for the original SKILL.md file alone (lines / characters); reference files are mentioned where they matter. "Listed" means the skill is model-invocable, so its description sits in the always-loaded skill listing.
+Sources: mattpocock-skills 1.3.1 (P), superpowers 7.0.0 (S), agent-skills 0.6.17 at commit 8c99fa3 (O). The comparison reflects these versions; fox-dev has since been synced with agent-skills 0.6.19 (57d90c8), mattpocock-skills 1.3.2 plus fe3b143 and superpowers 7.0.2, as NOTICE.md and CHANGELOG.md record. Sizes are for the original SKILL.md file alone (lines / characters); reference files are mentioned where they matter. "Listed" means the skill is model-invocable, so its description sits in the always-loaded skill listing.
 
 Three owner decisions shape the draft:
 
@@ -531,7 +531,7 @@ Body (39 lines): read the session's transcript, diff and findings; look for cand
 
 Every item in mattpocock-skills and agent-skills, judged by its content (steps, rules, checklists, triggers) against the fox-dev text, not by name. **Full**: every key step and rule is in fox-dev, possibly condensed. **Partial**: the core is in, named parts are left out (the reason says which and why). **Omitted**: not in fox-dev, on purpose.
 
-Versions checked: mattpocock-skills 1.3.1, the 27 skills its plugin.json ships (the local plugin cache matches the v1.3.1 tag); agent-skills 0.6.17 at 8c99fa3, whose default branch head is still 8c99fa3, so nothing has been added since the pin. Pocock has since tagged v1.3.2 (edits to existing skills, no new plugin skill); his default branch adds only an in-progress `software-factory` skill, outside the plugin.
+Versions checked: mattpocock-skills 1.3.1, the 27 skills its plugin.json ships (the local plugin cache matches the v1.3.1 tag); agent-skills 0.6.17 at 8c99fa3. This audit was not redone for the later sync to agent-skills 0.6.19 (57d90c8), mattpocock-skills 1.3.2 plus fe3b143 and superpowers 7.0.2; that sync ported edits to existing skills and is listed in CHANGELOG.md.
 
 ### mattpocock-skills 1.3.1 (27 skills: 14 full, 7 partial, 6 omitted)
 
