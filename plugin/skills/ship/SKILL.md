@@ -29,9 +29,11 @@ If any gate fails, stop before committing or shipping.
 
 ## 3. Offer the choice
 
-1. **Merge locally** into the base, re-run the suite, remove any worktree you created.
+1. **Merge locally** into the base, re-run the suite, remove clean worktrees you created.
 2. **Push and open a PR**: `git fetch` first and re-verify if the base moved. Never force-push a shared branch without permission. Confirm pushes unless the user asked.
 3. **Keep the branch** and report its name and worktree path.
+
+Before removal, check for modified, untracked and ignored files. If any remain, leave the worktree in place and report its path. Never force removal.
 
 Discarding work needs the user to confirm by name.
 

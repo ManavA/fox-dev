@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.3
+
+- `ship` and `swarm` preserve worktrees that still contain local files.
+- `debug` checks dependency versions and changelogs before reducing a stubborn dependency failure.
+
 ## 0.3.2
 
 - `scripts/check.sh` runs new Markdown guards (`scripts/check_md.py`): strict frontmatter (no duplicate keys, empty `name` or `description`, or unquoted values that contain `: `, end in `:` or start with a YAML indicator), relative links that resolve inside their shipped tree, balanced code fences (indented ones included), SKILL.md under 20,000 bytes, no eval prompts or dev files in skill directories, and NOTICE.md drift (table rows match skill directories, every derived skill has a "Derived from" line citing each skill its row lists and nothing the row omits, both skill counts are right, and all three copies are byte-identical).
