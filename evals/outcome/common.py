@@ -40,7 +40,10 @@ def prepare_repo(t, dest):
     if t["lang"] == "ts":
         os.symlink(SHARED_NODE, f"{dest}/node_modules")
     g = lambda *a: subprocess.run(["git", *a], cwd=dest, capture_output=True, text=True, env=dict(os.environ, GIT_AUTHOR_NAME="e", GIT_AUTHOR_EMAIL="e@e", GIT_COMMITTER_NAME="e", GIT_COMMITTER_EMAIL="e@e"))
-    g("init", "-q"); g("add", "-A"); g("commit", "-q", "-m", "baseline"); g("tag", "outcome-base")
+    g("init", "-q", "--template=")
+    os.makedirs(f"{dest}/.git/no-hooks")
+    g("config", "core.hooksPath", f"{dest}/.git/no-hooks")
+    g("add", "-A"); g("commit", "-q", "-m", "baseline"); g("tag", "outcome-base")
     return dest
 
 

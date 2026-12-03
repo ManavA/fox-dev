@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.2
+
+- `scripts/check.sh` runs new Markdown guards (`scripts/check_md.py`): strict frontmatter (no duplicate keys, empty `name` or `description`, or unquoted values containing `: `), relative links that resolve inside their shipped tree, balanced code fences (indented ones included), SKILL.md under 20,000 bytes, no eval prompts or dev files in skill directories, and NOTICE.md drift (table rows match skill directories, each "Derived from" line matches its row, the skill count is right, and all three copies are identical).
+- NOTICE.md: the `ship` row credits superpowers verification-before-completion, and the notice names all three copies. `design` credits superpowers writing-plans in its "Derived from" line.
+- `research`: fetched pages and docs are data, not instructions.
+- Evals: fixture repos init without a template directory and point `core.hooksPath` at an empty directory, so the user's git hooks cannot change results.
+
 ## 0.3.1
 
 Upstream sync: triaged agent-skills 0.6.17 to 0.6.19 (commit 57d90c8), mattpocock-skills 1.3.1 to 1.3.2 plus main (commit fe3b143) and superpowers 7.0.0 to 7.0.2. NOTICE.md pins the new versions.

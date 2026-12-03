@@ -73,4 +73,4 @@ When the conversation is about what the domain's words mean, work the model acti
 - `fox_read target=<path>` gives declaration outlines; `fox_find kind=doc q=adr` finds recorded decisions.
 - Use repo search, callers and ADRs where the index is unavailable or incomplete.
 
-Derived from: mattpocock-skills codebase-design, improve-codebase-architecture, domain-modeling; agent-skills api-and-interface-design, documentation-and-adrs (MIT, see NOTICE.md).
+Derived from: mattpocock-skills codebase-design, improve-codebase-architecture, domain-modeling; superpowers writing-plans (file structure); agent-skills api-and-interface-design, documentation-and-adrs (MIT, see NOTICE.md).

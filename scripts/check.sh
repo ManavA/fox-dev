@@ -7,16 +7,16 @@ for f in .claude-plugin/marketplace.json plugin/.claude-plugin/plugin.json plugi
   python3 -I -m json.tool "$f" >/dev/null || { echo "invalid JSON: $f"; fail=1; }
 done
 python3 evals/impact-first/grade.py || fail=1
-cmp -s NOTICE.md plugin/NOTICE.md || { echo "plugin/NOTICE.md differs from NOTICE.md"; fail=1; }
-cmp -s LICENSE plugin/LICENSE || { echo "plugin/LICENSE differs from LICENSE"; fail=1; }
+for d in plugin extras; do
+  cmp -s LICENSE $d/LICENSE || { echo "$d/LICENSE differs from LICENSE"; fail=1; }
+done
+# Frontmatter, links, code fences, SKILL.md size, skill-directory layout and NOTICE.md drift.
+python3 -I scripts/check_md.py || fail=1
 v1=$(python3 -I -c 'import json;print(json.load(open("plugin/.claude-plugin/plugin.json"))["version"])')
 v2=$(python3 -I -c 'import json;print(json.load(open("plugin/.codex-plugin/plugin.json"))["version"])')
 v3=$(python3 -I -c 'import json;print(json.load(open(".claude-plugin/marketplace.json"))["plugins"][0]["version"])')
 [ "$v1" = "$v2" ] && [ "$v1" = "$v3" ] || { echo "version mismatch: $v1 $v2 $v3"; fail=1; }
 grep -q "^## $v1" CHANGELOG.md || { echo "CHANGELOG.md has no entry for $v1"; fail=1; }
-for s in plugin/skills/*/SKILL.md; do
-  head -5 "$s" | grep -q '^name: ' && head -5 "$s" | grep -q '^description: ' || { echo "missing name or description: $s"; fail=1; }
-done
 # Machine paths must not ship. Keep any private-name pattern out of this public file; pass it in
 # FOXDEV_PRIVATE_RE (an extended regex) to check for those too.
 re='/(ho''me|Us''ers)/[A-Za-z]'"${FOXDEV_PRIVATE_RE:+|$FOXDEV_PRIVATE_RE}"

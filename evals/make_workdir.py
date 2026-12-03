@@ -142,7 +142,9 @@ for path, body in FILES.items():
     open(f"{repo}/{path}", "w").write(body)
 
 def git(*a): subprocess.run(["git", "-C", repo, *a], check=True, capture_output=True)
-git("init", "-q", "-b", "main"); git("config", "user.email", "eval@example.com"); git("config", "user.name", "eval")
+git("init", "-q", "-b", "main", "--template=")
+os.makedirs(f"{repo}/.git/no-hooks")
+git("config", "core.hooksPath", f"{repo}/.git/no-hooks"); git("config", "user.email", "eval@example.com"); git("config", "user.name", "eval")
 git("add", "-A"); git("commit", "-qm", "Initial items service")
 git("checkout", "-qb", "feature/pagination")
 open(f"{repo}/utils.py", "w").write(FILES["utils.py"].replace("start = page * size", "start = (page - 1) * size"))

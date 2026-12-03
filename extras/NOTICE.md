@@ -9,9 +9,9 @@ SKILL.md names its sources in a "Derived from" line. The `ui`, `prose` and `impa
 original fox-dev text, apart from one browser-safety paragraph in `ui` that follows
 agent-skills' browser-testing-with-devtools.
 
-This file and LICENSE ship at the repository root and inside the installable plugin
-directory (`plugin/NOTICE.md`, `plugin/LICENSE`), so every installed copy carries the
-notices. `scripts/check.sh` fails if the two copies differ.
+This file and LICENSE ship at the repository root and inside both installable plugin
+directories (`plugin/` and `extras/`), so every installed copy carries the notices.
+`scripts/check.sh` fails if the three copies differ.
 
 | Upstream | Version / commit | Repository |
 |---|---|---|
@@ -31,7 +31,7 @@ notices. `scripts/check.sh` fails if the two copies differ.
 | debug (+ techniques.md) | diagnosing-bugs | systematic-debugging (+ root-cause-tracing, defense-in-depth, condition-based-waiting) | debugging-and-error-recovery, performance-optimization, ci-cd-and-automation |
 | review (+ checklists) | code-review | requesting-code-review, receiving-code-review | code-review-and-quality, code-simplification, doubt-driven-development, security-and-hardening, references/security-checklist, performance-checklist, accessibility-checklist |
 | verify | | verification-before-completion | references/definition-of-done, constraint-driven-development |
-| ship | pr | finishing-a-development-branch | git-workflow-and-versioning, shipping-and-launch |
+| ship | pr | finishing-a-development-branch, verification-before-completion | git-workflow-and-versioning, shipping-and-launch |
 | handoff | handoff | executing-plans (ledger) | context-engineering |
 | retro | retro | | |
 | research | research | | source-driven-development |
