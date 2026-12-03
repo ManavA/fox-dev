@@ -49,7 +49,7 @@ Workers report one of: DONE, DONE_WITH_CONCERNS, NEEDS_CONTEXT, BLOCKED.
 
 After the last merge, run one **whole-branch review** (call the Skill tool with `fox-dev:review`), then one fix pass, then `fox-dev:verify`. Remove clean worktrees you created.
 
-Before removal, check for modified, untracked and ignored files. If any remain, leave the worktree in place and report its path. Never force removal.
+Before removal, run `git status --porcelain` in the worktree. If it lists modified or untracked files, leave the worktree in place and report its path. Never force removal.
 
 Done when every task is merged, the integration branch is green, the final review has no open Critical or Required findings, and any retained worker worktrees are reported.
 

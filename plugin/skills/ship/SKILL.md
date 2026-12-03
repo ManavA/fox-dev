@@ -33,7 +33,7 @@ If any gate fails, stop before committing or shipping.
 2. **Push and open a PR**: `git fetch` first and re-verify if the base moved. Never force-push a shared branch without permission. Confirm pushes unless the user asked.
 3. **Keep the branch** and report its name and worktree path.
 
-Before removal, check for modified, untracked and ignored files. If any remain, leave the worktree in place and report its path. Never force removal.
+Before removal, run `git status --porcelain` in the worktree. If it lists modified or untracked files, leave the worktree in place and report its path. Never force removal.
 
 Discarding work needs the user to confirm by name.
 
