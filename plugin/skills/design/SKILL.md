@@ -45,8 +45,8 @@ Present each candidate as: files, problem, proposed deepening (in plain words, n
 
 ## Recording decisions
 
-- **ADR** only when all three hold: hard to reverse, surprising to a reader without the context, and the result of a real trade-off between alternatives. Follow the repo's existing ADR convention; else `docs/adr/NNNN-<slug>.md` with Status, Context, Decision, Alternatives considered, Consequences. ADRs are append-only; supersede rather than edit.
-- **Glossary term** when a word is ambiguous or overloaded in the domain. Add it to the repo's `GLOSSARY.md` if one exists; create one only when the user wants it. A glossary holds meanings only: no implementation detail, no decisions.
+- **ADR** only when all three hold: hard to reverse, surprising to a reader without the context, and the result of a real trade-off between alternatives. Follow the repo's existing ADR convention; else `docs/adr/NNNN-<slug>.md` with Status, Context, Decision, Alternatives considered, Consequences. ADRs are append-only; supersede rather than edit. The superseding ADR lists the old approach under Alternatives considered with why it was dropped, and the old ADR's Status names its successor.
+- **Glossary term** when a word is ambiguous or overloaded in the domain. Add it to the repo's `GLOSSARY.md` if one exists; create one only when the user wants it. A glossary holds meanings only: no implementation detail, no decisions. When a definition mentions another glossary term, bold it and let the sentence say how the two relate.
 - Read existing ADRs and glossary before proposing a design, and do not re-open a recorded decision without saying so.
 
 ## Sharpening the domain language

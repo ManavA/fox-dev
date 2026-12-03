@@ -25,7 +25,7 @@ A **context pointer** is a line in context that names out-of-context material an
 
 ## Body structure
 
-- **Steps** (ordered actions) and **reference** (rules, facts) can mix. Put what every branch needs in the file; push what only some branches need into a sibling file behind a pointer (**progressive disclosure**). Aim for under about 120 lines.
+- **Steps** (ordered actions) and **reference** (rules, facts) can mix. Put what every branch needs in the file; push what only some branches need into a sibling file behind a pointer (**progressive disclosure**). Aim for under about 120 lines. After a compaction Claude Code re-attaches an invoked skill cut off at 20,000 characters, so a rule past that point is gone for the rest of the session. Keep SKILL.md well under it, and put caps and limits a long run depends on in a sibling file the step re-reads from disk.
 - **Co-locate**: a concept's definition, rules and caveats under one heading.
 - Every step ends on a **completion criterion** that is checkable and demanding ("every caller accounted for", not "check callers"). Vague bounds invite premature completion.
 - Add a **common rationalizations** table for the excuses the agent will reach for, each with a one-line reality.
@@ -43,6 +43,8 @@ A **context pointer** is a line in context that names out-of-context material an
 ## Agent briefs
 
 A brief is the subagent's only context. State the goal, what is already ruled out, pointers to files and docs (not pasted dumps), a narrow scope, and the exact shape and length of what to return. Give reviewers the code, never your conclusion.
+
+A skill that dispatches a subagent says to start it with a fresh context window; some harnesses (Codex) fork the parent conversation by default.
 
 ## Test it
 

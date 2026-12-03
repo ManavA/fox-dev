@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.3.1
+
+Upstream sync: triaged agent-skills 0.6.17 to 0.6.19 (commit 57d90c8), mattpocock-skills 1.3.1 to 1.3.2 plus main (commit fe3b143) and superpowers 7.0.0 to 7.0.2. NOTICE.md pins the new versions.
+
+- `review` security checklist: SSRF checks now bind the connection to the validated address, since a pre-check alone leaves a DNS-rebinding gap.
+- `ship` evidence gate: diff-scan findings are reported by `path:line`, not by quoting the line, and an empty result is told apart from a failed command by its exit code. The reviewer agent reports a failed search or analyzer instead of "no findings".
+- `swarm`: the `git worktree add` example shows the `-b` form and the existing-branch form; every worker starts with a fresh context window, one implementer per task; fix rounds are logged in the ledger.
+- `review`, `design` (design it twice), `research` and `write-for-agents`: subagents start with a fresh context window, not a fork of the parent session.
+- `review`: searches the repo for every standards file, runs both reviewers in the foreground, and says when the working tree holds uncommitted changes outside the range. `build` commits before review.
+- `debug` and `build`: prove a forced red came from a change that landed (diff against pristine, `git status` after the stash).
+- `shape`: asks why first, asks only decisions that change what gets built, lays out approaches before the spec, and records what each test seam catches and misses.
+- `design`: a superseding ADR names the dropped approach and the old ADR names its successor; glossary definitions bold related terms.
+- `write-for-agents`: keep eval prompts outside skill directories, and keep SKILL.md well under the 20,000-character re-attach cut after compaction.
+- Evals: a must-fire `debug` case for a slow function pasted inline and a must-not-fire case asking to make the same function readable.
+
 ## 0.3.0
 
 - Added `impact-first-refactor`. It uses foxdb impact and callers to inventory call sites before a signature change and runs `fox check` against the pending diff.

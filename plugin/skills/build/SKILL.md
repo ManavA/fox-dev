@@ -27,7 +27,7 @@ Touch only what the slice needs. For a bug, the first test reproduces the user's
 If the implementation already exists (you wrote it early, the user pasted it, a subagent did), keep it and:
 
 1. Write the test against the intended behaviour.
-2. Stash or revert just the implementation (`git stash push <paths>`), run the test and record the failure.
+2. Stash or revert just the implementation (`git stash push <paths>`), confirm with `git status` that it is gone, run the test and record the failure.
 3. Restore the implementation and show the test passes.
 
 A test never seen failing is not evidence.
@@ -38,6 +38,6 @@ Work task after task without asking "should I continue?". Stop and ask only for:
 
 ## 4. Finish
 
-Done when every acceptance criterion holds with a test seen failing then passing, and the repo's gates are green. Then call the Skill tool with `fox-dev:review`, then `fox-dev:ship`.
+Done when every acceptance criterion holds with a test seen failing then passing, and the repo's gates are green. Commit the work, then call the Skill tool with `fox-dev:review`; commit any fixes on top, then `fox-dev:ship`.
 
 Derived from: mattpocock-skills tdd, implement; superpowers test-driven-development, executing-plans; agent-skills test-driven-development, incremental-implementation (MIT, see NOTICE.md).

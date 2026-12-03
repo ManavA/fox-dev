@@ -21,7 +21,7 @@ Cut inputs and steps until every remaining one matters. Write 3 to 5 ranked, fal
 ## 3. Fix with a regression test
 Before the fix, use `fox_graph target=<symbol> rel=impact` to choose regression coverage for affected callers. Fall back to repo search and call-site reads. If shared memory is available, record confirmed dead ends with `fox_memory op=post kind=failed`.
 
-Turn the repro into a test that fails, fix the root cause, watch it pass, re-run the loop. No seam reaches the bug? Report that as an architecture finding.
+Turn the repro into a test that fails. If you forced the red by changing code or a fixture, diff against the pristine copy to prove the change landed before you trust the failure. Fix the root cause, watch it pass, re-run the loop. No seam reaches the bug? Report that as an architecture finding.
 
 **After 3 failed fixes, stop** and question the design with the user before a fourth.
 

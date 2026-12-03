@@ -20,7 +20,9 @@ Facts are your job; decisions are the user's. Read the code, docs, ADRs, git his
 
 ## 2. Grill in rounds
 
-Ask every decision whose prerequisites are settled in one numbered round, each with a recommended answer worded so "yes" accepts it:
+If the user has not said why they want it, ask that first, alone, as an open question with no recommended answer. Guessing the reason does not count.
+
+Ask a decision only when its answer changes what gets built and neither the request nor the repo answers it. Ask all such decisions whose prerequisites are settled in one numbered round, each with a recommended answer worded so "yes" accepts it. Decide everything else yourself and add it to the assumptions list. Process choices (where the spec goes, whether to read further, how to show something) are always yours: make them and say so.
 
 ```
 **Q1 - <title>**: <question>
@@ -31,6 +33,8 @@ Recompute after each round. Done when no decision is open and the user confirms 
 
 Keep a numbered **assumptions list** the user can strike through: platform, data shape, error behaviour, scale, callers.
 
+**Approaches.** Once what they want is settled and more than one way to build it survives, lay out the 2 or 3 real ones in a round of their own: each grounded in what the repo does today, with its trade-off. Recommend one and let the user pick. If only one way fits, say so and why the others fail.
+
 ## 3. Write the spec
 
 Save where the repo keeps docs, else `docs/specs/YYYY-MM-DD-<slug>.md`:
@@ -40,10 +44,10 @@ Save where the repo keeps docs, else `docs/specs/YYYY-MM-DD-<slug>.md`:
 **Objective:** what changes for whom, and why.
 **Non-goals:**
 **Acceptance criteria:** numbered, observable, testable.
-**Test seams:** the public interfaces the tests will drive (prefer existing ones).
+**Test seams:** the public interfaces the tests will drive (prefer existing ones), each with one line on what it catches and what it misses.
 **Commands:** build, test, lint, run, copied from the repo.
 **Global constraints:** version floors, naming, compatibility, project rules.
-**Decisions / Open questions / Assumptions:**
+**Approaches / Decisions / Open questions / Assumptions:**
 ```
 
 For a change to something already specced, write a delta spec beside the original. If a question is about feel (a state model, a layout), build a throwaway prototype ([LOGIC.md](LOGIC.md), [UI.md](UI.md)) and fold the verdict back in.

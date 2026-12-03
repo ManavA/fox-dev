@@ -45,11 +45,13 @@
 {"id":"design-4","family":"design","prompt":"Look through this codebase for modules that are too shallow and suggest refactors that would deepen them."},
 {"id":"plan-3","family":"plan","prompt":"Other teams still call list_items, and we want to remove it in favour of the paginated endpoint. Plan the deprecation and removal."},
 {"id":"debug-3","family":"debug","prompt":"GET /items got about three times slower after last week's changes. Find out why and make it fast again."},
+{"id":"debug-5","family":"debug","prompt":"This takes several seconds on a few million rows. How do I make it fast?\n\n```python\ndef dedupe(rows):\n    seen = []\n    out = []\n    for r in rows:\n        if r.id not in seen:\n            seen.append(r.id)\n            out.append(r)\n    return out\n```"},
 {"id":"debug-4","family":"debug","prompt":"The test suite passes on my machine but test_expiry fails in CI every time. Figure out what's going on."},
 {"id":"ship-3","family":"ship","prompt":"Cut the 0.2.0 release: bump the version, update the changelog and tag it."},
 {"id":"negr-1","family":"not-retro","prompt":"Do a retrospective on this session: what should we change in CLAUDE.md or our checks so the next agent does better?"},
 {"id":"negr-2","family":"not-retro","prompt":"retro: what went wrong in this session and what should we fix in our setup?"},
 {"id":"impact-first-refactor-1","family":"impact-first-refactor","prompt":"Make the currency argument to format_price required and keyword-only. Trace every existing caller before you edit and run fox check after migrating them."},
 {"id":"impact-first-refactor-2","family":"impact-first-refactor","prompt":"Change fetch to take a timeout argument and migrate its CLI and worker callers. List all call sites before touching the signature."},
-{"id":"not-impact-first-refactor-1","family":"not-impact-first-refactor","prompt":"Rename the local variable result to response inside fetch. Keep all signatures and call sites as they are."}
+{"id":"not-impact-first-refactor-1","family":"not-impact-first-refactor","prompt":"Rename the local variable result to response inside fetch. Keep all signatures and call sites as they are."},
+{"id":"not-debug-1","family":"not-debug","prompt":"Make this easier to read. It works fine, I just find it hard to follow.\n\n```python\ndef dedupe(rows):\n    seen = []\n    out = []\n    for r in rows:\n        if r.id not in seen:\n            seen.append(r.id)\n            out.append(r)\n    return out\n```"}
 ]

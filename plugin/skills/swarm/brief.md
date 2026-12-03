@@ -25,7 +25,7 @@ commits (sha + one line); the failing-then-passing test output (trimmed); concer
 ```
 Review commits <base>..<head> in <repo or worktree>. Read-only.
 What it should do: <spec path> and task T<N> acceptance in <plan path>.
-Standards: <CLAUDE.md, CONTRIBUTING, lint config paths>.
+Standards: <every standards file found: CLAUDE.md, AGENTS.md, CONTRIBUTING, style guides, lint config>.
 Check: each acceptance criterion met; scope creep; tests drive the public seam and would fail without the change;
 <plan's Review focus lines that apply>.
 Return findings as `path:line - severity (Critical/Required/Optional/Nit) - issue - suggested fix`,

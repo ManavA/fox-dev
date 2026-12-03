@@ -14,7 +14,7 @@ Fan out only when **2 or more tasks are independent**: no blocking edge between 
 
 ## 1. Isolate
 
-- **Exactly one writer per working tree.** Each implementer gets its own git worktree: the Agent tool's `isolation: "worktree"`, a native worktree tool, or `git worktree add` under an ignored directory.
+- **Exactly one writer per working tree.** Each implementer gets its own git worktree: the Agent tool's `isolation: "worktree"`, a native worktree tool, or `git worktree add -b <branch> <path> <base>` under an ignored directory (for a branch that already exists: `git worktree add <path> <branch>`).
 - Check you are not already inside a linked worktree before creating one (`git rev-parse --git-dir` vs `--git-common-dir`).
 - Record the base commit each worker starts from.
 
@@ -26,6 +26,8 @@ Use the plugin's agents:
 
 - `fox-dev:implementer` for one task, test-first, in its worktree.
 - `fox-dev:reviewer` for a read-only review with zero prior context.
+
+Start every worker with a fresh context window, never a fork of this session. Use a new implementer for each task.
 
 Dispatch all frontier tasks in one message so they run concurrently. Choose a cheaper model for mechanical tasks and a stronger one for integration or judgement.
 
@@ -40,7 +42,7 @@ Workers report one of: DONE, DONE_WITH_CONCERNS, NEEDS_CONTEXT, BLOCKED.
 ## 4. Review, then merge
 
 1. Per task, dispatch a `fox-dev:reviewer` with the brief, the task's acceptance criteria and the diff range. Give it the code, never your conclusion.
-2. Fix loop: send the findings back to the same implementer; after 3 rounds, re-dispatch on a stronger model or take it inline.
+2. Fix loop: send the findings back to the same implementer and log each round in the ledger (`T<N>: fix round <R>/3`). After round 3, re-dispatch on a stronger model or take it inline. Read the count from the ledger, not from memory.
 3. The orchestrator merges the approved branch into the integration branch, re-runs the suite, and recomputes the frontier. Dispatch newly unblocked tasks.
 
 ## 5. Finish

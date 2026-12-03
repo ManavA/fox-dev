@@ -15,9 +15,9 @@ notices. `scripts/check.sh` fails if the two copies differ.
 
 | Upstream | Version / commit | Repository |
 |---|---|---|
-| mattpocock-skills | 1.3.1 | https://github.com/mattpocock/skills |
-| superpowers | 7.0.0 | https://github.com/obra/superpowers |
-| agent-skills | 0.6.17, commit 8c99fa3 | https://github.com/addyosmani/agent-skills |
+| mattpocock-skills | 1.3.2, commit fe3b143 | https://github.com/mattpocock/skills |
+| superpowers | 7.0.2 | https://github.com/obra/superpowers |
+| agent-skills | 0.6.19, commit 57d90c8 | https://github.com/addyosmani/agent-skills |
 
 ## Which fox-dev file derives from which upstream skill
 
