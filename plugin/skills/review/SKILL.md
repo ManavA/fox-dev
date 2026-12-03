@@ -25,4 +25,4 @@ Before an irreversible step (migration, deletion, public API change), have one f
 
 Read all of it first. Check each item against the code; push back with a cited reason when it is wrong. Trace impact before editing each affected contract using the same lookup above. Fix Critical, then Required, with a test where behaviour changes, and re-run the suite. Reply with what changed or why not.
 
-Derived from: mattpocock-skills code-review; superpowers requesting-code-review, receiving-code-review; agent-skills code-review-and-quality, code-simplification, doubt-driven-development, security-and-hardening (MIT, see NOTICE.md).
+Derived from: mattpocock-skills code-review; superpowers requesting-code-review, receiving-code-review; agent-skills code-review-and-quality, code-simplification, doubt-driven-development, security-and-hardening, references/security-checklist, performance-checklist, accessibility-checklist (MIT, see NOTICE.md).

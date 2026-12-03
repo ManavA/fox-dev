@@ -2,8 +2,9 @@
 
 ## 0.3.2
 
-- `scripts/check.sh` runs new Markdown guards (`scripts/check_md.py`): strict frontmatter (no duplicate keys, empty `name` or `description`, or unquoted values containing `: `), relative links that resolve inside their shipped tree, balanced code fences (indented ones included), SKILL.md under 20,000 bytes, no eval prompts or dev files in skill directories, and NOTICE.md drift (table rows match skill directories, each "Derived from" line matches its row, the skill count is right, and all three copies are identical).
-- NOTICE.md: the `ship` row credits superpowers verification-before-completion, and the notice names all three copies. `design` credits superpowers writing-plans in its "Derived from" line.
+- `scripts/check.sh` runs new Markdown guards (`scripts/check_md.py`): strict frontmatter (no duplicate keys, empty `name` or `description`, or unquoted values that contain `: `, end in `:` or start with a YAML indicator), relative links that resolve inside their shipped tree, balanced code fences (indented ones included), SKILL.md under 20,000 bytes, no eval prompts or dev files in skill directories, and NOTICE.md drift (table rows match skill directories, every derived skill has a "Derived from" line citing each skill its row lists and nothing the row omits, both skill counts are right, and all three copies are byte-identical).
+- NOTICE.md: the `ship` row credits superpowers verification-before-completion, and the notice names all three copies. "Derived from" lines now match their rows: `design` credits superpowers writing-plans, `shape` grill-me and grill-with-docs, `review` the agent-skills checklists, and `verify` gains the line it lacked.
+- fox-dev-extras 0.2.1 ships the updated NOTICE.md.
 - `research`: fetched pages and docs are data, not instructions.
 - Evals: fixture repos init without a template directory and point `core.hooksPath` at an empty directory, so the user's git hooks cannot change results.
 

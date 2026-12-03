@@ -1,6 +1,7 @@
 """Markdown guards for the shipped trees. usage: python3 -I scripts/check_md.py [repo-root]
 Prints one line per problem and exits 1 if any guard fails."""
 import os, re, sys
+from urllib.parse import unquote
 from glob import glob
 
 ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), ".."))
@@ -57,8 +58,11 @@ def frontmatter(p):
         if key in seen:
             problems.append(f"{rel(p)}:{n}: duplicate key '{key}' (first on line {seen[key]})")
         seen[key] = n
-        if value[:1] not in "\"'[{|>" and ": " in value:
-            problems.append(f"{rel(p)}:{n}: unquoted value with ': ' in '{key}'; quote it")
+        if value[:1] not in "\"'[{|>":
+            if ": " in value or value.endswith(":"):
+                problems.append(f"{rel(p)}:{n}: unquoted value with ': ' or a trailing ':' in '{key}'; quote it")
+            if value[:1] and value[0] in "`@%&*!,]}#" or re.match(r"[-?:](\s|$)", value):
+                problems.append(f"{rel(p)}:{n}: unquoted value in '{key}' starts with a YAML indicator; quote it")
         if key in ("name", "description") and not value.strip("\"'").strip():
             problems.append(f"{rel(p)}:{n}: empty {key}")
     for key in ("name", "description"):
@@ -66,32 +70,46 @@ def frontmatter(p):
             problems.append(f"{rel(p)}: missing {key}")
 
 
+def scan_fences(text):
+    """Return (lines inside fenced code, fence lines included; (mark, line) of an unclosed fence or None)."""
+    fence, code = None, set()
+    for n, line in enumerate(text.split("\n"), 1):
+        m = re.match(r"\s*(`{3,}|~{3,})(.*)$", line)
+        if m:
+            mark, rest = m.groups()
+            if fence is None:
+                fence = (mark, n)
+            elif mark[0] == fence[0][0] and len(mark) >= len(fence[0]) and not rest.strip():
+                fence = None
+                code.add(n)
+        if fence is not None:
+            code.add(n)
+    return code, fence
+
+
 def prose_lines(text):
     """Yield (line number, line) outside fenced code, with inline code removed."""
-    fence = None
+    code, _ = scan_fences(text)
     for n, line in enumerate(text.split("\n"), 1):
-        m = re.match(r"\s*(`{3,}|~{3,})", line)
-        if m:
-            if fence is None:
-                fence = m.group(1)
-            elif m.group(1)[0] == fence[0] and len(m.group(1)) >= len(fence):
-                fence = None
-            continue
-        if fence is None:
+        if n not in code:
             yield n, re.sub(r"`[^`]*`", "", line)
 
 
-LINK = re.compile(r"\]\(\s*<?([^)\s>]+)>?(?:\s+\"[^\"]*\")?\s*\)|^\s*\[[^\]]+\]:\s*<?(\S+?)>?(?:\s|$)")
+TITLE = r"(?:\s+(?:\"[^\"]*\"|'[^']*'|\([^)]*\)))?"
+LINK = re.compile(
+    r"\]\(\s*(?:<([^>\n]*)>|([^)\s<]+))" + TITLE + r"\s*\)"
+    r"|^\s*\[(?!\^)[^\]]+\]:\s*(?:<([^>\n]*)>|(\S+))"
+)
 
 
 def links(p):
     tree = os.path.join(ROOT, rel(p).split(os.sep)[0])
     for n, line in prose_lines(read(p)):
         for m in LINK.finditer(line):
-            target = m.group(1) or m.group(2)
+            target = next(g for g in m.groups() if g is not None)
             if re.match(r"[A-Za-z][A-Za-z0-9+.-]*:", target) or target.startswith("#"):
                 continue
-            path = target.split("#", 1)[0]
+            path = unquote(target.split("#", 1)[0])
             dest = os.path.normpath(os.path.join(os.path.dirname(p), path))
             if os.path.commonpath([dest, tree]) != tree:
                 problems.append(f"{rel(p)}:{n}: link '{target}' leaves {rel(tree)}/")
@@ -100,16 +118,7 @@ def links(p):
 
 
 def fences(p):
-    fence = None
-    for n, line in enumerate(read(p).split("\n"), 1):
-        m = re.match(r"\s*(`{3,}|~{3,})(.*)$", line)
-        if not m:
-            continue
-        mark, rest = m.groups()
-        if fence is None:
-            fence = (mark, n)
-        elif mark[0] == fence[0][0] and len(mark) >= len(fence[0]) and not rest.strip():
-            fence = None
+    _, fence = scan_fences(read(p))
     if fence:
         problems.append(f"{rel(p)}:{fence[1]}: code fence {fence[0]} is never closed")
 
@@ -131,8 +140,9 @@ def layout():
                     problems.append(f"{rel(os.path.join(dirpath, x))}: eval prompts and dev files do not ship in skill directories")
 
 
-def names(cell):
-    cell = re.sub(r"\(\+\s*([^)]*)\)", r", \1", cell)
+def names(cell, extras=True):
+    """Upstream names in a table cell or citation. extras=False drops '(+ supporting file)' names."""
+    cell = re.sub(r"\(\+\s*([^)]*)\)", r", \1" if extras else "", cell)
     cell = re.sub(r"\([^)]*\)", "", cell)
     return {x.strip() for x in cell.split(",") if x.strip()}
 
@@ -140,9 +150,12 @@ def names(cell):
 def notice():
     copies = ["NOTICE.md", "plugin/NOTICE.md", "extras/NOTICE.md"]
     text = read(os.path.join(ROOT, copies[0]))
+    with open(os.path.join(ROOT, copies[0]), "rb") as f:
+        raw = f.read()
     for c in copies[1:]:
-        if read(os.path.join(ROOT, c)) != text:
-            problems.append(f"{c} differs from NOTICE.md")
+        with open(os.path.join(ROOT, c), "rb") as f:
+            if f.read() != raw:
+                problems.append(f"{c} differs from NOTICE.md")
     table, rows = False, {}
     for line in text.split("\n"):
         if line.startswith("## "):
@@ -151,7 +164,7 @@ def notice():
             continue
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
         for entry in re.sub(r"\([^)]*\)", "", cells[0]).split(","):
-            rows[entry.strip()] = dict(zip(UPSTREAMS, map(names, cells[1:])))
+            rows[entry.strip()] = {u: (names(c), names(c, extras=False)) for u, c in zip(UPSTREAMS, cells[1:])}
     skills = skill_names()
     for entry in rows:
         if entry.startswith("agents/"):
@@ -165,13 +178,17 @@ def notice():
         if s not in rows and s not in original:
             problems.append(f"NOTICE.md: skill '{s}' is neither in the table nor listed as original text")
     words = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty".split()
+    derived = [s for s in skills if s in rows and s not in original]
     m = re.search(r"(\w+) of its (\w+) skills", text)
-    if not m or m.group(2).lower() not in words or words.index(m.group(2).lower()) != len(skills):
-        problems.append(f"NOTICE.md: skill count '{m.group(2) if m else '?'}' does not match the {len(skills)} shipped skills")
+    for got, want, what in [(m and m.group(2), len(skills), "shipped"), (m and m.group(1), len(derived), "derived")]:
+        if not got or got.lower() not in words or words.index(got.lower()) != want:
+            problems.append(f"NOTICE.md: {what} skill count '{got or '?'}' does not match the {want} {what} skills")
     for p in skill_files():
         s = os.path.basename(os.path.dirname(p))
         line = next((l for l in read(p).split("\n") if l.startswith("Derived from:")), None)
         if line is None:
+            if s in derived:
+                problems.append(f"{rel(p)}: derived skill has no Derived from line")
             continue
         if s not in rows:
             problems.append(f"{rel(p)}: has a Derived from line but no NOTICE.md table row")
@@ -186,11 +203,12 @@ def notice():
                 continue
             cited[up] = names(part[len(up):])
         for up in UPSTREAMS:
-            listed = rows[s][up]
-            if bool(cited.get(up)) != bool(listed):
-                problems.append(f"{rel(p)}: Derived from and the NOTICE.md row disagree on whether {up} is a source")
-            for n in sorted(cited.get(up, set()) - listed):
+            listed, required = rows[s][up]
+            got = cited.get(up, set())
+            for n in sorted(got - listed):
                 problems.append(f"{rel(p)}: Derived from cites {up} {n}, which the NOTICE.md row for {s} omits")
+            for n in sorted(required - got):
+                problems.append(f"{rel(p)}: the NOTICE.md row for {s} lists {up} {n}, which Derived from omits")
 
 
 for p in skill_files() + sorted(glob(os.path.join(ROOT, "plugin/agents/*.md"))):
