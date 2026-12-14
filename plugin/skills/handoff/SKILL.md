@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 Write a document that lets a fresh agent, with none of this session's context, continue the work.
 
-Before drafting, use `fox_memory op=recall q=<goal or next focus>` to recover relevant rulings and failed approaches. Confirm them against the current session and branch. Use the conversation and linked artifacts when memory is unavailable or gives no relevant hits.
+Use this session and linked artifacts first. If an unresolved decision needs earlier context, try `fox_memory op=recall q=<goal or next focus>`. Check relevant hits against the current branch.
 
 For a file handoff, save it outside the repo: `$TMPDIR` (else `/tmp`; `%TEMP%` on Windows), named `handoff-<slug>-<date>.md`, and print its path.
 

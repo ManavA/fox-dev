@@ -14,7 +14,7 @@ Implement in vertical slices, each proven by a test you watched fail and then pa
 - Working from a plan: keep a ledger beside it, one line per task done and one `Ruling: <decision> - <why>` per conflict you decided.
 
 ## 1. Each slice
-Before editing a slice with uncertain locations or callers, use `fox_find q=<symbol or behavior>` to find the seam and `fox_graph target=<symbol> rel=impact` to trace affected callers. If the index is unavailable or misses a symbol, use repo search and read the callers. Account for each affected caller in the change or its tests.
+Skip Fox when a known file or one grep answers the question. If behavior spans several modules, try `fox context "Where do we rotate the refresh token?"` with your own question, or `fox_graph rel=packet target=<question>`. Verify the cited lines before editing. If results are empty or stale, use direct search. For a shared API, trace consumers with `fox_graph target=<symbol> rel=impact`.
 
 1. Write one test at the agreed seam. Run it and check it fails for the expected reason, not an import error.
 2. Write the least code that passes. Run the test, then the nearby suite.

@@ -12,7 +12,7 @@ Take a finished branch to merged, PR'd or parked, with nothing broken on the way
 A claim of done, fixed or passing needs fresh output from a command that proves it, read in this turn.
 
 1. **Collect the project's gates** from CLAUDE.md, AGENTS.md, CONTRIBUTING or CI config, plus the test covering the change and the commands the spec's acceptance criteria name.
-2. **Check callers.** If the CLI and index are available, run `fox check` from the project root for pending changes against HEAD. Inspect exit-3 findings and relevant guessed callers. Fix confirmed misses, rerun after fixes, and record why compatible callers need no edit. Inspect committed signature changes in `git diff <base>...HEAD` and trace their callers with the index or repo search. If `fox check` cannot run, report that and inspect pending changes the same way. Resolve confirmed misses before shipping.
+2. **Check callers.** Skip this step for changes that leave interfaces and callers untouched. For a changed signature, rename or removal, if the CLI and index are available, run `fox check` from the project root for pending changes against HEAD. Inspect exit-3 findings and relevant guessed callers. Fix confirmed misses, rerun after fixes, and record why compatible callers need no edit. Inspect committed interface changes in `git diff <base>...HEAD` and trace their callers with the index or repo search. If `fox check` cannot run, report that and inspect pending changes the same way. Resolve confirmed misses before shipping.
 3. **Run the project gates now.** Skip a re-run only when nothing it covers changed since its last green run, and say so.
 4. **Read the output**: exit code, pass and fail counts, the assertion. No output is not success. An empty result is not an error and an error is not an empty result: check the exit code (`rg` exits 1 for no match, 2 for a failure).
 5. **Scan the diff** (`git diff <base>...HEAD`) for deleted or skipped tests, loosened assertions, new lint or type suppressions, stubs standing in for behaviour, and swallowed errors. Justify each or remove it. Report each by `path:line`, not by quoting the line; for a removed line, give the base path and line, marked `(removed)`: a suppressed or TODO line often holds a secret-like value, and the report lands in logs and PR bodies.
@@ -52,7 +52,7 @@ Discarding work needs the user to confirm by name.
 
 A one-way door (data migration, deleted API, published format) states its rollback plan.
 
-For the PR's blast radius, use `fox_graph target=<changed symbol> rel=impact` where available. Use `fox drift` to check cited docs if the CLI is available. Fall back to the diff, callers and docs.
+Use the caller inventory from the checks above. If a shared interface still has unknown consumers, try `fox_graph target=<changed symbol> rel=impact` and confirm the call sites in source. Run `fox drift` only when the PR touches cited docs or the symbols they describe.
 
 ## 5. Releases
 

@@ -14,12 +14,12 @@ Get one command that goes red on this bug and will go green once it is fixed: a 
 Done when you have run it and it asserts the user's exact symptom, deterministically. If you cannot build one, stop, list what you tried, and ask for access, an artifact or permission to instrument.
 
 ## 2. Minimise and hypothesise
-Before forming hypotheses, use `fox_memory op=recall kind=failed q=<symptom>` for relevant prior attempts and `fox_find q=<error text or symbol>` to locate the error site. Walk callers with `fox_graph target=<symbol> rel=callers`. Use repo search and logs for gaps or when fox-db is unavailable.
+Search literal error text directly in the logs and checkout. If the symptom has recurred and the thread lacks prior attempts, try `fox_memory op=recall kind=failed q=<symptom>`. For a failure that crosses modules, use `fox_graph target=<symbol> rel=callers` to trace the failing path and verify it in source.
 
 Cut inputs and steps until every remaining one matters. Write 3 to 5 ranked, falsifiable hypotheses ("if X, changing Y makes it disappear") and show them to the user. Probe one variable at a time, tagging debug lines with a unique prefix (`[DEBUG-a4f2]`). Trace the bad value back to where it first goes wrong: [techniques.md](techniques.md).
 
 ## 3. Fix with a regression test
-Before the fix, use `fox_graph target=<symbol> rel=impact` to choose regression coverage for affected callers. Fall back to repo search and call-site reads. If shared memory is available, record confirmed dead ends with `fox_memory op=post kind=failed`.
+For a shared API, use `fox_graph target=<symbol> rel=impact` to choose caller regression tests. Skip Fox when a known file or one grep answers the question. Record a confirmed dead end only if it would save another investigation.
 
 If a dependency failure resists reduction, check its installed version and changelog for the symptom before building a smaller repro. Read the installed version’s source if the docs disagree with what you observe.
 

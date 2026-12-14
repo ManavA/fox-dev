@@ -14,7 +14,7 @@ Reach a shared understanding with the user, then write a one-page spec. `plan` s
 - Otherwise continue. On "skip questions", list your significant assumptions and proceed.
 
 ## 1. Look facts up yourself
-Before the first round, use `fox_memory op=recall q=<topic>` for past decisions and failed approaches and `fox_find q=<topic> kind=doc` for prior specs or ADRs. Use repo docs and the conversation when the tools or relevant hits are missing.
+Start from the conversation and known specs. If an earlier decision is missing, try `fox_memory op=recall q=<topic>`. For a spec spread across several directories, try `fox_find q=<topic> kind=doc` and read the relevant sections.
 
 Facts are your job; decisions are the user's. Read the code, docs, ADRs, git history and prior specs before asking anything.
 

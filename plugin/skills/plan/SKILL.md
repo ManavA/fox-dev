@@ -8,7 +8,7 @@ description: Before exploring code, break an agreed spec into test-first tasks, 
 Turn an agreed spec into a task graph of thin vertical slices, each with its own test and its blockers. No spec yet? Call the Skill tool with `fox-dev:shape` first.
 
 ## 1. Read, then slice
-Recall decisions and failed approaches with `fox_memory op=recall q=<spec topic>` before choosing slices. Check relevant hits against the agreed spec. Use the spec, ADRs and conversation when memory is unavailable or empty.
+Use the agreed spec and current conversation first. If a missing decision could change the plan, try `fox_memory op=recall q=<spec topic>` and check it against the spec.
 
 Read the spec and the code it touches: entry points, modules on the path, existing tests and their command. A prefactor that makes the change easy becomes the first task.
 
@@ -43,7 +43,7 @@ Done when the user approves and every acceptance criterion maps to a task. Work 
 
 ## Indexed planning and handoff
 
-- `fox_graph target=<symbol> rel=impact` on each symbol a task changes, to fill Files and Interfaces and spot shared files. When the graph is unavailable or incomplete, trace callers and files with repo search.
+- For a shared interface with uncertain consumers, use `fox_graph target=<symbol> rel=impact` once to identify affected files. Check dynamic calls and missing edges in source. Skip Fox for a local change with known callers.
 - If the CLI is available, `fox handoff create --goal ... --next ...` can pass the approved plan to the next session. Point the packet at the plan file, which `swarm` uses to write each worktree brief.
 
 Derived from: superpowers writing-plans; mattpocock-skills to-tickets, wayfinder; agent-skills planning-and-task-breakdown, deprecation-and-migration (MIT, see NOTICE.md).
