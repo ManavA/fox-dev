@@ -34,7 +34,9 @@ Done when every slow, wrong or stuck moment from step 1 has a candidate or a sta
 
 ## With fox-db
 
-- `fox_find kind=memory q=<topic>` (memory notes and past sessions) and `fox_memory op=recall kind=failed` find the session and the approaches that failed in it.
-- Use the session and linked artifacts when memory is unavailable or empty.
+Start with the session transcript, diff and test output. Skip Fox when these
+explain what happened. If a failure may have occurred in earlier sessions,
+try `fox_memory op=recall kind=failed q=<symptom>` once. Verify the match
+against the same component and revision before attributing a cause.
 
 Derived from: mattpocock-skills retro (MIT, see NOTICE.md).

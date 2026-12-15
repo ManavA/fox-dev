@@ -69,8 +69,10 @@ When the conversation is about what the domain's words mean, work the model acti
 
 ## With fox-db
 
-- `fox_graph target=<symbol> rel=callers` and `rel=impact` measure a module's leverage and which callers a seam change touches.
-- `fox_read target=<path>` gives declaration outlines; `fox_find kind=doc q=adr` finds recorded decisions.
-- Use repo search, callers and ADRs where the index is unavailable or incomplete.
+Read the current module and its tests first. Skip Fox for a local decision.
+When comparing changes to a shared interface, use `fox_graph target=<symbol> rel=callers`
+to identify consumers across modules. Use `rel=impact` only if changes could
+propagate through those consumers. Verify the important edges in source.
+If the index misses a dynamic call, trace it from the registration site.
 
 Derived from: mattpocock-skills codebase-design, improve-codebase-architecture, domain-modeling; superpowers writing-plans (file structure); agent-skills api-and-interface-design, documentation-and-adrs (MIT, see NOTICE.md).

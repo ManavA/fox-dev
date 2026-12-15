@@ -28,7 +28,10 @@ Done when every claim in the notes has a primary-source citation and the origina
 
 ## With fox-db
 
-- `fox_memory op=recall q=<topic>` and `fox_find kind=doc q=<topic>` for notes already written on this question.
-- Use repo docs and primary sources where the index is unavailable or incomplete.
+Use Fox only for a repository question. If the answer depends on an earlier
+decision, try `fox_memory op=recall q=<topic>`. If several documents describe
+the same feature, try `fox_find kind=doc q=<topic>` and read the relevant
+sections. For library versions, public APIs and upstream behavior, go directly
+to the primary source. A local note can point to a source but cannot verify it.
 
 Derived from: mattpocock-skills research; agent-skills source-driven-development (MIT, see NOTICE.md).
