@@ -15,9 +15,9 @@ directories (`plugin/` and `extras/`), so every installed copy carries the notic
 
 | Upstream | Version / commit | Repository |
 |---|---|---|
-| mattpocock-skills | 1.3.2, commit fe3b143 | https://github.com/mattpocock/skills |
-| superpowers | 7.0.2 | https://github.com/obra/superpowers |
-| agent-skills | 0.6.19, commit 57d90c8 | https://github.com/addyosmani/agent-skills |
+| mattpocock-skills | 1.3.2, commit 688f28b | https://github.com/mattpocock/skills |
+| superpowers | 7.1.0, commit 522986d | https://github.com/obra/superpowers |
+| agent-skills | 0.6.21, commit 702dac3 | https://github.com/addyosmani/agent-skills |
 
 ## Which fox-dev file derives from which upstream skill
 
@@ -36,7 +36,7 @@ directories (`plugin/` and `extras/`), so every installed copy carries the notic
 | retro | retro | | |
 | research | research | | source-driven-development |
 | write-for-agents (+ evals.md) | writing-for-agents (+ SKILL-MECHANICS) | writing-skills | docs/skill-anatomy, evals |
-| agents/reviewer, agents/implementer | | requesting-code-review (code-reviewer.md) | agents/code-reviewer, agents/test-engineer |
+| agents/reviewer, agents/implementer (+ codex-agents/ copies) | | requesting-code-review (code-reviewer.md) | agents/code-reviewer, agents/test-engineer |
 | ui | | | browser-testing-with-devtools (one paragraph) |
 | prose | | | |
 
