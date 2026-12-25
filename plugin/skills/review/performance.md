@@ -3,9 +3,9 @@
 Measure first: a baseline from a profiler, timing harness, query plan or Lighthouse run, before and after the change.
 
 ## Backend
-- No N+1 queries; queries use indexes (check the plan); result sets paginated or bounded.
+- No N+1 queries; queries use indexes (check the plan); result sets paginated or bounded, with a unique tie-breaker in the sort so rows do not repeat or vanish between pages.
 - No unbounded loads into memory; stream large inputs.
-- Expensive pure work cached with a clear invalidation rule; repeated network calls batched.
+- Expensive pure work cached with a clear invalidation rule; a response that depends on the viewer is cached `private`, and its key holds every input that changes it (user, tenant, locale); repeated network calls batched.
 - Slow or non-urgent work moved off the request path (queue, background job).
 - Timeouts on every outbound call; connection pools sized.
 - Hot loops avoid allocation and repeated parsing; algorithms suit the input size.
