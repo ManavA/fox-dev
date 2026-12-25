@@ -2,7 +2,7 @@
 
 This note is for deciding whether fox-dev should replace the packs it was built from. It covers each of the 15 fox-dev skills: the 13 that absorb original skills, compared against them, then the two on-demand skills `ui` and `prose`, which are original text. Then come a full coverage audit of every mattpocock-skills and agent-skills item, the originals that were not carried over, and context cost.
 
-Sources: mattpocock-skills 1.3.1 (P), superpowers 7.0.0 (S), agent-skills 0.6.17 at commit 8c99fa3 (O). The comparison reflects these versions; fox-dev has since been synced with agent-skills 0.6.19 (57d90c8), mattpocock-skills 1.3.2 plus fe3b143 and superpowers 7.0.2, as NOTICE.md and CHANGELOG.md record. Sizes are for the original SKILL.md file alone (lines / characters); reference files are mentioned where they matter. "Listed" means the skill is model-invocable, so its description sits in the always-loaded skill listing.
+Sources: mattpocock-skills 1.3.1 (P), superpowers 7.0.0 (S), agent-skills 0.6.17 at commit 8c99fa3 (O). The comparison reflects these versions; fox-dev has since been synced with agent-skills 0.6.19 (57d90c8), mattpocock-skills 1.3.2 plus fe3b143 and superpowers 7.0.2, as NOTICE.md and CHANGELOG.md record. Version 0.4.0 synced again; the pins are in NOTICE.md, and [Changed in 0.4.0](#changed-in-040) lists where the skill sections below no longer describe current behaviour. Sizes are for the original SKILL.md file alone (lines / characters); reference files are mentioned where they matter. "Listed" means the skill is model-invocable, so its description sits in the always-loaded skill listing.
 
 Three owner decisions shape the draft:
 
@@ -688,6 +688,23 @@ This is shape, plan, build, review, verify and ship, with SKILL.md bodies only.
 - **Current stack with subagent-driven-development** instead of executing-plans: about 94,000 chars in the main session, before the implementer and reviewer prompt files that each subagent loads.
 
 So the same path costs about 35% of today's main-session text, and the always-loaded listing is under half of today's. `ui` and `prose` bodies load only on frontend or writing tasks.
+
+---
+
+## Changed in 0.4.0
+
+The sections above describe the skills as first released. These points differ now:
+
+- **Descriptions** say what a skill does and when. The quoted "even when" and "BEFORE exploring" clauses are gone, and so are the rationalisation tables in every skill.
+- **build** runs the slice's own test in the loop and the tests that reach the change once at the end. It proves a late test by breaking the line under test, not by stashing. A plan started on main gets a branch first. `review` runs for multi-file or plan-driven work only.
+- **verify** holds the evidence rules and reports `ready`, `blocked` or `unproven`. `ship`, `review` and `swarm` read that evidence and do not repeat a passing run on an unchanged tree.
+- **review** covers uncommitted and untracked work. It uses no agent under about 100 changed lines, one above that, and two with a spec or past about 1,000 lines.
+- **shape** states a plain reason as a correctable reading and asks why only when it cannot tell. A change that fits in a message needs a yes, not a spec.
+- **debug** states the leading hypothesis and lists more only when it fails.
+- **design** and **research** use subagents only when the work splits into independent parts.
+- **swarm** checks each worktree's base commit and runs `fox radar` before each merge.
+- **ship** and **swarm** list ignored files too before they remove a worktree, and keep it when nobody answers.
+- **Agents** have the fox-db tools and medium effort. The reviewer no longer lists Grep and Glob. Codex versions ship as TOML files.
 
 ---
 
