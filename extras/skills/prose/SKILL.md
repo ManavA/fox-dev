@@ -1,6 +1,6 @@
 ---
 name: prose
-description: Write or edit plain docs, release notes, PRs, commit messages and reports.
+description: Writes or edits plain docs, release notes, PRs, commits and reports.
 ---
 
 # Prose
@@ -43,15 +43,6 @@ Write for a reader who is busy and capable. Say the thing, show the evidence, st
 2. Delete each sentence the reader does not need, then each word.
 3. Check every claim, number, version, command and link against the source.
 4. The project's style guide, CONTRIBUTING or existing docs beat these defaults.
-
-## Common rationalizations
-
-| Thought | Reality |
-|---|---|
-| "More detail is more helpful." | Detail the reader does not need hides the part they do. |
-| "A summary at the end helps." | If the opening said it, the summary repeats it. |
-| "Hedging is safer." | One accurate qualifier beats three vague ones. |
-| "It reads fine to me." | You know what you meant. Read it as someone who does not. |
 
 ## With the fox CLI
 
