@@ -32,7 +32,7 @@ Discarding work needs the user to confirm by name.
 
 ### Remove a worktree
 
-`git worktree remove` deletes ignored files such as `.env` without a warning. List everything that was never committed first: `git status --porcelain -uall --ignored`. Build output and installed dependencies can go. For anything else, leave the worktree in place, show the list and ask: commit, move, delete or keep. No answer means keep. Do not clear the list yourself with `rm`, `git clean`, `git stash`, `git restore` or `--force`.
+`git worktree remove` deletes ignored files such as `.env` without a warning. List everything that was never committed first: `git status --porcelain --ignored`. Build output and installed dependencies can go. For anything else, leave the worktree in place, show the list and ask: commit, move, delete or keep. No answer means keep. Do not clear the list yourself with `rm`, `git clean`, `git stash`, `git restore` or `--force`.
 
 ## 4. PR body
 

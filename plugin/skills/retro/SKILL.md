@@ -1,6 +1,6 @@
 ---
 name: retro
-description: Review a coding session and propose changes to checks, standards or tooling.
+description: Reviews a coding session and proposes changes to checks, standards or tooling.
 argument-hint: "Which session? (default: this one)"
 disable-model-invocation: true
 ---
@@ -34,9 +34,9 @@ Done when every slow, wrong or stuck moment from step 1 has a candidate or a sta
 
 ## With fox-db
 
-Start with the session transcript, diff and test output. Skip Fox when these
-explain what happened. If a failure may have occurred in earlier sessions,
-try `fox_memory op=recall kind=failed q=<symptom>` once. Verify the match
-against the same component and revision before attributing a cause.
+If a failure may have occurred in earlier sessions, try
+`fox_memory op=recall kind=failed q=<symptom>` once. Verify the match against the
+same component and revision before attributing a cause. Without it, use the
+transcripts and `git log`.
 
 Derived from: mattpocock-skills retro (MIT, see NOTICE.md).

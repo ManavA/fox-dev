@@ -1,6 +1,6 @@
 ---
 name: shape
-description: Turn a feature or behavior request into an agreed spec before exploring or editing code.
+description: Turns a feature or behavior request into an agreed spec. Use when decisions are still open.
 ---
 
 # Shape
@@ -10,17 +10,20 @@ Reach a shared understanding with the user, then write a one-page spec. `plan` s
 ## 0. Anything to shape?
 
 - **The request says everything that matters** (one-line fix, obvious test): skip this skill, work through `fox-dev:build`, and state any choice you made in one line.
+- **The whole change fits in a message**: show the lines you would change and why, get a yes, and build. No spec file.
+- **A new standalone tool in one file**, where every gap has an obvious default: build it and list the defaults you chose.
 - **Still a vague idea** (no clear user, problem or direction): offer 3 to 5 different directions, each with what it bets on, recommend one, and grill on the one the user picks.
 - Otherwise continue. On "skip questions", list your significant assumptions and proceed.
 
 ## 1. Look facts up yourself
-Start from the conversation and known specs. If an earlier decision is missing, try `fox_memory op=recall q=<topic>`. For a spec spread across several directories, try `fox_find q=<topic> kind=doc` and read the relevant sections.
 
 Facts are your job; decisions are the user's. Read the code, docs, ADRs, git history and prior specs before asking anything.
 
+With fox-db: `fox map` (0.4.0) shows the modules of a repository you do not know, `fox_memory op=recall q=<topic>` an earlier decision, and `fox_find q=<topic> kind=doc` a spec spread across directories. Without it, read the README, the directory tree and `git log`.
+
 ## 2. Grill in rounds
 
-If the user has not said why they want it, ask that first, alone, as an open question with no recommended answer. Guessing the reason does not count.
+If the request and the repo make the reason plain, state it in one line the user can correct. Ask why only when you cannot tell and the answer changes what gets built.
 
 Ask a decision only when its answer changes what gets built and neither the request nor the repo answers it. Ask all such decisions whose prerequisites are settled in one numbered round, each with a recommended answer worded so "yes" accepts it. Decide everything else yourself and add it to the assumptions list. Process choices (where the spec goes, whether to read further, how to show something) are always yours: make them and say so.
 
@@ -28,6 +31,8 @@ Ask a decision only when its answer changes what gets built and neither the requ
 **Q1 - <title>**: <question>
 -> Recommended: <answer and one-line reason>
 ```
+
+If the user did not ask for this conversation, end the first round with the design you would build, so one "yes" accepts all of it.
 
 Recompute after each round. Done when no decision is open and the user confirms your restatement. A decision only someone else can answer goes under Open questions.
 
@@ -50,7 +55,7 @@ Save where the repo keeps docs, else `docs/specs/YYYY-MM-DD-<slug>.md`:
 **Approaches / Decisions / Open questions / Assumptions:**
 ```
 
-For a change to something already specced, write a delta spec beside the original. If a question is about feel (a state model, a layout), build a throwaway prototype ([LOGIC.md](LOGIC.md), [UI.md](UI.md)) and fold the verdict back in.
+For a change to something already specced, write a delta spec beside the original. If a question is about feel (a state model, a layout), read [LOGIC.md](LOGIC.md) or [UI.md](UI.md), build a throwaway prototype and fold the verdict back in.
 
 Done when the user approves the written spec. Then call the Skill tool with `fox-dev:plan` (multi-step work) or `fox-dev:build` (one slice).
 
