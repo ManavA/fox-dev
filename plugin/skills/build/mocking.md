@@ -15,6 +15,8 @@ Mock at **system boundaries** only:
 
 Do not mock your own modules or internal collaborators.
 
+**Mock drift**: a boundary mock that returns, raises or writes something the real dependency never would, so the test passes against behaviour that does not exist. Take the mock's behaviour from a recorded response, the dependency's docs or types, or a contract test.
+
 ## Designing for mockability at boundaries
 
 1. **Inject dependencies** instead of constructing them inside:
