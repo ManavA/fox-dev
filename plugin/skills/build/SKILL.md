@@ -31,9 +31,7 @@ Work task after task without asking "should I continue?". Stop and ask only for:
 
 ## 4. Finish
 
-Tests run once for a given state of the code; every later step reads that result.
-
-1. After the last slice, run `fox tests diff --run` once (add `--base <base>` when the slices are committed). It runs only the tests that reach the change, under a CPU and memory cap, and stores the result for this exact tree. A commit keeps the result; an edit voids it. Exit 0 means they passed; a timeout or "nothing ran" is not a pass.
+1. After the last slice, run `fox tests diff --run` once (add `--base <base>` when the slices are committed). It runs only the tests that reach the change, under a CPU and memory cap, and stores the result for this exact tree, so later steps read it instead of running tests again. A commit keeps the result; an edit voids it. Exit 0 means they passed; a timeout or "nothing ran" is not a pass.
 2. The full suite belongs to CI. A project without CI gets it once, here, with no other heavy command running. The repo's test policy overrides both; report any suite you deferred and where it will run.
 3. Run lint and typecheck once.
 

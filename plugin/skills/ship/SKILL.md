@@ -25,14 +25,14 @@ If a gate fails, report it and stop before committing or shipping. Judge a subag
 ## 3. Offer the choice
 
 1. **Merge locally** into the base. If the base had moved, run `fox tests diff --run` (or the affected tests) once on the merged result. Then remove worktrees you created, by the rule below.
-2. **Push and open a PR**: `git fetch` first and check again only if the base moved. Run `fox radar` before opening it, to find parallel work that Git merges cleanly but that breaks the code; without it, compare changed files with the other open branches. Never force-push a shared branch without permission. Confirm pushes unless the user asked.
+2. **Push and open a PR**: `git fetch` first and check again only if the base moved. Run `fox radar` before opening it to find parallel work that breaks the code even though Git merges it cleanly; without it, compare changed files with the other open branches. Never force-push a shared branch without permission. Confirm pushes unless the user asked.
 3. **Keep the branch** and report its name and worktree path.
 
 Discarding work needs the user to confirm by name.
 
 ### Remove a worktree
 
-`git worktree remove` deletes ignored files such as `.env` without a warning. List everything that was never committed first: `git status --porcelain --ignored`. Build output and installed dependencies can go. For anything else, leave the worktree in place, show the list and ask: commit, move, delete or keep. No answer means keep. Do not clear the list yourself with `rm`, `git clean`, `git stash`, `git restore` or `--force`.
+`git worktree remove` deletes ignored files such as `.env` without a warning. List everything that was never committed first: `git status --porcelain --ignored`. Build output and installed dependencies can go. For anything else, leave the worktree in place, show the list and ask: commit, move, delete or keep. No answer means keep. Never clear the list yourself (`rm`, `git clean`, `git stash`, `git restore`, `--force`).
 
 ## 4. PR body
 

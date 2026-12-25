@@ -25,7 +25,7 @@ With fox-db: `fox map` (0.4.0) shows the modules of a repository you do not know
 
 If the request and the repo make the reason plain, state it in one line the user can correct. Ask why only when you cannot tell and the answer changes what gets built.
 
-Ask a decision only when its answer changes what gets built and neither the request nor the repo answers it. Ask all such decisions whose prerequisites are settled in one numbered round, each with a recommended answer worded so "yes" accepts it. Decide everything else yourself and add it to the assumptions list. Process choices (where the spec goes, whether to read further, how to show something) are always yours: make them and say so.
+Ask a decision only when its answer changes what gets built and neither the request nor the repo answers it. Ask all such decisions whose prerequisites are settled in one numbered round, each with a recommended answer worded so "yes" accepts it. Decide everything else yourself and add it to the assumptions list. Process choices are always yours.
 
 ```
 **Q1 - <title>**: <question>
@@ -38,7 +38,7 @@ Recompute after each round. Done when no decision is open and the user confirms 
 
 Keep a numbered **assumptions list** the user can strike through: platform, data shape, error behaviour, scale, callers.
 
-**Approaches.** Once what they want is settled and more than one way to build it survives, lay out the 2 or 3 real ones in a round of their own: each grounded in what the repo does today, with its trade-off. Recommend one and let the user pick. If only one way fits, say so and why the others fail.
+**Approaches.** Once what they want is settled and more than one way to build it survives, lay out the 2 or 3 real ones with their trade-offs, recommend one and let the user pick.
 
 ## 3. Write the spec
 

@@ -2,8 +2,6 @@
 
 ## Root-cause tracing
 
-Bugs often surface deep in a call chain (a file written to the wrong directory, a database opened with the wrong path). Fixing where the error appears treats the symptom.
-
 1. **Observe the symptom** exactly (message, value, location).
 2. **Find the immediate cause**: the line that directly produced it.
 3. **Ask what called it, with what values.** Walk one frame up at a time.
@@ -14,14 +12,7 @@ When you cannot walk the chain by reading, add a stack capture at the failure po
 
 ## Defense in depth
 
-After fixing the root cause of bad data, consider validating at each layer the data passes, so the bug becomes structurally impossible rather than fixed once:
-
-- **Entry point**: reject obviously invalid input at the API boundary.
-- **Business logic**: check the preconditions this operation relies on.
-- **Environment guards**: refuse dangerous operations in the wrong context (for example, destructive file operations outside a temp dir during tests).
-- **Diagnostics**: log enough context at the failure point to debug the next case.
-
-Apply this where the cost of the bug justifies it; one well-placed check is often enough.
+After fixing the root cause of bad data, one well-placed check is often enough. Where the cost of the bug justifies more, validate at the entry point, at the operation that relies on the precondition, and with an environment guard (for example, refuse destructive file operations outside a temp dir during tests).
 
 ## Condition-based waiting
 
@@ -44,7 +35,7 @@ Poll at a short interval, fail with a message naming the condition, and keep a h
 Use this loop both for a regression and for "make it faster".
 
 1. **Measure** a baseline with real data: a profiler, timing harness, query plan (`EXPLAIN ANALYZE`) or Lighthouse run, several times so you know the run-to-run noise. For a regression, bisect between a fast and a slow known state.
-2. **Find the bottleneck** in the profile, not by guessing. Usual suspects: N+1 queries, unbounded fetches, a query that ignores its index, connection-pool waits (every endpoint slows at once), missing or mis-keyed caching, long main-thread tasks, oversized bundles or images. See [performance.md](../review/performance.md).
+2. **Find the bottleneck** in the profile, not by guessing. If every endpoint slows at once, suspect connection-pool waits. For the other usual causes see [performance.md](../review/performance.md).
 3. **Fix that one thing.** One change per measurement, or the number cannot be attributed.
 4. **Re-measure the same way** (same command, conditions and budget) and decide strictly: past the noise with tests green, keep it and put before and after numbers in the commit; inside the noise, worse, or faster but a test went red, revert it. A win that drops work the product needs is a regression.
 5. **Log every attempt**, reverted ones too (idea, baseline to result, verdict, why), in the PR or a notes file, so a dead idea is not retried.

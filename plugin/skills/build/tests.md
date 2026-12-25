@@ -50,7 +50,4 @@ expect(calculateTotal([{ price: 10 }, { price: 5 }])).toBe(15);
 
 ## Shape
 
-- Arrange, act, assert, in that order.
-- Descriptive names: `rejects_expired_token`, not `test_auth_2`.
-- In tests, prefer readable repetition (DAMP) over clever shared helpers that hide what is being tested.
-- Assert on state and outputs, not on which internal calls happened.
+Name the behaviour (`rejects_expired_token`, not `test_auth_2`), and prefer readable repetition over shared helpers that hide what is being tested.

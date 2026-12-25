@@ -24,7 +24,7 @@ This skill checks Spec, Standards and Blast radius. The bug hunt belongs to the 
    - **Spec**: missing or partial requirements, scope creep, requirements implemented wrongly, quoting the spec line.
    - **Standards and blast radius**: breaches of documented rules (file and rule), smells as judgement calls, affected callers or docs not updated, tests that skip the public seam or pass without the change.
 
-   Start each agent with a fresh context window and wait for its report. Give it both diff commands, the commits and the inputs, never your conclusions. Findings read `path:line - severity - issue - fix`, with severity Critical, Required, Optional or Nit. For sensitive diffs add [security.md](security.md), [performance.md](performance.md) or [a11y.md](a11y.md).
+   Give each agent a fresh context window, both diff commands, the commits and the inputs, never your conclusions. Wait for its report. Findings read `path:line - severity - issue - fix`, with severity Critical, Required, Optional or Nit. For sensitive diffs add [security.md](security.md), [performance.md](performance.md) or [a11y.md](a11y.md).
 4. **Report** `## Spec` and `## Standards and blast radius` separately, then one line with the worst issue in each. Tell the user to run `/code-review` on the same range for bugs.
 
 Before an irreversible step (migration, deletion, public API change), have one fresh reviewer argue against it with only the artifact and the requirement.
@@ -38,6 +38,6 @@ Without it, use repository search, `git log` and `git blame`; they also cover de
 
 ## Receiving feedback
 
-Read all of it first. Check each item against the code; push back with a cited reason when it is wrong. List the callers of each contract before you edit it. Fix Critical, then Required, with a test where behaviour changes. When all fixes are in, run the tests they touch once (`fox tests diff --run`). Reply with what changed or why not.
+Read all of it first. Check each item against the code; push back with a cited reason when it is wrong. List the callers of each contract before you edit it. Fix Critical, then Required, with a test where behaviour changes. When all fixes are in, run the tests they touch once (`fox tests diff --run`, or those test files). Reply with what changed or why not.
 
 Derived from: mattpocock-skills code-review; superpowers requesting-code-review, receiving-code-review; agent-skills code-review-and-quality, code-simplification, doubt-driven-development, security-and-hardening, references/security-checklist, performance-checklist, accessibility-checklist (MIT, see NOTICE.md).

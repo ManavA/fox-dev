@@ -33,4 +33,4 @@ Always judgement calls, phrased as "possible <smell>". A documented repo rule ov
 
 ## Simplification pass
 
-When asked to simplify: preserve behaviour exactly, follow project conventions, prefer clarity to cleverness, and touch only what the change touched. Understand why code exists before removing it (Chesterton's fence). Apply one simplification at a time and run the tests that cover it. The built-in `/simplify` does this pass automatically.
+When asked to simplify, touch only what the change touched. Understand why code exists before removing it (Chesterton's fence). Apply one simplification at a time and run the tests that cover it. The built-in `/simplify` does this pass automatically.

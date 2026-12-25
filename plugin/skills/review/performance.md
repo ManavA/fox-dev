@@ -18,7 +18,4 @@ Measure first: a baseline from a profiler, timing harness, query plan or Lightho
 - Critical CSS inlined; fonts limited, WOFF2, preloaded when on the LCP path, `font-display: swap`.
 - Static assets cached with long max-age and content hashes.
 
-## Anti-patterns
-Optimising without a measurement; caching without invalidation; memoising everything; premature micro-optimisation off the hot path.
-
 Condensed from agent-skills references/performance-checklist.md (MIT, see NOTICE.md).

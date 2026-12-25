@@ -9,7 +9,7 @@ The same levers apply to a skill, a CLAUDE.md or AGENTS.md, and a subagent brief
 
 ## Pointers and the two loads
 
-A **context pointer** is a line in context that names out-of-context material and the condition for reaching it. A skill description is one; a CLAUDE.md line naming a doc is another. The pointer's wording, not its target, decides when the agent reaches it.
+A **context pointer** is a line in context that names out-of-context material and the condition for reaching it. Its wording, not its target, decides when the agent reaches it. A skill description is one.
 
 - **Context load**: always-loaded text (descriptions, CLAUDE.md) costs tokens and attention every turn. Prune it hardest.
 - **Cognitive load**: what the human must remember (user-invoked skills, files with no pointer). Spend it only where human judgement matters.
@@ -28,15 +28,14 @@ A **context pointer** is a line in context that names out-of-context material an
 - **Co-locate**: a concept's definition, rules and caveats under one heading.
 - Every step ends on a **completion criterion** that is checkable ("every caller accounted for", not "check callers"). Vague bounds invite premature completion.
 - Call other skills explicitly: "Call the Skill tool with `<plugin>:<skill>`", not a prose mention.
-- **Split** only when the cut pays for itself. Split a sequence when later steps tempt the agent to rush the current one; this only helps across a real context boundary (a handoff or a subagent), since an inline call leaves the later steps in view. Split off a new model-invoked skill only for a distinct trigger word or when another skill must reach it, since its description is paid every turn. When user-invoked skills pile up past what a person remembers, one user-invoked router skill that names them helps.
+- **Split** a sequence only across a real context boundary (a handoff or a subagent). Split off a model-invoked skill only for a distinct trigger or when another skill must reach it, since its description is paid every turn.
 
 ## Wording
 
 - **State the positive target** ("write one-line comments"). A prohibition drags the banned behaviour into context; use one only as a hard guardrail, paired with the positive.
-- Retire restatements with leading words: "fast, deterministic, low-overhead" becomes _tight_.
 - **Single source of truth**: each meaning in one place. Do not restate what the environment already says (package scripts, config, `--help`); cache only what looking cannot find (unwritten conventions, reasons, gotchas).
 - Hunt **no-ops**: a sentence the model obeys by default changes nothing. Delete the whole sentence. That includes telling the model to verify its own work or to delegate by default: current models do the first unasked, and the second multiplies cost.
-- Prune **sediment**: stale lines that settle because adding feels safe and removing feels risky.
+- Prune **sediment**: stale lines nobody dares to remove.
 
 ## Agent briefs
 

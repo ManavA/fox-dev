@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Swarm
 
-Parallel execution with lean workers. The main session stays the **orchestrator**: it dispatches, merges and judges; workers implement or review one thing each. One agent often beats several on the same work, so fan out only when the plan shows real independence.
+Parallel execution with lean workers. The main session is the **orchestrator**: it dispatches, judges and merges. One agent often beats several on the same work.
 
 ## 0. Is it worth fanning out?
 
@@ -21,18 +21,13 @@ Fan out only when **2 or more tasks are independent**: no blocking edge between 
 
 ## 2. Brief with pointers
 
-Write each brief from [brief.md](brief.md). A brief is **pointers plus a code packet**: the spec and plan paths, the task id, the plan's global constraints, the files, the interfaces it consumes and produces, the test command, what to return, and the `Packet:` rows for the symbols it touches. The worker reads the rest itself.
+Write each brief from [brief.md](brief.md). A brief is **pointers plus a code packet**: the spec and plan paths, the task id, the plan's global constraints, the files, the interfaces it consumes and produces, the test command, what to return, and the `Packet:` rows. The worker reads the rest itself.
 
-Use the plugin's agents:
-
-- `fox-dev:implementer` for one task, test-first, in its worktree.
-- `fox-dev:reviewer` for a read-only review with zero prior context.
+Use `fox-dev:implementer` for one task and `fox-dev:reviewer` for a read-only review (`fox_dev_implementer` and `fox_dev_reviewer` in Codex, when installed; otherwise give the brief to a plain worker).
 
 Start every worker with a fresh context window, never a fork of this session. Use a new implementer for each task. Dispatch all frontier tasks in one message so they run concurrently. Both agents run on the session's model at medium effort; override that for a task that is purely mechanical or needs hard judgement.
 
 ## 3. Handle each report
-
-Workers report one of: DONE, DONE_WITH_CONCERNS, NEEDS_CONTEXT, BLOCKED.
 
 - **Judge the claim by the diff and the quoted output**, not the summary. Run the task's test command only when the output is missing or the diff changed after it.
 - NEEDS_CONTEXT: supply the pointer and resume the same worker.
@@ -42,7 +37,7 @@ Workers report one of: DONE, DONE_WITH_CONCERNS, NEEDS_CONTEXT, BLOCKED.
 
 1. Per task, dispatch a `fox-dev:reviewer` with the brief, the task's acceptance criteria, the diff range and the worker's test output. Give it the code, never your conclusion.
 2. Fix loop: send the findings back to the same implementer and log each round in the ledger (`T<N>: fix round <R>/3`). After round 3, re-dispatch on a stronger model or take it inline. Read the count from the ledger, not from memory.
-3. Before each merge, run `fox radar <branch>` from the integration branch. It finds work that Git merges cleanly but that breaks the code. Resolve certain conflicts (exit 3) first.
+3. Before each merge, run `fox radar <branch>` from the integration branch. Resolve certain conflicts (exit 3) first.
 4. Merge the approved branch into the integration branch, run the affected tests once (`fox tests diff --run --base <commit before the merge>`), and recompute the frontier. Dispatch newly unblocked tasks.
 
 ## 5. Finish
@@ -51,16 +46,13 @@ After the last merge, run one **whole-branch review** (call the Skill tool with 
 
 Done when every task is merged, the integration branch is green, the final review has no open Critical or Required findings, and you have reported any worktree left in place.
 
-## Rulings and stops
-
-Same as `build`: decide conflicts and record `Ruling:` lines. Stop only for destructive or irreversible steps, security-sensitive actions, pushes or publishes, or a plan too broken to follow.
+Rulings and stop conditions are the same as in [build](../build/SKILL.md#3-stop-conditions).
 
 ## With the fox CLI
 
-- `fox packet "<task>"` gives the `Packet:` rows for each brief.
 - `fox tests` runs one at a time per machine, so parallel workers do not overload it.
 - `fox dispatch --writer` holds one writer lease per repo, `--reviewer` for reviewers; `fox wait` blocks on them; `fox swarm run plan.toml` runs a whole plan with a review panel.
 
-`fox radar` and `fox tests` need fox-db 0.4.0. Without them, compare the branches' changed files and shared symbols before a merge, run only the test files that cover it, and let one worker at a time run a heavy command.
+`fox radar` and `fox tests` need fox-db 0.4.0. Without them, compare the branches' changed files and shared symbols before a merge, run only the test files that cover the merge, and let one worker at a time run a heavy command.
 
 Derived from: superpowers subagent-driven-development, dispatching-parallel-agents, using-git-worktrees; mattpocock-skills implement-spec; agent-skills references/orchestration-patterns (MIT, see NOTICE.md).
