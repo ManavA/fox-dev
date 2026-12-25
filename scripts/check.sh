@@ -12,6 +12,18 @@ for d in plugin extras; do
 done
 # Frontmatter, links, code fences, SKILL.md size, skill-directory layout and NOTICE.md drift.
 python3 -I scripts/check_md.py || fail=1
+# The Codex agents carry the same instructions as the Claude Code agents.
+python3 -I - <<'PY' || fail=1
+import sys, tomllib
+bad = 0
+for name in ("implementer", "reviewer"):
+    body = open(f"plugin/agents/{name}.md", encoding="utf-8").read().split("---\n", 2)[2].lstrip()
+    with open(f"plugin/codex-agents/{name}.toml", "rb") as f:
+        if tomllib.load(f)["developer_instructions"] != body:
+            print(f"plugin/codex-agents/{name}.toml differs from plugin/agents/{name}.md")
+            bad = 1
+sys.exit(bad)
+PY
 v1=$(python3 -I -c 'import json;print(json.load(open("plugin/.claude-plugin/plugin.json"))["version"])')
 v2=$(python3 -I -c 'import json;print(json.load(open("plugin/.codex-plugin/plugin.json"))["version"])')
 v3=$(python3 -I -c 'import json;print(json.load(open(".claude-plugin/marketplace.json"))["plugins"][0]["version"])')
