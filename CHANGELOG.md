@@ -7,14 +7,15 @@ Tests run once for a given state of the code, and every later step reads that re
 - `build` runs the slice's own test in the loop, then `fox tests diff --run` once at the end. `verify` runs `fox ready` and reports ready, blocked or unproven. `ship`, `review` and `swarm` read that evidence and do not repeat a passing run on an unchanged tree. Full suites belong to CI; a project without CI gets one run at the end.
 - New Fox steps: `fox radar` in `plan`, `swarm` and `ship`, `fox why` in `debug`, `review` and `design`, and `fox map` in `shape` and `plan`. These, `fox ready` and `fox tests` need fox-db 0.4.0. Each skill says what to do without it.
 - `ship` and `swarm` list ignored files such as `.env` before they remove a worktree, because `git worktree remove` deletes those without a warning. No answer means the worktree stays.
-- `review` includes uncommitted and untracked work, sizes itself to the diff (no agent, one or two), and has no word limit on findings.
-- `shape` states a plain reason instead of asking for it, and skips the spec for a change that fits in a message. `build` makes a branch when a plan starts on main. `debug` tests the leading hypothesis first.
-- `swarm` checks that each worktree starts at the recorded base, puts the plan's global constraints in the brief, and names ignored files the tests need.
-- `ship` commits by path, lists deferred findings and rulings in the PR body, and says that a down migration restores the shape, not the data. It also says how the built-in `/ship` differs.
+- `review` includes uncommitted and untracked work, sizes itself to the diff (no agent, one or two), defines each severity once, checks serious findings against the code before it reports them, and has no word limit on findings.
+- `shape` states a plain reason instead of asking for it, and skips the spec for a change that fits in a message. `build` makes a branch when a plan starts on main. `debug` answers a plain question without building a repro, and tests the leading hypothesis first.
+- `swarm` starts up to 3 workers at a time, records each worker's base commit so an interrupted run can resume, puts the plan's global constraints in the brief, and names ignored files the tests need.
+- `ship` runs the project's gates before a local merge or a release, pushes to a named branch, follows the repo's PR template, commits by path, lists deferred findings and rulings in the PR body, and says that a down migration restores the shape, not the data. It also says how the built-in `/ship` differs.
 - `handoff` documents start with a date and a staleness warning. `design` qualifies generic nouns. Mock drift, field allowlists, proxy rate-limit keys, resolved delete roots, sort tie-breakers and private caches join the reference files.
 - Shorter text for current models: the "Common rationalizations" tables, the "even when" advice, the pressure to fire early and the standing orders to delegate are gone. Descriptions say what a skill does and when.
 - `write-for-agents` corrects the compaction limit: Claude Code re-attaches the first 5,000 tokens of a skill.
 - Agents: `implementer` and `reviewer` can call the fox-db tools and run at medium effort on the session's model. `plugin/codex-agents/` holds Codex versions, and `scripts/check.sh` fails if they drift from the Claude Code ones.
+- A deliberate break is undone by hand, because `git checkout` would drop uncommitted work. New worktree branches do not track the base, so a plain push does not go to it.
 - README: how to install the agents in Codex and the skills in dsh.
 - Upstream sync: mattpocock-skills main at 688f28b, superpowers 7.1.0 and agent-skills 0.6.21. NOTICE.md pins the new versions.
 - fox-dev-extras 0.4.0 ships the updated NOTICE.md and drops the two tables.
