@@ -19,12 +19,5 @@ Do not mock your own modules or internal collaborators.
 
 ## Designing for mockability at boundaries
 
-1. **Inject dependencies** instead of constructing them inside:
-
-```typescript
-function processPayment(order, paymentClient) {   // easy to substitute
-  return paymentClient.charge(order.total);
-}
-```
-
+1. **Inject dependencies** instead of constructing them inside.
 2. **Prefer SDK-style interfaces** (one function per external operation: `getUser`, `createOrder`) over one generic `fetch(endpoint, options)`. Each mock then returns one shape, setup needs no conditional logic, and it is obvious which endpoints a test touches.

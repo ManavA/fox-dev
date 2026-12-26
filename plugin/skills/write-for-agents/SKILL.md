@@ -35,7 +35,6 @@ A **context pointer** is a line in context that names out-of-context material an
 - **State the positive target** ("write one-line comments"). A prohibition drags the banned behaviour into context; use one only as a hard guardrail, paired with the positive.
 - **Single source of truth**: each meaning in one place. Do not restate what the environment already says (package scripts, config, `--help`); cache only what looking cannot find (unwritten conventions, reasons, gotchas).
 - Hunt **no-ops**: a sentence the model obeys by default changes nothing. Delete the whole sentence. That includes telling the model to verify its own work or to delegate by default: current models do the first unasked, and the second multiplies cost.
-- Prune **sediment**: stale lines nobody dares to remove.
 
 ## Agent briefs
 

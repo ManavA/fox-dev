@@ -10,22 +10,21 @@ Take a finished branch to merged, PR'd or parked, with nothing broken on the way
 ## 1. Evidence gate
 
 1. **Get the verdict** from [verify](../verify/SKILL.md): `fox ready`, or its steps without fox-db 0.4.0. Do not repeat a passing run on an unchanged tree; a commit does not change the tree. `blocked` stops shipping. For `unproven`, name what is missing and let the user decide.
-2. **Check the project's gates** from CLAUDE.md, AGENTS.md, CONTRIBUTING or CI config, and the commands the acceptance criteria name. Leave to CI what CI runs. Run the rest once, one heavy command at a time, in the background if slow.
-3. **Check committed callers.** For a signature change, rename or removal already committed on the branch, find it in `git diff <base>...HEAD` and trace its callers with `fox_graph target=<symbol> rel=impact` or repository search.
-4. **Scan the diff** (`git diff <base>...HEAD` plus pending changes) for deleted or skipped tests, loosened assertions, new lint or type suppressions, stubs standing in for behaviour, and swallowed errors. Justify each or remove it. Report each by `path:line`, not by quoting the line; for a removed line, give the base path and line, marked `(removed)`: a suppressed or TODO line often holds a secret-like value, and the report lands in logs and PR bodies.
+2. **Check the project's gates** from CLAUDE.md, AGENTS.md, CONTRIBUTING or CI config, and the commands the acceptance criteria name. Leave to CI what CI runs. Run the rest once, one heavy command at a time. For a local merge or a release, CI has not seen the work yet: run its test, lint and type gates once first, or name what did not run and let the user decide.
+3. **Scan the diff** (`git diff <base>...HEAD` plus pending changes) for deleted or skipped tests, loosened assertions, new lint or type suppressions, stubs standing in for behaviour, and swallowed errors. Justify each or remove it. Report each by `path:line`, not by quoting the line; for a removed line, give the base path and line, marked `(removed)`: a suppressed or TODO line often holds a secret-like value, and the report lands in logs and PR bodies.
 
-If a gate fails, report it and stop before committing or shipping. Judge a subagent's "tests pass" by its diff and the output it quotes; run its command only when the output is missing or the diff changed after it.
+If a gate fails, report it and stop before committing or shipping.
 
 ## 2. Commits
 
 - Check the branch, the base (ask if unclear) and whether you are in a linked worktree; `git status` shows only the intended change.
-- Commit by path (`git add -- <paths>`, then `git commit -m <message> -- <paths>`), so nothing else already staged goes in.
+- Commit by path (`git add -- <paths>`, then `git commit -m <message> -- <paths>`), so nothing else already staged goes in. If a file is partly staged or a merge is in progress, check `git diff --cached` and commit the index instead.
 - Each commit is one logical change that builds on its own; messages say why. Project commit rules (no attribution lines, sign-off, formats) override defaults.
 
 ## 3. Offer the choice
 
-1. **Merge locally** into the base. If the base had moved, run `fox tests diff --run` (or the affected tests) once on the merged result. Then remove worktrees you created, by the rule below.
-2. **Push and open a PR**: `git fetch` first and check again only if the base moved. Run `fox radar` before opening it to find parallel work that breaks the code even though Git merges it cleanly; without it, compare changed files with the other open branches. Never force-push a shared branch without permission. Confirm pushes unless the user asked.
+1. **Merge locally** into the base. If the base had moved, run `fox tests diff --run --base <base before the merge>` (or the affected tests) once on the merged result. Then remove worktrees you created, by the rule below.
+2. **Push and open a PR**: `git fetch` first and check again only if the base moved. If the base or another checkout moved since `fox ready`, run `fox radar --mine`; on exit 3 stop and show the rows. Without radar, compare changed files with the other open branches. Push by name: `git push -u <remote> HEAD:refs/heads/<branch>`. Never force-push a shared branch without permission. Confirm pushes unless the user asked.
 3. **Keep the branch** and report its name and worktree path.
 
 Discarding work needs the user to confirm by name.
@@ -35,6 +34,8 @@ Discarding work needs the user to confirm by name.
 `git worktree remove` deletes ignored files such as `.env` without a warning. List everything that was never committed first: `git status --porcelain --ignored`. Build output and installed dependencies can go. For anything else, leave the worktree in place, show the list and ask: commit, move, delete or keep. No answer means keep. Never clear the list yourself (`rm`, `git clean`, `git stash`, `git restore`, `--force`).
 
 ## 4. PR body
+
+Write it from `git log <base>..HEAD` and `git diff --stat <base>...HEAD`; if either holds other work, stop and fix the branch base. If the repo has a PR template, fill that in and fit these parts into it.
 
 ```markdown
 ## Summary

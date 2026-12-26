@@ -2,11 +2,7 @@
 
 ## Root-cause tracing
 
-1. **Observe the symptom** exactly (message, value, location).
-2. **Find the immediate cause**: the line that directly produced it.
-3. **Ask what called it, with what values.** Walk one frame up at a time.
-4. **Keep going** until you reach the first place the value was wrong (often a default, an empty string, a test fixture, an environment variable).
-5. **Fix at that source.** Then consider defense in depth below.
+From the line that produced the symptom, walk up one frame at a time with the actual values until the first place the value was wrong (often a default, an empty string, a test fixture or an environment variable). Fix at that source.
 
 When you cannot walk the chain by reading, add a stack capture at the failure point (`new Error().stack`, `traceback.print_stack()`, `std::backtrace`) that also logs the suspect values, run the loop, and read upward. To find which test pollutes shared state, bisect the test list: run halves until one test reproduces it.
 

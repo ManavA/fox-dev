@@ -34,7 +34,7 @@ Ask a decision only when its answer changes what gets built and neither the requ
 
 If the user did not ask for this conversation, end the first round with the design you would build, so one "yes" accepts all of it.
 
-Recompute after each round. Done when no decision is open and the user confirms your restatement. A decision only someone else can answer goes under Open questions.
+Recompute after each round, and after a yes that brings new facts; unanswered questions keep their numbers. Done when no decision is open and the user confirms your restatement. A decision only someone else can answer goes under Open questions.
 
 Keep a numbered **assumptions list** the user can strike through: platform, data shape, error behaviour, scale, callers.
 

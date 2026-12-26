@@ -11,7 +11,7 @@ Improve the **environment** the next agent works in, using what actually happene
 
 ## 1. Read the primary sources
 
-Default to the current session. If the user names another, read its transcript or logs on this machine, plus the diff, commits and review findings it produced. Note each moment the agent was slow, wrong or stuck, with the evidence.
+Default to the current session. If the user names another, read its transcript or logs on this machine, its subagents' sessions, plus the diff, commits and review findings it produced. Note each moment the agent was slow, wrong or stuck, with the evidence.
 
 ## 2. Find candidates
 
@@ -28,7 +28,7 @@ Put standards where the reviewer reads them, not in what the implementer loads.
 
 ## 3. Present
 
-List the candidates most severe first. For each: what happened (with the evidence), the proposed change, where it goes, and its cost. Use `fox-dev:write-for-agents` for wording any change to a skill, CLAUDE.md or brief.
+Test each candidate with one query (did it cost anything, does the fix already exist?) and drop those that fail; an empty list is a good result. List the rest, most severe first. For each: what happened (with the evidence), the proposed change, where it goes, and its cost. Use `fox-dev:write-for-agents` for wording any change to a skill, CLAUDE.md or brief.
 
 Done when every slow, wrong or stuck moment from step 1 has a candidate or a stated reason for none, and the user has the ranked list.
 

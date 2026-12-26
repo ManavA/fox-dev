@@ -23,19 +23,7 @@ test("checkout calls paymentService.process", async () => {
 });
 ```
 
-Red flags: mocking internal collaborators, testing private methods, asserting call counts or order, a name that says how, a test that breaks on a refactor with no behaviour change.
-
-## Bad: verifying through a side channel
-
-```typescript
-// Bypasses the interface
-await createUser({ name: "Alice" });
-expect(await db.query("SELECT * FROM users WHERE name = ?", ["Alice"])).toBeDefined();
-
-// Through the interface
-const user = await createUser({ name: "Alice" });
-expect((await getUser(user.id)).name).toBe("Alice");
-```
+Red flags: mocking internal collaborators, testing private methods, asserting call counts or order, checking a result by querying the database instead of the interface, a name that says how, a test that breaks on a refactor with no behaviour change.
 
 ## Bad: tautological
 

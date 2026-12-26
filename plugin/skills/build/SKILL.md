@@ -15,11 +15,11 @@ Implement in vertical slices, each proven by a test you watched fail and then pa
 
 ## 2. Each slice
 
-1. Write one test at the agreed seam. Run it and check it fails for the expected reason, not an import error.
+1. Write one test at the agreed seam. Run it and check it fails on its assertion, not on an import error or zero tests run.
 2. Write the least code that passes. Run that test again.
 3. Commit when the repo's rules allow. Refactor only once green.
 
-If the code came first, keep it. Write its test, then break the line under test once to show the test can fail, and restore it.
+If the code came first, keep it. Write its test, then break the line under test once to show the test can fail, and reverse that edit by hand (`git checkout` would drop uncommitted work).
 
 Touch only what the slice needs, and report failures that were there before you. For a bug, the first test reproduces the user's symptom; if the cause is unclear, call the Skill tool with `fox-dev:debug`. Before code that handles untrusted input, auth, secrets or computed delete paths, read [security.md](../review/security.md). Test examples: [tests.md](tests.md), [mocking.md](mocking.md).
 
@@ -31,12 +31,14 @@ Work task after task without asking "should I continue?". Stop and ask only for:
 
 ## 4. Finish
 
-1. After the last slice, run `fox tests diff --run` once (add `--base <base>` when the slices are committed). It runs only the tests that reach the change, under a CPU and memory cap, and stores the result for this exact tree, so later steps read it instead of running tests again. A commit keeps the result; an edit voids it. Exit 0 means they passed; a timeout or "nothing ran" is not a pass.
-2. The full suite belongs to CI. A project without CI gets it once, here, with no other heavy command running. The repo's test policy overrides both; report any suite you deferred and where it will run.
-3. Run lint and typecheck once.
+After the last slice and its ledger line:
+
+1. Run lint and typecheck once, and fix what they report.
+2. Run `fox tests diff --run` once, in the background when the build is slow. It runs only the tests that reach the branch's work, committed or not, under a CPU and memory cap, and stores the result for this exact tree, so later steps read it. A commit keeps the result; an edit voids it. Exit 0 means they passed; a timeout or "nothing ran" is not a pass.
+3. The full suite belongs to CI. Without CI, run `fox tests --all --run` instead of step 2. The repo's test policy overrides both; report any suite you deferred and where it will run.
 
 Without fox-db 0.4.0, search the repo for consumers and run the test files that cover the changed code once.
 
-Done when every acceptance criterion holds with a test seen failing then passing, and the work is committed if the repo's rules allow. For a multi-file or plan-driven change call the Skill tool with `fox-dev:review`, then `fox-dev:ship`; a single slice goes straight to `fox-dev:ship`.
+Done when every acceptance criterion holds with a test seen failing then passing (where behaviour does not change, the existing tests still passing), and the work is committed if the repo's rules allow. For a plan-driven change, or one past about 100 changed lines, call the Skill tool with `fox-dev:review`, then `fox-dev:ship`; anything smaller goes straight to `fox-dev:ship`.
 
 Derived from: mattpocock-skills tdd, implement; superpowers test-driven-development, executing-plans; agent-skills test-driven-development, incremental-implementation (MIT, see NOTICE.md).

@@ -9,7 +9,7 @@ Turn an agreed spec into a task graph of thin vertical slices, each with its own
 
 ## 1. Read, then slice
 
-Read the spec and the code it touches: entry points, modules on the path, existing tests and their command. A prefactor that makes the change easy becomes the first task.
+Read the spec and the code it touches: entry points, modules on the path, existing tests and their command. Run each check command the plan will name once, and correct any that fails to start. A prefactor that makes the change easy becomes the first task.
 
 - Each task is a narrow path through every layer it needs, verifiable on its own. Risky parts go first.
 - **Wide refactors**: expand (add the new form), migrate callers in batches, then contract (delete the old form) blocked by every batch.

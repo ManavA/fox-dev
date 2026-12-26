@@ -13,7 +13,7 @@ Answer from **primary sources**: official docs for the version in use, the libra
 2. **State the question** in one or two sentences, with what decision it feeds.
 3. **Delegate only when the question splits into independent tracks.** Give each agent a fresh context window, its question, the versions, where to look first and where to save notes.
 4. **Follow each claim to the source that owns it**: the doc page for that version, the function in the source tree, the RFC section. When docs and source disagree, the source wins; note the disagreement.
-5. **Write the notes** to one markdown file where the repo keeps such notes (match the existing convention; else `docs/research/<slug>.md`, and say where). Each claim carries its citation (URL with anchor or `path:line` at a tag or commit).
+5. **Start the notes file first** and update it after each source: one markdown file where the repo keeps such notes (match the existing convention; else `docs/research/<slug>.md`, and say where). Each claim carries its citation (URL with anchor or `path:line` at a tag or commit).
 6. **Implement from the documented pattern**, and cite the source in a code comment only where the choice would otherwise look arbitrary.
 
 Done when every claim in the notes has a primary-source citation and the original question has a direct answer at the top.
