@@ -69,6 +69,7 @@ A Codex plugin cannot carry agents. To add them, copy the two TOML files from a 
 
 ```sh
 mkdir -p ~/.codex/agents && cp plugin/codex-agents/*.toml ~/.codex/agents/
+cp plugin/NOTICE.md ~/.codex/fox-dev-NOTICE.md
 ```
 
 They are named `fox_dev_implementer` and `fox_dev_reviewer`. They take their permissions from the session, so the reviewer is read-only by instruction, not by sandbox.
@@ -78,8 +79,15 @@ They are named `fox_dev_implementer` and `fox_dev_reviewer`. They take their per
 dsh reads skills from `~/.dsh/skills/`. From a clone of this repository:
 
 ```sh
-mkdir -p ~/.dsh/skills && cp -R plugin/skills/* ~/.dsh/skills/
+mkdir -p ~/.dsh/skills
+for s in plugin/skills/*/; do
+  n=$(basename "$s")
+  if [ -e ~/.dsh/skills/"$n" ] || [ -L ~/.dsh/skills/"$n" ]; then echo "kept your $n"; else cp -R "plugin/skills/$n" ~/.dsh/skills/; fi
+done
+cp plugin/NOTICE.md ~/.dsh/fox-dev-NOTICE.md
 ```
+
+It never overwrites a skill you already have. A line `kept your build` means that name was taken and the fox-dev one was not installed. To update fox-dev later, remove its skill directories first.
 
 Skill names lose the `fox-dev:` prefix there: `fox-dev:build` becomes `build`. The two agents have no equivalent in dsh, so reviews and tasks run in the main session.
 

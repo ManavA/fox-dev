@@ -10,7 +10,8 @@ original fox-dev text, apart from one browser-safety paragraph in `ui` that foll
 agent-skills' browser-testing-with-devtools.
 
 This file and LICENSE ship at the repository root and inside both installable plugin
-directories (`plugin/` and `extras/`), so every installed copy carries the notices.
+directories (`plugin/` and `extras/`), so every plugin install carries the notices.
+The README's copy commands for Codex agents and dsh copy it too.
 `scripts/check.sh` fails if the three copies differ.
 
 | Upstream | Version / commit | Repository |
@@ -45,8 +46,8 @@ directories (`plugin/` and `extras/`), so every installed copy carries the notic
 
 ## License terms of the upstreams
 
-Each upstream's LICENSE was checked at the version or commit above (and at its current
-default branch): all four are the standard MIT License, with no other license files in
+Each upstream's LICENSE was checked on 2026-12-26 at the commit above, and humanlayer/skills
+at commit 4d69d20: all four are the standard MIT License, with no other license files in
 those repositories. MIT allows use, modification, redistribution, sublicensing and sale,
 including commercial redistribution of derived text, on one condition: the copyright notice
 and permission notice stay in all copies or substantial portions. This file meets that
@@ -60,6 +61,8 @@ fox-dev contains no fox-db code. Its "With fox-db" blocks only name fox-db comma
 to call when they are installed, so fox-dev's MIT license is unaffected by fox-db's.
 
 ## Second-hand credit
+
+Some rules also respond to problems reported in the public issues of the three packs; the wording is fox-dev's own.
 
 The PR Summary menu in `ship` (pseudocode, call trees, component and file trees, Mermaid,
 diff sketches) reaches fox-dev through mattpocock-skills' `pr`, which took it from
