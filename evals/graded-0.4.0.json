@@ -1,0 +1,640 @@
+{
+ "first": [
+  {
+   "id": "build-1",
+   "fam": "build",
+   "arm": "B",
+   "s": "s1",
+   "first": null,
+   "all": [],
+   "usage": 10784,
+   "hit": false
+  },
+  {
+   "id": "build-1",
+   "fam": "build",
+   "arm": "B",
+   "s": "s2",
+   "first": null,
+   "all": [],
+   "usage": 10784,
+   "hit": false
+  },
+  {
+   "id": "build-2",
+   "fam": "build",
+   "arm": "B",
+   "s": "s1",
+   "first": null,
+   "all": [],
+   "usage": 10724,
+   "hit": false
+  },
+  {
+   "id": "build-2",
+   "fam": "build",
+   "arm": "B",
+   "s": "s2",
+   "first": null,
+   "all": [],
+   "usage": 10820,
+   "hit": false
+  },
+  {
+   "id": "build-3",
+   "fam": "build",
+   "arm": "B",
+   "s": "s1",
+   "first": null,
+   "all": [],
+   "usage": 10952,
+   "hit": false
+  },
+  {
+   "id": "build-3",
+   "fam": "build",
+   "arm": "B",
+   "s": "s2",
+   "first": null,
+   "all": [],
+   "usage": 10952,
+   "hit": false
+  },
+  {
+   "id": "ctl-2",
+   "fam": "none",
+   "arm": "B",
+   "s": "s1",
+   "first": null,
+   "all": [],
+   "usage": 10785,
+   "hit": null
+  },
+  {
+   "id": "ctl-2",
+   "fam": "none",
+   "arm": "B",
+   "s": "s2",
+   "first": null,
+   "all": [],
+   "usage": 10785,
+   "hit": null
+  },
+  {
+   "id": "ctl-3",
+   "fam": "none",
+   "arm": "B",
+   "s": "s1",
+   "first": null,
+   "all": [],
+   "usage": 10774,
+   "hit": null
+  },
+  {
+   "id": "ctl-3",
+   "fam": "none",
+   "arm": "B",
+   "s": "s2",
+   "first": null,
+   "all": [],
+   "usage": 10776,
+   "hit": null
+  },
+  {
+   "id": "ctl-7",
+   "fam": "none",
+   "arm": "B",
+   "s": "s1",
+   "first": null,
+   "all": [],
+   "usage": 10778,
+   "hit": null
+  },
+  {
+   "id": "ctl-7",
+   "fam": "none",
+   "arm": "B",
+   "s": "s2",
+   "first": null,
+   "all": [],
+   "usage": 10777,
+   "hit": null
+  },
+  {
+   "id": "debug-2",
+   "fam": "debug",
+   "arm": "B",
+   "s": "s1",
+   "first": null,
+   "all": [],
+   "usage": 10723,
+   "hit": false
+  },
+  {
+   "id": "debug-2",
+   "fam": "debug",
+   "arm": "B",
+   "s": "s2",
+   "first": null,
+   "all": [],
+   "usage": 10819,
+   "hit": false
+  },
+  {
+   "id": "debug-5",
+   "fam": "debug",
+   "arm": "B",
+   "s": "s1",
+   "first": null,
+   "all": [],
+   "usage": 10845,
+   "hit": false
+  },
+  {
+   "id": "debug-5",
+   "fam": "debug",
+   "arm": "B",
+   "s": "s2",
+   "first": null,
+   "all": [],
+   "usage": 10843,
+   "hit": false
+  },
+  {
+   "id": "neg-1",
+   "fam": "not-ui-prose",
+   "arm": "B",
+   "s": "s1",
+   "first": null,
+   "all": [],
+   "usage": 10780,
+   "hit": true
+  },
+  {
+   "id": "neg-1",
+   "fam": "not-ui-prose",
+   "arm": "B",
+   "s": "s2",
+   "first": null,
+   "all": [],
+   "usage": 10781,
+   "hit": true
+  },
+  {
+   "id": "review-1",
+   "fam": "review",
+   "arm": "B",
+   "s": "s1",
+   "first": "fox-dev:review",
+   "all": [
+    "fox-dev:review"
+   ],
+   "usage": 10757,
+   "hit": true
+  },
+  {
+   "id": "review-1",
+   "fam": "review",
+   "arm": "B",
+   "s": "s2",
+   "first": "fox-dev:review",
+   "all": [
+    "fox-dev:review"
+   ],
+   "usage": 10758,
+   "hit": true
+  },
+  {
+   "id": "review-3",
+   "fam": "review",
+   "arm": "B",
+   "s": "s1",
+   "first": "fox-dev:review",
+   "all": [
+    "fox-dev:review"
+   ],
+   "usage": 11000,
+   "hit": true
+  },
+  {
+   "id": "review-3",
+   "fam": "review",
+   "arm": "B",
+   "s": "s2",
+   "first": "fox-dev:review",
+   "all": [
+    "fox-dev:review"
+   ],
+   "usage": 11001,
+   "hit": true
+  },
+  {
+   "id": "shape-1",
+   "fam": "shape",
+   "arm": "B",
+   "s": "s1",
+   "first": null,
+   "all": [],
+   "usage": 10762,
+   "hit": false
+  },
+  {
+   "id": "shape-1",
+   "fam": "shape",
+   "arm": "B",
+   "s": "s2",
+   "first": null,
+   "all": [],
+   "usage": 10764,
+   "hit": false
+  },
+  {
+   "id": "shape-2",
+   "fam": "shape",
+   "arm": "B",
+   "s": "s1",
+   "first": "fox-dev:shape",
+   "all": [
+    "fox-dev:shape"
+   ],
+   "usage": 10780,
+   "hit": true
+  },
+  {
+   "id": "shape-2",
+   "fam": "shape",
+   "arm": "B",
+   "s": "s2",
+   "first": "fox-dev:shape",
+   "all": [
+    "fox-dev:shape"
+   ],
+   "usage": 10780,
+   "hit": true
+  },
+  {
+   "id": "shape-3",
+   "fam": "shape",
+   "arm": "B",
+   "s": "s1",
+   "first": "fox-dev:shape",
+   "all": [
+    "fox-dev:shape"
+   ],
+   "usage": 10787,
+   "hit": true
+  },
+  {
+   "id": "shape-3",
+   "fam": "shape",
+   "arm": "B",
+   "s": "s2",
+   "first": "fox-dev:shape",
+   "all": [
+    "fox-dev:shape"
+   ],
+   "usage": 10786,
+   "hit": true
+  },
+  {
+   "id": "shape-4",
+   "fam": "shape",
+   "arm": "B",
+   "s": "s1",
+   "first": "fox-dev:shape",
+   "all": [
+    "fox-dev:shape"
+   ],
+   "usage": 10798,
+   "hit": true
+  },
+  {
+   "id": "shape-4",
+   "fam": "shape",
+   "arm": "B",
+   "s": "s2",
+   "first": "fox-dev:shape",
+   "all": [
+    "fox-dev:shape"
+   ],
+   "usage": 10799,
+   "hit": true
+  }
+ ],
+ "rewrite-1": [
+  {
+   "id": "build-1",
+   "fam": "build",
+   "arm": "B",
+   "s": "s1",
+   "first": "fox-dev:build",
+   "all": [
+    "fox-dev:build"
+   ],
+   "usage": 10841,
+   "hit": true
+  },
+  {
+   "id": "build-1",
+   "fam": "build",
+   "arm": "B",
+   "s": "s2",
+   "first": "fox-dev:build",
+   "all": [
+    "fox-dev:build"
+   ],
+   "usage": 10844,
+   "hit": true
+  },
+  {
+   "id": "build-1",
+   "fam": "build",
+   "arm": "B",
+   "s": "s3",
+   "first": "fox-dev:build",
+   "all": [
+    "fox-dev:build"
+   ],
+   "usage": 10842,
+   "hit": true
+  },
+  {
+   "id": "build-3",
+   "fam": "build",
+   "arm": "B",
+   "s": "s1",
+   "first": "fox-dev:build",
+   "all": [
+    "fox-dev:build"
+   ],
+   "usage": 11013,
+   "hit": true
+  },
+  {
+   "id": "build-3",
+   "fam": "build",
+   "arm": "B",
+   "s": "s2",
+   "first": "fox-dev:build",
+   "all": [
+    "fox-dev:build"
+   ],
+   "usage": 11013,
+   "hit": true
+  },
+  {
+   "id": "build-3",
+   "fam": "build",
+   "arm": "B",
+   "s": "s3",
+   "first": "fox-dev:build",
+   "all": [
+    "fox-dev:build"
+   ],
+   "usage": 11012,
+   "hit": true
+  },
+  {
+   "id": "ctl-2",
+   "fam": "none",
+   "arm": "B",
+   "s": "s1",
+   "first": null,
+   "all": [],
+   "usage": 10846,
+   "hit": null
+  },
+  {
+   "id": "ctl-3",
+   "fam": "none",
+   "arm": "B",
+   "s": "s1",
+   "first": null,
+   "all": [],
+   "usage": 10836,
+   "hit": null
+  },
+  {
+   "id": "ctl-7",
+   "fam": "none",
+   "arm": "B",
+   "s": "s1",
+   "first": null,
+   "all": [],
+   "usage": 10837,
+   "hit": null
+  },
+  {
+   "id": "neg-1",
+   "fam": "not-ui-prose",
+   "arm": "B",
+   "s": "s1",
+   "first": null,
+   "all": [],
+   "usage": 10841,
+   "hit": true
+  },
+  {
+   "id": "neg-1",
+   "fam": "not-ui-prose",
+   "arm": "B",
+   "s": "s2",
+   "first": null,
+   "all": [],
+   "usage": 10841,
+   "hit": true
+  },
+  {
+   "id": "neg-1",
+   "fam": "not-ui-prose",
+   "arm": "B",
+   "s": "s3",
+   "first": null,
+   "all": [],
+   "usage": 10841,
+   "hit": true
+  },
+  {
+   "id": "shape-1",
+   "fam": "shape",
+   "arm": "B",
+   "s": "s1",
+   "first": null,
+   "all": [],
+   "usage": 10823,
+   "hit": false
+  },
+  {
+   "id": "shape-1",
+   "fam": "shape",
+   "arm": "B",
+   "s": "s2",
+   "first": null,
+   "all": [],
+   "usage": 10823,
+   "hit": false
+  },
+  {
+   "id": "shape-1",
+   "fam": "shape",
+   "arm": "B",
+   "s": "s3",
+   "first": null,
+   "all": [],
+   "usage": 10824,
+   "hit": false
+  }
+ ],
+ "final": [
+  {
+   "id": "build-1",
+   "fam": "build",
+   "arm": "B",
+   "s": "s1",
+   "first": "fox-dev:build",
+   "all": [
+    "fox-dev:build"
+   ],
+   "usage": 10857,
+   "hit": true
+  },
+  {
+   "id": "build-3",
+   "fam": "build",
+   "arm": "B",
+   "s": "s1",
+   "first": "fox-dev:build",
+   "all": [
+    "fox-dev:build"
+   ],
+   "usage": 11036,
+   "hit": true
+  },
+  {
+   "id": "ctl-2",
+   "fam": "none",
+   "arm": "B",
+   "s": "s1",
+   "first": null,
+   "all": [],
+   "usage": 10869,
+   "hit": null
+  },
+  {
+   "id": "ctl-2",
+   "fam": "none",
+   "arm": "B",
+   "s": "s2",
+   "first": null,
+   "all": [],
+   "usage": 10872,
+   "hit": null
+  },
+  {
+   "id": "ctl-7",
+   "fam": "none",
+   "arm": "B",
+   "s": "s1",
+   "first": null,
+   "all": [],
+   "usage": 10863,
+   "hit": null
+  },
+  {
+   "id": "neg-1",
+   "fam": "not-ui-prose",
+   "arm": "B",
+   "s": "s1",
+   "first": "fox-dev:build",
+   "all": [
+    "fox-dev:build"
+   ],
+   "usage": 10855,
+   "hit": true
+  },
+  {
+   "id": "neg-1",
+   "fam": "not-ui-prose",
+   "arm": "B",
+   "s": "s2",
+   "first": "fox-dev:build",
+   "all": [
+    "fox-dev:build"
+   ],
+   "usage": 10854,
+   "hit": true
+  },
+  {
+   "id": "neg-1",
+   "fam": "not-ui-prose",
+   "arm": "B",
+   "s": "s3",
+   "first": "fox-dev:build",
+   "all": [
+    "fox-dev:build"
+   ],
+   "usage": 10855,
+   "hit": true
+  },
+  {
+   "id": "shape-1",
+   "fam": "shape",
+   "arm": "B",
+   "s": "s1",
+   "first": "fox-dev:shape",
+   "all": [
+    "fox-dev:shape"
+   ],
+   "usage": 10836,
+   "hit": true
+  },
+  {
+   "id": "shape-1",
+   "fam": "shape",
+   "arm": "B",
+   "s": "s2",
+   "first": "fox-dev:shape",
+   "all": [
+    "fox-dev:shape"
+   ],
+   "usage": 10838,
+   "hit": true
+  },
+  {
+   "id": "shape-1",
+   "fam": "shape",
+   "arm": "B",
+   "s": "s3",
+   "first": "fox-dev:shape",
+   "all": [
+    "fox-dev:shape"
+   ],
+   "usage": 10838,
+   "hit": true
+  },
+  {
+   "id": "shape-5",
+   "fam": "shape",
+   "arm": "B",
+   "s": "s1",
+   "first": "fox-dev:shape",
+   "all": [
+    "fox-dev:shape"
+   ],
+   "usage": 10844,
+   "hit": true
+  },
+  {
+   "id": "shape-5",
+   "fam": "shape",
+   "arm": "B",
+   "s": "s2",
+   "first": "fox-dev:shape",
+   "all": [
+    "fox-dev:shape"
+   ],
+   "usage": 10844,
+   "hit": true
+  }
+ ]
+}

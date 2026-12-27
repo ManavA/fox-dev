@@ -20,6 +20,10 @@ parser.add_argument("--turns", type=int, default=6)
 parser.add_argument("--runs", default="runs")
 parser.add_argument("--arms", choices=("AB", "A", "B"), default="AB")
 parser.add_argument("--par", type=int, default=3)
+parser.add_argument("--model", default="claude-sonnet-5-5")
+parser.add_argument("--only", help="comma-separated case ids")
+parser.add_argument("--stop-on-warning", action="store_true",
+                    help="halt when the provider warns that a usage limit is near")
 args = parser.parse_args()
 if not math.isfinite(args.cap) or min(args.samples, args.par, args.cap, args.turns) <= 0:
     parser.error("samples, parallelism, budget and turns must be positive")
@@ -28,11 +32,15 @@ workdir = args.workdir.resolve()
 runs = workdir / args.runs
 runs.mkdir(exist_ok=True)
 cases = json.loads(args.cases.read_text())
+if args.only:
+    only = set(args.only.split(","))
+    if missing := only - {case["id"] for case in cases}:
+        parser.error(f"unknown case ids: {', '.join(sorted(missing))}")
+    cases = [case for case in cases if case["id"] in only]
 cache = Path.home() / ".claude/plugins/cache/claude-plugins-official"
 root = Path(__file__).resolve().parents[1]
 plugins = {"A": [cache / "superpowers/7.0.0", cache / "mattpocock-skills/1.3.1"],
            "B": [root / "plugin", root / "extras"]}
-model = "claude-sonnet-5-5"
 env = {"HOME": str(workdir / "home"), "USER": "eval",
        "PATH": str(Path.home() / ".local/bin") + ":/usr/bin:/bin",
        "LANG": "C.UTF-8", "TERM": "dumb",
@@ -42,6 +50,11 @@ env = {"HOME": str(workdir / "home"), "USER": "eval",
 limit = re.compile(r"usage limit|rate.?limit|\b429\b|overloaded|quota|limit reached|too many requests|credit balance|authentication_error|oauth", re.I)
 cli = shutil.which("claude") or "claude"
 tools = "Skill,Read,Grep,Glob,Bash,Edit,Write"
+# Samples may run any shell command. In a process namespace of its own, a sample's `pkill` cannot reach
+# the user's processes, and nothing it started outlives it.
+if not shutil.which("bwrap"):
+    parser.error("bwrap (bubblewrap) is needed to isolate the samples' processes")
+isolate = ["bwrap", "--dev-bind", "/", "/", "--unshare-pid", "--proc", "/proc", "--die-with-parent", "--"]
 
 
 def result(stdout, stderr=""):
@@ -63,14 +76,15 @@ def result(stdout, stderr=""):
                 error += str(event.get("result", ""))[:800]
         elif event.get("type") == "rate_limit_event":
             info = event["rate_limit_info"]
-            if info.get("status") not in ("allowed", "allowed_warning"):
+            accepted = ("allowed",) if args.stop_on_warning else ("allowed", "allowed_warning")
+            if info.get("status") not in accepted:
                 error += f" rate limit: {info.get('status')}"
     return cost, complete, error
 
 
 def run(job, budget):
     case, arm, stem = job
-    command = [cli, "-p", "--model", model, "--setting-sources", "project",
+    command = [*isolate, cli, "-p", "--model", args.model, "--setting-sources", "project",
                "--strict-mcp-config", "--mcp-config", '{"mcpServers":{}}',
                *[arg for plugin in plugins[arm] for arg in ("--plugin-dir", str(plugin))],
                "--output-format", "stream-json", "--verbose", "--no-session-persistence",

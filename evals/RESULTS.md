@@ -97,6 +97,35 @@ The plan and ship descriptions were then changed: both now say "Use BEFORE explo
 
 With the unchanged families from the first pass (debug 8/8, design 8/8, research, write-for-agents and ui 4/4, handoff 0/4), the current descriptions score 64 of 72, 56 of 64 on the original twelve families. No skill fired on any control, `retro` never fired, and `ui` and `prose` fired only on their own cases. First-request prompt size: median about 9,100 tokens, up about 50 from 0.1.0 for the longer plan and ship descriptions.
 
+## 0.4.0 descriptions (2026-12-26)
+
+Setup: Claude Code 2.1.358, claude-sonnet-5-5 at the default effort, fox-dev and extras only, all tools including Edit and Write, 8 or 14 turns, 60 runs, about $2.80. Three rounds: the first 0.4.0 descriptions, then two rewrites of `build` and `shape`. Per-run grades: `graded-0.4.0.json`. The table counts runs where the expected skill loaded first.
+
+| request | first 0.4.0 text | rewrite 1 | final text |
+|---|---|---|---|
+| build-1 implement a TODO | 0/2 | 3/3 | 1/1 |
+| build-2 one-line fix | 0/2 | - | - |
+| build-3 bug with the class pasted (new) | 0/2 | 3/3 | 1/1 |
+| neg-1 add an argument | 0/2 | 0/3 | 3/3 |
+| shape-1 add a rate limiter | 0/2 | 0/3 | 3/3 |
+| shape-5 add login (new, not used for tuning) | - | - | 2/2 |
+| shape-2, 3, 4 interview, vague idea, spec | 6/6 | - | - |
+| review-1, review-3 branch, pasted diff (new) | 4/4 | - | - |
+| debug-2, debug-5 plain question, pasted slow function | 0/4 | - | - |
+| debug-1 flaky test | - | - | loaded, timed out |
+| ctl-2, 3, 7 rename, question, typo (must stay quiet) | 0/6 | 0/3 | 0/3 |
+
+What the replies show:
+
+- **build.** Without the skill, none of the 8 runs on build-1, build-2, build-3 and neg-1 wrote a test. In all 11 runs where it loaded, the agent wrote the test and saw it fail before the fix.
+- **shape.** When it loaded (11 runs), it read the code, asked one round of questions and edited nothing. When it did not load (5 runs of shape-1), the agent chose the limits and the storage itself and built the feature.
+- **debug.** debug-2 and debug-5 got correct direct answers without the skill, so its description stays as it is.
+- **Branches.** In rewrite 1 every `build` run made a branch for a single fix, because it read the rule for plans too widely. The final text says "not a single fix"; build-1 then stayed on the current branch.
+
+Limits: one model, one tiny repository, 1 to 3 runs per case and text. shape-1 and neg-1 guided the wording, so shape-5 is the only held-out request. The build and shape bodies were edited between the rounds too, and later cuts to `tests.md` and `techniques.md` were not run. The plan, design, ship, verify, research and write-for-agents descriptions have not been run in their 0.4.0 form.
+
+The debug-1 run looped the test for minutes and ran `pkill -f pytest`, which reached every process of the user. `run_firing.py` now gives each sample its own process namespace.
+
 ## References
 1. superpowers, by Jesse Vincent. https://github.com/obra/superpowers
 2. mattpocock-skills, by Matt Pocock. https://github.com/mattpocock/skills

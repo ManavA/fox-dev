@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
 """Create a firing-eval workdir. usage: make_workdir.py <workdir>
-Makes <workdir>/home (a scratch HOME holding only a copy of the Claude Code OAuth credentials file,
+Makes <workdir>/home (a scratch HOME holding only the Claude Code access token,
 so no user settings, plugins, CLAUDE.md or memory leak in), <workdir>/repo (a tiny Python items
 service as a git repo, with a feature/pagination branch) and <workdir>/runs."""
-import os, shutil, subprocess, sys, textwrap
+import json, os, shutil, subprocess, sys, textwrap
 
 W = os.path.abspath(sys.argv[1])
 home, repo = f"{W}/home", f"{W}/repo"
 os.makedirs(f"{home}/.claude", exist_ok=True); os.makedirs(f"{W}/runs", exist_ok=True)
 cred = os.path.expanduser("~/.claude/.credentials.json")
 if os.path.exists(cred):
-    shutil.copy(cred, f"{home}/.claude/.credentials.json"); os.chmod(f"{home}/.claude/.credentials.json", 0o600)
+    # No refresh token, which a run could rotate and so log the user out, and no MCP server logins.
+    login = json.load(open(cred)).get("claudeAiOauth", {})
+    data = {"claudeAiOauth": {k: v for k, v in login.items() if not k.startswith("refreshToken")}}
+    with open(os.open(f"{home}/.claude/.credentials.json", os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w") as f:
+        json.dump(data, f)
 else:
     print("no credentials file found; log in under the scratch HOME before running", file=sys.stderr)
 if os.path.exists(repo): shutil.rmtree(repo)
