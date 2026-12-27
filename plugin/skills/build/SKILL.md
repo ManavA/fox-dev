@@ -1,6 +1,6 @@
 ---
 name: build
-description: Builds a feature, bug fix or behavior change test-first. Use when code should change.
+description: Builds a feature, bug fix or behavior change test-first. Use when asked to fix a bug, implement a TODO, or add an option or argument, even when the change is small, the code is pasted in and tests are not mentioned.
 ---
 
 # Build
@@ -10,12 +10,12 @@ Implement in vertical slices, each proven by a test you watched fail and then pa
 ## 1. Set up
 
 - **Find the repo's own commands and test policy**: build, single test, full suite, lint, typecheck, and which of them CI runs. Read CLAUDE.md/AGENTS.md, package scripts, Makefile and CI config.
-- Starting a plan on `main` or `master`: create a branch before the first edit, without asking, and name it in your report. Stay on main when the user or the project's rules say so.
+- Starting a plan (not a single fix) on `main` or `master`: create a branch before the first edit, without asking, and name it in your report. Stay on main when the user or the project's rules say so.
 - Working from a plan: keep a ledger beside it, one line per task done and one `Ruling: <decision> - <why>` per conflict you decided.
 
 ## 2. Each slice
 
-1. Write one test at the agreed seam. Run it and check it fails on its assertion, not on an import error or zero tests run.
+1. Write one test at the agreed seam. Run it and check it fails on its assertion, not on an import error or zero tests run. Cases that differ only in input and expected value share one table-driven test.
 2. Write the least code that passes. Run that test again.
 3. Commit when the repo's rules allow. Refactor only once green.
 
@@ -39,6 +39,6 @@ After the last slice and its ledger line:
 
 Without fox-db 0.4.0, search the repo for consumers and run the test files that cover the changed code once.
 
-Done when every acceptance criterion holds with a test seen failing then passing (where behaviour does not change, the existing tests still passing), and the work is committed if the repo's rules allow. For a plan-driven change, or one past about 100 changed lines, call the Skill tool with `fox-dev:review`, then `fox-dev:ship`; anything smaller goes straight to `fox-dev:ship`.
+Done when every acceptance criterion holds with a test seen failing then passing (where behaviour does not change, the existing tests still passing), the docs that name a changed flag, option, default or public API are updated, and the work is committed if the repo's rules allow. For a plan-driven change, or one past about 100 changed lines, call the Skill tool with `fox-dev:review`, then `fox-dev:ship`; anything smaller goes straight to `fox-dev:ship`.
 
 Derived from: mattpocock-skills tdd, implement; superpowers test-driven-development, executing-plans; agent-skills test-driven-development, incremental-implementation (MIT, see NOTICE.md).

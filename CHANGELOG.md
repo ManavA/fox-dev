@@ -19,7 +19,13 @@ Tests run once for a given state of the code, and every later step reads that re
 - README: how to install the agents in Codex and the skills in dsh.
 - Upstream sync: mattpocock-skills main at 688f28b, superpowers 7.1.0 and agent-skills 0.6.21. NOTICE.md pins the new versions.
 - fox-dev-extras 0.4.0 ships the updated NOTICE.md and drops the two tables.
-- The firing evals have not been run on the new descriptions.
+- `build` and `shape` name the requests they are for. With the first 0.4.0 wording, small fixes were made without a test and "add a rate limiter" was built without a question. Now `build` loads for small and pasted-in fixes and tests first, and `shape` asks first. See `evals/RESULTS.md`; the other new descriptions have not been run.
+- `build` keeps a single fix on the current branch, puts cases that differ only in input into one table-driven test, and updates the docs that name a changed flag, option or default.
+- `review` checklists: a new session ID at login, upload type taken from the content, IPv6 clients counted by prefix, idempotency keys unique per account, and background jobs saved before the reply.
+- `swarm` logs each worker's agent id, waits for a silent worker before it starts another in the same tree, and leaves the model unset so your subagent default applies. `verify` checks that the running app is the new build.
+- README: Codex CLI 0.176.0 and later hides skill descriptions from the model. The Codex section says how to name a skill or show the descriptions again.
+- A wrong mock example in `tests.md` is fixed, and examples and advice that current models know are cut.
+- Firing evals: `--model`, `--only` and `--stop-on-warning`. Each sample runs in its own process namespace (needs `bwrap`), and the scratch HOME holds only the access token.
 
 ## 0.3.3
 

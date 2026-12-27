@@ -30,7 +30,7 @@ Other grader types: `regex` (a pattern the reply must contain) and `llm` (a PASS
 
 ## Running
 
-Run in a scratch HOME with only the plugins under test installed. Pin `--model` and the effort level, run the cases on each model and effort in use, record the CLI version, run each case several times, and compare pass rates rather than single runs. Compare against the stack being replaced on the same prompts.
+Run in a scratch HOME with only the plugins under test installed. Pin `--model` and the effort level, run the cases on each model and effort in use, record the CLI version, and run each case at least three times per arm. Include a case the old text already gets right, and grade the reply: a skill that fires without improving it only costs tokens. A result holds for that model and CLI version; when a later one no longer shows it, try cutting the text.
 
 ## Collisions
 

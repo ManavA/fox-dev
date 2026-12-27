@@ -20,6 +20,7 @@ A **context pointer** is a line in context that names out-of-context material an
 - Name the triggers: the phrases users actually type and the situations, **one trigger per distinct branch**. Synonyms for one branch are one branch.
 - Say what the skill does and when it applies, in the third person. Leave out the steps: a description that summarises the workflow gets followed instead of the body.
 - State the trigger plainly. Pressure to fire early ("before anything else", "even when it looks simple") makes current models overtrigger.
+- Codex CLI (0.176.0 and later) shows the model only names by default, so give the skill a name that says the task.
 - Keep it under about 300 characters. Make a skill **user-invoked** (`disable-model-invocation: true`) when only a human ever starts it; it then costs no context load.
 
 ## Body structure

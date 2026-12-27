@@ -6,25 +6,9 @@ From the line that produced the symptom, walk up one frame at a time with the ac
 
 When you cannot walk the chain by reading, add a stack capture at the failure point (`new Error().stack`, `traceback.print_stack()`, `std::backtrace`) that also logs the suspect values, run the loop, and read upward. To find which test pollutes shared state, bisect the test list: run halves until one test reproduces it.
 
-## Defense in depth
-
-After fixing the root cause of bad data, one well-placed check is often enough. Where the cost of the bug justifies more, validate at the entry point, at the operation that relies on the precondition, and with an environment guard (for example, refuse destructive file operations outside a temp dir during tests).
-
 ## Condition-based waiting
 
-Flaky tests often guess at timing with sleeps. Wait for the condition you care about instead:
-
-```typescript
-// Guessing
-await new Promise(r => setTimeout(r, 50));
-expect(getResult()).toBeDefined();
-
-// Waiting for the condition, with a timeout and a clear failure message
-await waitFor(() => getResult() !== undefined, { timeoutMs: 5000, what: "result ready" });
-expect(getResult()).toBeDefined();
-```
-
-Poll at a short interval, fail with a message naming the condition, and keep a hard timeout. Keep a fixed delay only when timing itself is under test (debounce, throttle), and comment why.
+In a flaky test, replace the sleep with a poll for the condition you care about: poll at a short interval, fail with a message naming the condition, and keep a hard timeout. Keep a fixed delay only when timing itself is under test (debounce, throttle), and comment why.
 
 ## Performance work
 

@@ -29,7 +29,7 @@ The README's copy commands for Codex agents and dsh copy it too.
 | plan | to-tickets, wayfinder | writing-plans | planning-and-task-breakdown, deprecation-and-migration |
 | build (+ tests.md, mocking.md) | tdd (+ tests.md, mocking.md), implement | test-driven-development, executing-plans | test-driven-development, incremental-implementation |
 | swarm (+ brief.md) | implement-spec | subagent-driven-development, dispatching-parallel-agents, using-git-worktrees | references/orchestration-patterns |
-| debug (+ techniques.md) | diagnosing-bugs | systematic-debugging (+ root-cause-tracing, defense-in-depth, condition-based-waiting) | debugging-and-error-recovery, performance-optimization, ci-cd-and-automation |
+| debug (+ techniques.md) | diagnosing-bugs | systematic-debugging (+ root-cause-tracing, condition-based-waiting) | debugging-and-error-recovery, performance-optimization, ci-cd-and-automation |
 | review (+ checklists) | code-review | requesting-code-review, receiving-code-review | code-review-and-quality, code-simplification, doubt-driven-development, security-and-hardening, references/security-checklist, performance-checklist, accessibility-checklist |
 | verify | | verification-before-completion | references/definition-of-done, constraint-driven-development |
 | ship | pr | finishing-a-development-branch, verification-before-completion | git-workflow-and-versioning, shipping-and-launch |

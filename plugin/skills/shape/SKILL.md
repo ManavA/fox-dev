@@ -1,6 +1,6 @@
 ---
 name: shape
-description: Turns a feature or behavior request into an agreed spec. Use when decisions are still open.
+description: Turns a feature or behavior request into an agreed spec. Use before reading the code when asked to add or design a feature and the request leaves choices open, such as limits, storage or who may use it.
 ---
 
 # Shape
@@ -19,7 +19,7 @@ Reach a shared understanding with the user, then write a one-page spec. `plan` s
 
 Facts are your job; decisions are the user's. Read the code, docs, ADRs, git history and prior specs before asking anything.
 
-With fox-db: `fox map` (0.4.0) shows the modules of a repository you do not know, `fox_memory op=recall q=<topic>` an earlier decision, and `fox_find q=<topic> kind=doc` a spec spread across directories. Without it, read the README, the directory tree and `git log`.
+With fox-db: `fox map` (0.4.0) shows the modules of a repository you do not know, `fox_memory op=recall q=<topic>` an earlier decision, and `fox_find q=<topic> kind=doc` a spec spread across directories.
 
 ## 2. Grill in rounds
 

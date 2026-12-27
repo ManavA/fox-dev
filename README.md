@@ -46,6 +46,15 @@ codex plugin add fox-dev@fox-dev
 
 Codex asks you to review fox-db's hooks with `/hooks` before they run.
 
+Since version 0.176.0, Codex CLI [shows the model only the names of skills](https://developers.openai.com/codex/skills), so it rarely picks one from a plain request. Either name the skill, for example `$build fix the off-by-one in paginate`, or show the descriptions again in `~/.codex/config.toml`:
+
+```toml
+[features]
+omit_skill_descriptions = false
+```
+
+Then restart Codex. If it still answers directly, add a line to your `AGENTS.md` that tells it to open the skill whose description matches before it starts.
+
 ### Start in a project
 
 From the project root, put `fox` on the shell's PATH and index the project before starting a fresh session:
@@ -93,7 +102,9 @@ Skill names lose the `fox-dev:` prefix there: `fox-dev:build` becomes `build`. T
 
 ## What we measured
 
-These runs predate 0.4.0, which changed the skill descriptions and bodies. They have not been repeated.
+For 0.4.0 we checked the cases its new descriptions put at risk (Claude Code 2.1.358, Sonnet 5.5, 60 short runs). `build` now loads for small fixes and wrote a failing test first in all 11 runs where it loaded; with the earlier wording it loaded in none of 8, and none wrote a test. `shape` loaded in all 5 runs of two open feature requests and asked before building. The samples are small. See [the results](evals/RESULTS.md#040-descriptions-2026-12-26).
+
+The runs below predate 0.4.0 and have not been repeated.
 
 In the historical Claude Code firing eval, fox-dev picked the expected skill on 36 to 40 of 48 runs across three runs of the suite, compared with 31 of 48 for superpowers plus mattpocock-skills. A later 0.1.1 run and targeted rerun scored 64 of 72 with zero false fires across 16 control runs. The first request was about 9,050 tokens in the fourteen-skill run and about 10,930 for the comparison stack in the original run, using slightly different fixtures. See [firing eval results](evals/RESULTS.md).
 

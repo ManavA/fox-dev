@@ -23,7 +23,7 @@ Write each brief from [brief.md](brief.md). A brief is **pointers plus a code pa
 
 Use `fox-dev:implementer` for one task and `fox-dev:reviewer` for a read-only review (`fox_dev_implementer` and `fox_dev_reviewer` in Codex, when installed; otherwise give the brief to a plain worker).
 
-Start every worker with a fresh context window, never a fork of this session. Use a new implementer for each task. Dispatch up to 3 frontier tasks in one message (more only if their tests are light). Log each in the ledger (`T<N>: dispatched, <worktree>, base <sha>`). On resume, check that worktree for commits and a live worker before dispatching again. Both agents run on the session's model at medium effort; override that for a task that is purely mechanical or needs hard judgement.
+Start every worker with a fresh context window, never a fork of this session. Use a new implementer for each task. Dispatch up to 3 frontier tasks in one message (more only if their tests are light). Log each in the ledger (`T<N>: dispatched, <worktree>, base <sha>, agent <id>`). On resume, check that worktree for commits, message the agent, and dispatch again only after several minutes without a reply or a file change. Leave the model unset, so the user's subagent default applies, unless a task is purely mechanical or needs hard judgement.
 
 ## 3. Handle each report
 
