@@ -5,6 +5,8 @@ description: Reviews a diff, branch or PR against its spec and repo standards. H
 
 # Review
 
+On hosts that load skills without a plugin prefix (such as dsh), drop the `fox-dev:` prefix when loading another skill; if the fox MCP tools are not mounted, use `fox find`, `fox code <symbol> --rel callers|impact` and `fox mem read` instead.
+
 This skill checks Spec, Standards and Blast radius. The bug hunt belongs to the built-in `/code-review`, and vulnerabilities in a sensitive diff to `/security-review`.
 
 ## Reviewing a change
@@ -17,7 +19,7 @@ This skill checks Spec, Standards and Blast radius. The bug hunt belongs to the 
    - Tests: the result that already exists for this tree, from `fox ready` or CI. None: say so in the report. Do not repeat a passing run on an unchanged tree.
 3. **Review**, in proportion to the size:
    - under about 100 changed lines, yourself;
-   - above that, one `fox-dev:reviewer` agent (`fox_dev_reviewer` in Codex; without either, a fresh worker or yourself) for both parts below, or two in one message, one per part, when there is a spec or more than about 1,000 lines.
+   - above that, one `fox-dev:reviewer` agent (`fox_dev_reviewer` in Codex; in dsh or another host without these agents, dispatch a generic `subagent` with the same brief; without a subagent tool, do it yourself) for both parts below, or two in one message, one per part, when there is a spec or more than about 1,000 lines.
 
    The parts:
    - **Spec**: missing or partial requirements, scope creep, requirements implemented wrongly, quoting the spec line.

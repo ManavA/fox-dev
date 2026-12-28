@@ -7,13 +7,17 @@ disable-model-invocation: true
 
 # Retro
 
+On hosts that load skills without a plugin prefix (such as dsh), drop the `fox-dev:` prefix when loading another skill; if the fox MCP tools are not mounted, use `fox find`, `fox code <symbol> --rel callers|impact` and `fox mem read` instead.
+
 Improve the **environment** the next agent works in, using what actually happened in a session. The output is a ranked list of proposed changes; make none of them until the user picks.
 
 ## 1. Read the primary sources
 
-Default to the current session. If the user names another, read its transcript or logs on this machine, its subagents' sessions, plus the diff, commits and review findings it produced. Note each moment the agent was slow, wrong or stuck, with the evidence.
+Default to the current session. If the user names another, read its transcript or logs on this machine, its subagents' sessions, plus the diff, commits and review findings it produced. If the user gives a transcript path, read that file directly; if the named session cannot be found, ask for its path instead of searching other projects or harness storage. Note each moment the agent was slow, wrong or stuck, with the evidence.
 
 ## 2. Find candidates
+
+Keep evidence gathering cheap and local: use the supplied transcript, diff, commits and test output, plus at most a few reads or greps inside this repository. Do not search other checkouts, mounted volumes, installed binaries or harness session storage, and do not run unrelated test suites or benchmarks to test a candidate; mark a candidate unverified if a cheap query does not settle it.
 
 Look in these places, and only where the evidence points:
 

@@ -5,6 +5,8 @@ description: Builds a feature, bug fix or behavior change test-first. Use when a
 
 # Build
 
+On hosts that load skills without a plugin prefix (such as dsh), drop the `fox-dev:` prefix when loading another skill; if the fox MCP tools are not mounted, use `fox find`, `fox code <symbol> --rel callers|impact` and `fox mem read` instead.
+
 Implement in vertical slices, each proven by a test you watched fail and then pass.
 
 ## 1. Set up
@@ -34,7 +36,7 @@ Work task after task without asking "should I continue?". Stop and ask only for:
 After the last slice and its ledger line:
 
 1. Run lint and typecheck once, and fix what they report.
-2. Run `fox tests diff --run` once, in the background when the build is slow. It runs only the tests that reach the branch's work, committed or not, under a CPU and memory cap, and stores the result for this exact tree, so later steps read it. A commit keeps the result; an edit voids it. Exit 0 means they passed; a timeout or "nothing ran" is not a pass.
+2. Run `fox tests diff --run` once, in the background when the build is slow. It runs only the tests that reach the branch's work, committed or not, under a CPU and memory cap, and stores the result for this exact tree, so later steps read it. A commit keeps the result; an edit voids it. Exit 0 means they passed; a timeout or "nothing ran" is not a pass. If it reports "nothing ran" or cannot run the project's test command (for example a missing runner), run the test files that cover the changed code directly once and report the command.
 3. The full suite belongs to CI. Without CI, run `fox tests --all --run` instead of step 2. The repo's test policy overrides both; report any suite you deferred and where it will run.
 
 Without fox-db 0.4.0, search the repo for consumers and run the test files that cover the changed code once.

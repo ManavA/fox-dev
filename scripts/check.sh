@@ -14,14 +14,23 @@ done
 python3 -I scripts/check_md.py || fail=1
 # The Codex agents carry the same instructions as the Claude Code agents.
 python3 -I - <<'PY' || fail=1
-import sys, tomllib
+import re, sys
+try:
+    import tomllib
+except ModuleNotFoundError:
+    tomllib = None
 bad = 0
 for name in ("implementer", "reviewer"):
     body = open(f"plugin/agents/{name}.md", encoding="utf-8").read().split("---\n", 2)[2].lstrip()
-    with open(f"plugin/codex-agents/{name}.toml", "rb") as f:
-        if tomllib.load(f)["developer_instructions"] != body:
-            print(f"plugin/codex-agents/{name}.toml differs from plugin/agents/{name}.md")
-            bad = 1
+    raw = open(f"plugin/codex-agents/{name}.toml", encoding="utf-8").read()
+    if tomllib is not None:
+        actual = tomllib.loads(raw)["developer_instructions"]
+    else:
+        m = re.search(r"^developer_instructions = '''\n(.*?)\n'''", raw, re.S | re.M)
+        actual = (m.group(1) + "\n") if m else None
+    if actual != body:
+        print(f"plugin/codex-agents/{name}.toml differs from plugin/agents/{name}.md")
+        bad = 1
 sys.exit(bad)
 PY
 v1=$(python3 -I -c 'import json;print(json.load(open("plugin/.claude-plugin/plugin.json"))["version"])')

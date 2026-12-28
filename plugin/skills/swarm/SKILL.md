@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # Swarm
 
+On hosts that load skills without a plugin prefix (such as dsh), drop the `fox-dev:` prefix when loading another skill; if the fox MCP tools are not mounted, use `fox find`, `fox code <symbol> --rel callers|impact` and `fox mem read` instead.
+
 Parallel execution with lean workers. The main session is the **orchestrator**: it dispatches, judges and merges.
 
 ## 0. Is it worth fanning out?
@@ -21,7 +23,7 @@ Fan out only when **2 or more tasks are independent**: no blocking edge between 
 
 Write each brief from [brief.md](brief.md). A brief is **pointers plus a code packet**; the worker reads the rest itself.
 
-Use `fox-dev:implementer` for one task and `fox-dev:reviewer` for a read-only review (`fox_dev_implementer` and `fox_dev_reviewer` in Codex, when installed; otherwise give the brief to a plain worker).
+Use `fox-dev:implementer` for one task and `fox-dev:reviewer` for a read-only review (`fox_dev_implementer` and `fox_dev_reviewer` in Codex; in dsh or another host without these named agents, dispatch a generic `subagent` with the same brief).
 
 Start every worker with a fresh context window, never a fork of this session. Use a new implementer for each task. Dispatch up to 3 frontier tasks in one message (more only if their tests are light). Log each in the ledger (`T<N>: dispatched, <worktree>, base <sha>, agent <id>`). On resume, check that worktree for commits, message the agent, and dispatch again only after several minutes without a reply or a file change. Leave the model unset, so the user's subagent default applies, unless a task is purely mechanical or needs hard judgement.
 

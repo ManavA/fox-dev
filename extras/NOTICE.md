@@ -16,7 +16,7 @@ The README's copy commands for Codex agents and dsh copy it too.
 
 | Upstream | Version / commit | Repository |
 |---|---|---|
-| mattpocock-skills | 1.3.2, commit 688f28b | https://github.com/mattpocock/skills |
+| mattpocock-skills | 1.3.2, commit a4351dd | https://github.com/mattpocock/skills |
 | superpowers | 7.1.0, commit 522986d | https://github.com/obra/superpowers |
 | agent-skills | 0.6.21, commit 702dac3 | https://github.com/addyosmani/agent-skills |
 

@@ -5,6 +5,8 @@ description: Designs module interfaces and seams. Use for testability, ADRs and 
 
 # Design
 
+On hosts that load skills without a plugin prefix (such as dsh), drop the `fox-dev:` prefix when loading another skill; if the fox MCP tools are not mounted, use `fox find`, `fox code <symbol> --rel callers|impact` and `fox mem read` instead.
+
 Design **deep modules**: a lot of behaviour behind a small interface, placed at a clean seam, testable through that interface. This skill is a reference to consult, not a session to run. Use its terms exactly.
 
 ## Vocabulary

@@ -5,6 +5,8 @@ description: Turns a feature or behavior request into an agreed spec. Use before
 
 # Shape
 
+On hosts that load skills without a plugin prefix (such as dsh), drop the `fox-dev:` prefix when loading another skill; if the fox MCP tools are not mounted, use `fox find`, `fox code <symbol> --rel callers|impact` and `fox mem read` instead.
+
 Reach a shared understanding with the user, then write a one-page spec. `plan` slices it and `review` checks the diff against it.
 
 ## 0. Anything to shape?
@@ -17,7 +19,7 @@ Reach a shared understanding with the user, then write a one-page spec. `plan` s
 
 ## 1. Look facts up yourself
 
-Facts are your job; decisions are the user's. Read the code, docs, ADRs, git history and prior specs before asking anything.
+Facts are your job; decisions are the user's. Read the code, docs, ADRs, git history and prior specs before asking anything. Scope that reading to the decisions the spec needs: entry points, relevant ADRs and a few representative files, then stop. Do not audit the whole repository; list what you did not inspect as assumptions. If the request leaves product or scope choices open, ask the first round of decisions before reading implementation internals; read deeper code only when a fact changes a decision.
 
 With fox-db: `fox map` (0.4.0) shows the modules of a repository you do not know, `fox_memory op=recall q=<topic>` an earlier decision, and `fox_find q=<topic> kind=doc` a spec spread across directories.
 

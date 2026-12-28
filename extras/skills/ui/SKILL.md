@@ -5,6 +5,8 @@ description: Designs and checks frontend layouts, visual details and accessibili
 
 # UI
 
+On hosts that load skills without a plugin prefix (such as dsh), drop the `fox-dev:` prefix when loading another skill; if the fox MCP tools are not mounted, use `fox find`, `fox code <symbol> --rel callers|impact` and `fox mem read` instead.
+
 The bar: an interface with a deliberate look, readable at every width, usable by keyboard and screen reader, and **seen rendered**, not only compiled.
 
 ## 1. Read what exists

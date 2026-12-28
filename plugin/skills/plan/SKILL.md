@@ -5,6 +5,8 @@ description: Breaks an agreed spec into test-first tasks. Use for multi-step wor
 
 # Plan
 
+On hosts that load skills without a plugin prefix (such as dsh), drop the `fox-dev:` prefix when loading another skill; if the fox MCP tools are not mounted, use `fox find`, `fox code <symbol> --rel callers|impact` and `fox mem read` instead.
+
 Turn an agreed spec into a task graph of thin vertical slices, each with its own test and its blockers. No spec yet? Call the Skill tool with `fox-dev:shape` first.
 
 ## 1. Read, then slice

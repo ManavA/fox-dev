@@ -7,9 +7,11 @@ disable-model-invocation: true
 
 # Handoff
 
+On hosts that load skills without a plugin prefix (such as dsh), drop the `fox-dev:` prefix when loading another skill; if the fox MCP tools are not mounted, use `fox find`, `fox code <symbol> --rel callers|impact` and `fox mem read` instead.
+
 Write a document that lets a fresh agent, with none of this session's context, continue the work.
 
-Use this session and linked artifacts first. If an unresolved decision needs earlier context, try `fox_memory op=recall q=<goal or next focus>`. Check relevant hits against the current branch.
+Use this session and linked artifacts first. Read only a few files to confirm the current state; do not audit the repository, read unrelated docs or run tests. If an unresolved decision needs earlier context, try `fox_memory op=recall q=<goal or next focus>`. Check relevant hits against the current branch.
 
 For a file handoff, save it outside the repo: `$TMPDIR` (else `/tmp`; `%TEMP%` on Windows), named `handoff-<slug>-<date>.md`, and print its path.
 
@@ -32,6 +34,6 @@ Done when a reader could run step 1 of Next steps without asking anything.
 
 ## With the fox CLI
 
-- `fox handoff create --goal ... --state ... --next ... --question ...`, then `fox handoff render h:<N> --for claude|codex`, to share the redacted handoff. Include the full handoff in the packet and give the user its handle. Use the Markdown file if the CLI or packet creation is unavailable.
+- `fox handoff create --goal ... --state ... --next ... --question ...`, then `fox handoff render h:<N> --for claude|codex|dsh`, to share the redacted handoff. Include the full handoff in the packet and give the user its handle. Use the Markdown file if the CLI or packet creation is unavailable.
 
 Derived from: mattpocock-skills handoff; agent-skills context-engineering; superpowers executing-plans (ledger) (MIT, see NOTICE.md).
