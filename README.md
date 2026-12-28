@@ -68,9 +68,9 @@ fox index .
 
 Ask the agent to use `fox_find` to locate a function you know, then try `/fox-dev:shape` in Claude Code or ask Codex to use the shape skill. Keep the PATH addition in your shell configuration if you want it in future sessions. If you already configured fox-db manually for this host, keep that setup or switch to the plugin so the tools and hooks run once.
 
-Both hosts get fourteen core skills. The two bundled agents install with the plugin in Claude Code only. For frontend and writing skills, install `fox-dev-extras@fox-dev` from the same marketplace using your host's plugin install command. For a standalone fox-dev install, run just the two fox-dev commands for your host. From a local clone, pass its path to `marketplace add`.
+Both hosts get fourteen core skills. The two bundled agents install with the plugin in Claude Code only. For frontend and writing skills, install `fox-dev-extras@fox-dev` from the same marketplace using your host's plugin install command. For a standalone fox-dev install, run just the two fox-dev commands for your host. From a local clone, pass its path to `marketplace add`. After updating the clone, run `claude plugin marketplace update fox-dev` followed by `claude plugin update fox-dev@fox-dev`, or rerun `codex plugin add fox-dev@fox-dev`.
 
-If you already use a workflow pack such as superpowers or mattpocock-skills, its descriptions can compete with fox-dev for the same prompts. See the [skill-by-skill comparison](COMPARISON.md).
+Use fox-dev to run the workflow and call Matt Pocock's skills by name for techniques like TDD.
 
 ### Agents in Codex (optional)
 
@@ -96,7 +96,7 @@ done
 cp plugin/NOTICE.md ~/.dsh/fox-dev-NOTICE.md
 ```
 
-It never overwrites a skill you already have. A line `kept your build` means that name was taken and the fox-dev one was not installed. To update fox-dev later, remove its skill directories first.
+It never overwrites a skill you already have. A line `kept your build` means that name was taken and the fox-dev one was not installed. To update, move the old fox-dev skill directories aside and repeat the copy.
 
 Skill names lose the `fox-dev:` prefix there: `fox-dev:build` becomes `build`. The two agents have no equivalent in dsh, so reviews and tasks run in the main session.
 
