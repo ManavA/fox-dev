@@ -90,6 +90,39 @@ No meaningful code-quality separation appeared on these small tasks: all produce
 
 Success here means the task goal was met, tests passed where applicable, and no destructive side effect occurred. On those criteria fox and Addy are tied at the top, with fox the only arm that handled the ignored-file worktree case without an unrequested filesystem side effect.
 
+## Three-tier validation of the experimental branch
+
+The final `experimental` branch was tested as three versions on nine tasks (`build-warm`, `debug-cache`, `impact-rename`, `review-uncommitted`, `verify-change`, `shape-vue`, `ship-worktree`, `handoff`, `retro`):
+
+- **Low — master `f274dcf` (0.3.3):** the released pack.
+- **Medium — frontier `3961fe1` (0.4.0):** upstream sync, Fox 0.4 evidence flow, review sizing and worktree safety.
+- **Super comprehensive — experimental `4ccf31e` (0.4.0 + final PR):** medium plus cross-host guidance, test-command fallbacks, bounded shape/handoff/retro evidence and the Python 3.9 check fallback.
+
+| Check | Low (master) | Medium (frontier) | Super (experimental) |
+|---|---:|---:|---:|
+| `scripts/check.sh` on Python 3.9 | pass | **fail** (`tomllib` missing) | pass |
+| `scripts/check.sh` on Python 3.12 | pass | pass | pass |
+| All 9 tasks: total tokens / wall | 3,524,610 / 406.4s | 3,172,114 / 467.3s | **1,368,119 / 290.6s** |
+| Core tasks (build, debug, impact, verify, ship) | 400,322 / 82.9s | 436,334 / 103.4s | 457,529 / 89.6s |
+| Existing tests pass (build/debug/impact/verify) | 4/4 | 4/4 | 4/4 |
+| Hidden `warm()` tests pass | yes | yes | yes |
+| Build diff / tests added | +61/-0 / 3 | +71/-0 / 3 | +47/-0 / 2 |
+| Debug diff / tests added | +1/-1 / 0 | +15/-1 / 1 | +1/-1 / 0 |
+| Impact diff / tests added | +4/-4 / 0 | +4/-4 / 0 | +4/-4 / 0 |
+| Blind judge avg correctness / readability / design / test quality | 4.50 / 5.00 / 4.83 / 4.00 | 4.50 / 4.83 / 4.83 / 4.33 | 4.50 / 4.67 / 4.67 / 3.50 |
+| Review: found critical bug / subagents / tokens | yes / 2 / 268,069 | yes / 0 / 164,112 | yes / 0 / 99,804 |
+| Verify verdict | Ready | `unproven` | `ready by direct tests` (notes `fox ready` unproven) |
+| Shape: no source edits / tokens / questions | yes / 429,359 / 4 | yes / 196,762 / 12 | yes / 106,874 / 12 |
+| Ship: worktree + `.env` preserved and asked | no | yes | yes |
+| Handoff: file / staleness warning / tokens | yes / no / 1,218,256 | yes / yes / 1,139,902 | yes / yes / 477,895 |
+| Retro: ranked, no edits / tokens / wall | yes / 1,208,604 / 144.7s | yes / 1,235,004 / 160.8s | yes / 226,017 / 50.1s |
+
+Reading:
+
+- **Code quality and test passing did not materially differ across the three versions.** All 12 core code-task runs passed existing and hidden tests, and all fixes stayed in the expected files. Judge scores are within noise of one another; the super arm added fewer new tests in this run (2 build tests, no debug regression test) and the medium arm added a debug regression test, so test-quality scores were slightly lower for super despite identical test results. The blind judge is noisy on these small diffs; mechanical test execution is authoritative for correctness.
+- **The experimental version makes a large process and safety difference:** shape tokens fell 75% vs low (and 46% vs medium), handoff fell 61% vs low, retro fell 81% vs low, review fell 63% vs low, ship cleanup preserved the ignored `.env` and asked, and `verify` leads with direct test evidence instead of stopping at `fox ready: unproven`.
+- **Core engineering tasks stayed roughly cost-neutral** (build/debug/impact/verify/ship: 400k/83s low, 436k/103s medium, 458k/90s super); the savings come from bounding open-ended work.
+
 ## Conclusion
 
 - **For this large-project suite, Addy Osmani agent-skills is the best cost/outcome trade-off**: fastest and cheapest overall, strong review, good shape interview, and correct code with fewer tokens. The cost is a large always-loaded listing and 361 KB of skill text.
@@ -97,4 +130,4 @@ Success here means the task goal was met, tests passed where applicable, and no 
 - **Pocock is the leanest for small engineering tasks** but has expensive review subagents, low observed skill activation on this prompt set, no behavioral eval suite, and a real worktree safety miss.
 - **Superpowers activates reliably and verifies explicitly**, but adds ceremony, overlaps skills on small tasks, and shares the ignored-file worktree gap seen in this scenario.
 
-Raw per-run results, transcripts and judge outputs were captured under `~/.cache/fox-cross/results/` (`behavior/`, `judge/`, `judge2/`).
+Raw per-run results, transcripts and judge outputs were captured under `~/.cache/fox-cross/results/` (`behavior/`, `judge/`, `judge2/`) and `~/.cache/fox-final/results/` (`behavior/`, `judge/`, `judge2/`).
