@@ -70,7 +70,7 @@ Ask the agent to use `fox_find` to locate a function you know, then try `/fox-de
 
 Both hosts get fourteen core skills. The two bundled agents install with the plugin in Claude Code only. For frontend and writing skills, install `fox-dev-extras@fox-dev` from the same marketplace using your host's plugin install command. For a standalone fox-dev install, run just the two fox-dev commands for your host. From a local clone, pass its path to `marketplace add`.
 
-If you already use a workflow pack such as superpowers or mattpocock-skills, its descriptions can compete with fox-dev for the same prompts. See the [skill-by-skill comparison](COMPARISON.md).
+If you already use a workflow pack such as superpowers or mattpocock-skills, its descriptions can compete with fox-dev for the same prompts. See the [skill-by-skill comparison](COMPARISON.md) and the [measured cross-pack comparison](COMPARISON-OUTCOMES.md).
 
 ### Agents in Codex (optional)
 

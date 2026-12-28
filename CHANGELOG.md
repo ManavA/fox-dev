@@ -26,6 +26,11 @@ Tests run once for a given state of the code, and every later step reads that re
 - README: Codex CLI 0.176.0 and later hides skill descriptions from the model. The Codex section says how to name a skill or show the descriptions again.
 - A wrong mock example in `tests.md` is fixed, and examples and advice that current models know are cut.
 - Firing evals: `--model`, `--only` and `--stop-on-warning`. Each sample runs in its own process namespace (needs `bwrap`), and the scratch HOME holds only the access token.
+- Host-portable guidance: skills drop the `fox-dev:` prefix and fall back to the fox CLI or a generic subagent on hosts such as dsh, where plugin-prefixed names, named Claude/Codex agents and fox MCP tools are absent.
+- `build` and `verify` fall back to the project's own test command when `fox tests` reports "nothing ran" or cannot run it (for example `pytest` absent for a `unittest` suite). `verify` reports a passing direct result as the verdict and notes that `fox ready` is unproven.
+- Large-repository limits: `shape` asks the first round of decisions before reading implementation internals and caps fact-finding; `handoff` uses session artifacts first and does not re-audit the repo or run tests; `retro` reads a supplied transcript path and gathers evidence locally with a small read budget.
+- `scripts/check.sh` keeps the Codex agent parity check working without `tomllib` by falling back to a small parser.
+- Upstream sync: mattpocock-skills main at `a4351dd`. README links the measured cross-pack comparison in `COMPARISON-OUTCOMES.md`.
 
 ## 0.3.3
 
