@@ -1,0 +1,11 @@
+{
+  "build": [
+    "Touch only what the slice needs, and report failures that were there before you."
+  ],
+  "debug": [
+    "Cut inputs and steps until every remaining one matters."
+  ],
+  "verify": [
+    "Claim only what the output shows,"
+  ]
+}

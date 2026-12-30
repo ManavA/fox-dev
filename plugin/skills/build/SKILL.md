@@ -15,7 +15,7 @@ Prove behaviour changes in vertical slices. For docs or mechanical edits, check 
 
 ## 2. Each slice
 
-1. For changed behaviour, write one test at the agreed seam using existing setup. Watch its assertion fail. Table-drive cases that differ only in input and expected value.
+1. For changed behaviour, write one test at the agreed seam using existing setup. Watch its assertion fail. Table-drive cases that differ only in input and expected value. Add cases for distinct failure modes the change makes plausible.
 2. Write the least code that passes. Re-run the test. Keep working scripts in the checkout.
 3. Commit when the repo's rules allow. Refactor only once green.
 

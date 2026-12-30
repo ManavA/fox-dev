@@ -36,7 +36,7 @@ If the user did not ask for this conversation, end the first round with the visi
 
 Recompute after each round, and after a yes that brings new facts; unanswered questions keep their numbers. Done when decision-relevant facts are checked, no decision is open and the user confirms your restatement. A decision only someone else can answer goes under Open questions.
 
-Keep a numbered **assumptions list** the user can strike through: platform, data shape, error behaviour, scale, callers.
+Keep a numbered **assumptions list** the user can strike through: platform, data shape, error behaviour, scale, callers. Mark unconfirmed defaults as tentative.
 
 **Approaches.** Once what they want is settled and more than one way to build it survives, lay out the 2 or 3 real ones with their trade-offs, recommend one and let the user pick.
 

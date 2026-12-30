@@ -17,7 +17,7 @@ Review tests first: they show what the author thinks the change does.
 - **Optional**: a real improvement the author may decline.
 - **Nit**: taste.
 
-Critical and Required name the rule broken, or the realistic input or state that triggers them. Rate a remote trigger lower, unless the result loses data or cannot be undone. If you could not check a finding, keep its severity and add `unverified` and what would settle it.
+Name what triggers the finding and cite any rule it breaks. If current use rules out the trigger, lower the priority and keep the finding with the reason. Rate a remote trigger lower, unless the result loses data or cannot be undone. If you could not check a finding, keep its severity and add `unverified` and what would settle it.
 
 ## Change size
 

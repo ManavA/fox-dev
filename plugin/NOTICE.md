@@ -18,7 +18,7 @@ The README's copy commands for Codex agents and dsh copy it too.
 |---|---|---|
 | mattpocock-skills | 1.3.2 plus main, commit 558baad | https://github.com/mattpocock/skills |
 | superpowers | 7.1.0, commit 522986d | https://github.com/obra/superpowers |
-| agent-skills | 0.6.21 plus main, commit 0930287 | https://github.com/addyosmani/agent-skills |
+| agent-skills | 0.6.22, commit abeb209 | https://github.com/addyosmani/agent-skills |
 
 ## Which fox-dev file derives from which upstream skill
 

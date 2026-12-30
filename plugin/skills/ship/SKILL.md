@@ -11,7 +11,7 @@ The built-in `/ship` commits everything and pushes without this gate.
 
 1. Get the [verify](../verify/SKILL.md) verdict. Reuse passes on the same tree. Stop if blocked. If unproven, show the gap and let the user decide.
 2. Follow local test limits and leave CI gates to CI. Run each local gate once, one heavy command at a time. Before a local merge or release without CI evidence, run allowed gates or show the user what is missing.
-3. Scan `git diff <base>...HEAD` and pending changes for deleted, skipped or focused tests (such as `.only`), weaker assertions, new lint or type suppressions, stubs and swallowed errors. Justify or remove each. Cite `path:line` without content. Mark base locations `(removed)`.
+3. Scan `git diff <base>...HEAD` and pending changes for deleted, skipped or focused tests (`.only`, `fit`, `fdescribe`), weaker assertions, new lint or type suppressions, stubs and swallowed errors. Justify or remove each. Cite `path:line` without content. Mark base locations `(removed)`.
 
 If a gate fails, report it and stop before committing or shipping.
 

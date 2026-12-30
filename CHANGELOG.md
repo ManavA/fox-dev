@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Keep new bisect repros untracked, reset after bisecting, and include `fit` and `fdescribe` in the focused-test scan.
+- Name review finding triggers and keep lower-priority findings when current use rules out the trigger. Mark tentative defaults in specs and cover the failure modes a change makes plausible.
+- Sync agent-skills 0.6.22 and add a three-arm skill ablation runner.
+
 ## 0.5.0
 
 - Resolve conflicting requirements before editing. Wait for research that answers open questions, and carry accepted decisions into the spec without asking again. Test writes between deploys when retiring an old schema.

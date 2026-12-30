@@ -12,7 +12,7 @@ In a flaky test, replace the sleep with a poll for the condition you care about:
 
 ## Bisect
 
-Keep the repro available at each revision. In `git bisect run`, exit 0 for good and 125 for build failures or missing tests. Mark bad only when the symptom reproduces. Check both endpoints first.
+Keep new repro files untracked throughout the bisect so they are available at older revisions. Check both endpoints first. In `git bisect run`, exit 0 for good and 125 for build failures or missing tests. Mark bad only when the symptom reproduces. Run `git bisect reset` when done.
 
 ## Performance work
 

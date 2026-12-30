@@ -24,7 +24,7 @@ This skill checks Spec, Standards and Blast radius. The bug hunt belongs to the 
    - **Standards and blast radius**: rule breaches (file and rule), smells, stale callers and docs, weak assertions or focused and skipped tests. Locate tests using repo conventions.
 
    Give each agent a fresh context window, the pinned review commands, the commits and the inputs, never your conclusions. Wait for its report. Findings read `path:line - severity - issue - fix`, with the severities defined in [axes.md](axes.md#severity). For sensitive diffs add [security.md](security.md), [performance.md](performance.md) or [a11y.md](a11y.md).
-4. **Report.** Open the cited line of each Critical and Required finding and drop what does not hold. Give `## Spec` and `## Standards and blast radius` separately, then one line with the worst issue in each. Tell the user to run `/code-review` on the same range for bugs.
+4. **Report.** Open the cited line of each Critical and Required finding and drop factual errors. Give `## Spec` and `## Standards and blast radius` separately, then one line with the worst issue in each. Tell the user to run `/code-review` on the same range for bugs.
 
 Before an irreversible step (migration, deletion, public API change), have one fresh reviewer argue against it with only the artifact and the requirement.
 
