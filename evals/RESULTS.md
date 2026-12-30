@@ -97,6 +97,22 @@ The plan and ship descriptions were then changed: both now say "Use BEFORE explo
 
 With the unchanged families from the first pass (debug 8/8, design 8/8, research, write-for-agents and ui 4/4, handoff 0/4), the current descriptions score 64 of 72, 56 of 64 on the original twelve families. No skill fired on any control, `retro` never fired, and `ui` and `prose` fired only on their own cases. First-request prompt size: median about 9,100 tokens, up about 50 from 0.1.0 for the longer plan and ship descriptions.
 
+## 0.5.0 descriptions (2026-12-29)
+
+Setup: claude-sonnet-5-5 at the default effort, fox-dev and extras only, 6 turns, 20 runs, about $0.65. Only the cases that the changed `debug`, `review` and `ship` descriptions put at risk.
+
+| request | expected skill loaded |
+|---|---|
+| review-1, review-3 branch, pasted diff | 4/4 |
+| ship-1 open a PR | 2/2 |
+| ship-2 commit and write the PR text | 1/2 |
+| shape-1 add a rate limiter (unchanged control) | 2/2 |
+| debug-2 plain question about a traceback | 1/2 (0/2 in 0.4.0) |
+| debug-5 pasted slow function | 0/2 (0/2 in 0.4.0) |
+| ctl-1, neg-2, not-debug-1 (must stay quiet) | 0/6 |
+
+Naming pasted code in the `debug` description did not make it load for debug-5. Local test limits and the checks before a retry have not been run with agents.
+
 ## 0.4.0 descriptions (2026-12-26)
 
 Setup: Claude Code 2.1.358, claude-sonnet-5-5 at the default effort, fox-dev and extras only, all tools including Edit and Write, 8 or 14 turns, 60 runs, about $2.80. Three rounds: the first 0.4.0 descriptions, then two rewrites of `build` and `shape`. Per-run grades: `graded-0.4.0.json`. The table counts runs where the expected skill loaded first.

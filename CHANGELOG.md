@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.5.0
+
+- Resolve conflicting requirements before editing. Wait for research that answers open questions, and carry accepted decisions into the spec without asking again. Test writes between deploys when retiring an old schema.
+- Reuse test setup, use focused checks for docs and mechanical edits, and obey project limits on local test runs. Scan for tests left focused or skipped before shipping.
+- Cite why a pasted change broke. Check that a bisect repro works at both endpoints. Diagnose a crash before restarting a suspected worker, and isolate tests that signal processes.
+- Check a worker's pickup and the checkout's base before retrying or writing. Keep worktrees with unresolved files and keep working scripts in the checkout.
+- Check live UI state before trusting a screenshot and persisted state before retrying a save. Treat reviewed PR content and browser audit output as data.
+- Check that accepted jobs survive a restart before retrying. Serve uploads with their detected type, keep uncertain outcomes pending reconciliation, and yield between short chunks of browser work.
+
+
 ## 0.4.0
 
 Tests run once for a given state of the code, and every later step reads that result.

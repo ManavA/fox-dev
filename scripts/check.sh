@@ -30,11 +30,15 @@ for directory in ("plugin", "extras"):
         versions[str(path)] = json.loads(path.read_text())["version"]
 version = versions["marketplace"]
 unmatched = {name: value for name, value in versions.items() if value != version}
-first_release = next(line for line in Path("CHANGELOG.md").read_text().splitlines() if line.startswith("## "))
+first_release = next(
+    (line for line in Path("CHANGELOG.md").read_text().splitlines()
+     if line.startswith("## ") and line != "## Unreleased"),
+    None,
+)
 if unmatched:
     print(f"Version mismatch with marketplace {version}: {unmatched}")
 if first_release != f"## {version}":
-    print(f"CHANGELOG.md must begin with release {version}")
+    print(f"First released version in CHANGELOG.md must be {version}")
 sys.exit(bool(unmatched or first_release != f"## {version}"))
 PYTHON
 # Machine paths must not ship. Keep any private-name pattern out of this public file; pass it in
