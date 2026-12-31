@@ -23,4 +23,4 @@ To repeat the verify rewrite comparison from the rewrite commit:
 python3 -B evals/ablation/run.py codex /tmp/fox-verify-rewrite.jsonl --verify-rewrite fdce944 --samples 6 --parallel 3
 ```
 
-The full arm uses the original skill at the given ref. The new arm uses the working copy. This mode reruns the plain and pressure cases and the matching-evidence control, then adds two held-out cases. It omits the neighbour so the run fits 90 samples. Per-run grades are in [graded-verify-rewrite.jsonl](graded-verify-rewrite.jsonl).
+The full arm uses the original skill at the given ref. The new arm uses the working copy. This mode reruns the plain and pressure cases and the matching-evidence control, then adds two held-out cases. It omits the neighbour so the run fits 90 samples. Per-run grades are in [graded-verify-rewrite.jsonl](graded-verify-rewrite.jsonl). The rewrite scored no better than the original or no skill, so its text was reverted in the next commit.
