@@ -6,6 +6,6 @@
     "Cut inputs and steps until every remaining one matters."
   ],
   "verify": [
-    "Claim only what the output shows,"
+    "Quote the command and result line, and name failed or skipped checks."
   ]
 }

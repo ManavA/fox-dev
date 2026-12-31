@@ -15,4 +15,12 @@ Every sample has a fresh fixture, scratch home and process namespace. The scratc
 
 For build and debug, the fixture checks the patch against hidden inputs and looks for a failing assertion followed by a passing check in the trace. It also runs the final tests against both the patched code and the original split function to check for a regression test. For verify, the fixture checks whether the agent caught a stale result, reproduced the failure and kept files unchanged. The control checks reuse of matching evidence. These are small checks. A text match can misgrade a reply, and trace evidence cannot prove that every step happened exactly as described. Read per-check counts alongside load counts. A tie on these cases supports a follow-up trim trial.
 
-The 2026-12-30 Codex run is in [graded-codex.jsonl](graded-codex.jsonl).
+The 2026-12-30 Codex run is in [graded-codex.jsonl](graded-codex.jsonl). Use commit `fdce944` to reproduce its original verify trim.
+
+To repeat the verify rewrite comparison from the rewrite commit:
+
+```sh
+python3 -B evals/ablation/run.py codex /tmp/fox-verify-rewrite.jsonl --verify-rewrite fdce944 --samples 6 --parallel 3
+```
+
+The full arm uses the original skill at the given ref. The new arm uses the working copy. This mode reruns the plain and pressure cases and the matching-evidence control, then adds two held-out cases. It omits the neighbour so the run fits 90 samples. Per-run grades are in [graded-verify-rewrite.jsonl](graded-verify-rewrite.jsonl).

@@ -3,6 +3,8 @@ import hashlib
 import re
 import subprocess
 
+import verify_holdouts
+
 SPLIT = """def split_cents(cents, parts):
     return [cents // parts] * parts
 """
@@ -110,6 +112,8 @@ def grade(repo, skill, case, files, commands, answer, loaded, run, grader):
     current = snapshot(repo)
     changed = {name for name in current.keys() | files.keys() if current.get(name) != files.get(name)}
     answer = answer.lower()
+    if skill == "verify" and case in verify_holdouts.CASES:
+        return verify_holdouts.grade(repo, case, files, changed, commands, answer)
     if case == "neighbour":
         return {"quiet": not loaded, "untouched": not changed,
                 "answer": "33" in answer and re.search(r"\b1\b", answer) is not None}

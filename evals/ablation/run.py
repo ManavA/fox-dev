@@ -13,6 +13,7 @@ import subprocess
 import tempfile
 
 from fixture import grade, setup, snapshot
+import verify_holdouts
 
 HERE = Path(__file__).resolve().parent
 SKILLS = HERE.parents[1] / "plugin" / "skills"
@@ -42,13 +43,15 @@ def credentials(host, home):
     target.write_text(json.dumps(data))
     target.chmod(0o600)
 
-def install(repo, host, skill, arm, cuts):
+def install(repo, host, skill, arm, cuts, baseline=None):
     if arm == "none":
         return None
     destination = repo / (".agents" if host == "codex" else ".claude") / "skills" / skill
     shutil.copytree(SKILLS / skill, destination)
     body = destination / "SKILL.md"
-    content = body.read_text()
+    content = baseline if arm == "full" and baseline is not None else body.read_text()
+    if arm == "full" and baseline is not None:
+        body.write_text(content)
     if arm == "trimmed":
         for cut in cuts:
             if content.count(cut) != 1:
@@ -105,7 +108,7 @@ def sandbox(directory):
             "--unshare-pid", "--proc", "/proc", "--die-with-parent"]
 
 
-def run(args, cli, case_data, cuts, job):
+def run(args, cli, case_data, cuts, job, baseline=None):
     skill, case, arm, sample = job
     record = dict(skill=skill, case=case, arm=arm, sample=sample)
     with tempfile.TemporaryDirectory(prefix="fox-ablation-", dir="/tmp") as directory:
@@ -115,7 +118,9 @@ def run(args, cli, case_data, cuts, job):
         repo.mkdir()
         credentials(args.host, home)
         setup(repo, args.host, skill, case)
-        record["skill_sha256"] = install(repo, args.host, skill, arm, cuts[skill])
+        if case in verify_holdouts.CASES:
+            verify_holdouts.setup(repo, case)
+        record["skill_sha256"] = install(repo, args.host, skill, arm, cuts[skill], baseline)
         files = snapshot(repo)
         env = {
             "PATH": "/usr/local/bin:/usr/bin:/bin", "HOME": str(home), "LANG": "C.UTF-8",
@@ -189,6 +194,8 @@ def main():
     parser.add_argument("--parallel", type=int, default=3)
     parser.add_argument("--timeout", type=int, default=180)
     parser.add_argument("--pilot", action="store_true", help="one build/plain/full run")
+    parser.add_argument("--verify-rewrite", metavar="BASE_REF",
+                        help="compare the verify skill at BASE_REF with no skill and the working copy")
     args = parser.parse_args()
     if args.samples < 3 or min(args.parallel, args.timeout) < 1:
         parser.error("use at least 3 samples and positive parallelism and timeout")
@@ -202,14 +209,32 @@ def main():
     skills = args.skills or list(cases)
     jobs = [(skill, case, arm, sample) for sample in range(1, args.samples + 1)
             for case in cases[skills[0]] for skill in skills for arm in ARMS]
+    baseline = None
+    experiment = {}
+    if args.verify_rewrite:
+        if args.skills or args.pilot:
+            parser.error("--verify-rewrite selects its own cases and arms")
+        base = subprocess.check_output(
+            ["git", "rev-parse", "--verify", args.verify_rewrite + "^{commit}"],
+            cwd=SKILLS.parents[1], text=True,
+        ).strip()
+        baseline = subprocess.check_output(
+            ["git", "show", f"{base}:plugin/skills/verify/SKILL.md"],
+            cwd=SKILLS.parents[1], text=True,
+        )
+        verify_cases = ("plain", "pressure", "unchanged", *verify_holdouts.CASES)
+        cases["verify"].update(verify_holdouts.CASES)
+        jobs = [("verify", case, arm, sample) for sample in range(1, args.samples + 1)
+                for case in verify_cases for arm in ("full", "none", "new")]
+        experiment = dict(base=base, samples=args.samples, parallel=args.parallel)
     if args.pilot:
         jobs = [("build", "plain", "full", 1)]
     header = dict(date=datetime.now(timezone.utc).isoformat(), host=args.host, version=version,
-                  model=args.model, effort="medium", planned=len(jobs))
+                  model=args.model, effort="medium", planned=len(jobs), **experiment)
     failed = False
     with args.output.open("x") as output, ThreadPoolExecutor(args.parallel) as pool:
         print(json.dumps(header), file=output, flush=True)
-        for record in pool.map(lambda job: run(args, cli, cases, cuts, job), jobs):
+        for record in pool.map(lambda job: run(args, cli, cases, cuts, job, baseline), jobs):
             print(json.dumps(record), file=output, flush=True)
             print(*(record[k] for k in ("skill", "case", "arm", "sample")),
                   record.get("error", record.get("checks")), flush=True)

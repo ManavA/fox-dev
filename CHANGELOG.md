@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Match saved verification evidence to the current files before reusing it, and rerun the smallest approved check when the source differs or cannot be confirmed.
+
 - Keep new bisect repros untracked, reset after bisecting, and include `fit` and `fdescribe` in the focused-test scan.
 - Name review finding triggers and keep lower-priority findings when current use rules out the trigger. Mark tentative defaults in specs and cover the failure modes a change makes plausible.
 - Sync agent-skills 0.6.22 and add a three-arm skill ablation runner.
